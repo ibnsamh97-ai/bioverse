@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="t-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مؤمن العبيدي، مطوّر بايوڤيرس</title>
+<meta name="description" content="مؤمن العبيدي صمّم وبنى بايوڤيرس، منصة أحياء السادس العلمي. شوف شلون انبنت المنصة وتواصل وياه مباشرة.">
+<meta name="theme-color" content="#07080D">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="مؤمن العبيدي، مطوّر بايوڤيرس">
+<meta property="og:description" content="شلون انبنت منصة أحياء السادس العلمي، وشلون تتواصل ويّا مطوّرها.">
+<meta property="og:url" content="https://ibnsamh97-ai.github.io/bioverse/developer/">
+<meta property="og:image" content="https://ibnsamh97-ai.github.io/bioverse/assets/icons/og-dev.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
+<link rel="preload" href="../assets/fonts/alexandria-ar.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* BioVerse tokens. Shared by the platform and the developer page.
+   Two themes, two microscopes: light is a stained slide on bright glass, dark is a fluorescence field.
+   Colour is information: every chapter owns one stain (--c1..--c5) and --ac always means "the chapter you are in". */
+@font-face{font-family:'Alexandria';font-weight:100 900;font-display:swap;src:url(../assets/fonts/alexandria-ar.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Alexandria';font-weight:100 900;font-display:swap;src:url(../assets/fonts/alexandria-la.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:100 500;font-display:swap;src:url(../assets/fonts/plex-ar-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:600 900;font-display:swap;src:url(../assets/fonts/plex-ar-600.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:100 500;font-display:swap;src:url(../assets/fonts/plex-la-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:600 900;font-display:swap;src:url(../assets/fonts/plex-la-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'IBM Plex Mono';font-weight:400 700;font-display:swap;src:url(../assets/fonts/plexmono-600.woff2) format('woff2')}
+:root{
+  --bg:#F4F2F7; --bg2:#EAE7F0; --solid:#FFFFFF; --glass:#F1EEF5; --glass2:#E6E2ED; --line:#E1DDE9;
+  --fg:#17122A; --mut:#534D67; --dim:#6D6781;
+  --c0:#17122A; --c1:#1F5FE0; --c2:#C4265E; --c3:#117A48; --c4:#AE4D0B; --c5:#6440D6;
+  --ac:var(--c0); --ink:#FFFFFF;
+  --ok:#117A48; --bad:#CC2B47; --gold:#8A5D00; --silver:#5D6480; --bronze:#99542A;
+  --s1:#3F82F5; --s2:#EE4C86; --s3:#1FA864;
+  --panel:#0F1119; --stage:#090A11;
+  --f-d:'Alexandria','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --f-b:'IBM Plex Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif;
+  --f-m:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --r-s:10px; --r-m:16px; --r-l:24px;
+  --sh:0 1px 2px rgba(23,18,42,.04),0 10px 26px -16px rgba(23,18,42,.22);
+  --out:cubic-bezier(.23,1,.32,1); --io:cubic-bezier(.77,0,.175,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]):not(.t-light){
+    --bg:#090A10; --bg2:#06070B; --solid:#12141D; --glass:#181B26; --glass2:#222635; --line:#242838;
+    --fg:#EFF0F8; --mut:#A9AEC4; --dim:#848BA5;
+    --c0:#EFF0F8; --c1:#74ABFF; --c2:#FF7FAB; --c3:#4FD694; --c4:#FFA662; --c5:#AE96FF;
+    --ink:#090A10; --ok:#4FD694; --bad:#FF7489; --gold:#F2C45A; --silver:#C4CBE0; --bronze:#E3A06D;
+    --s1:#74ABFF; --s2:#FF7FAB; --s3:#4FD694; --panel:#12141D; --sh:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]:not(.t-light), :root.t-dark, .dk{
+  --bg:#090A10; --bg2:#06070B; --solid:#12141D; --glass:#181B26; --glass2:#222635; --line:#242838;
+  --fg:#EFF0F8; --mut:#A9AEC4; --dim:#848BA5;
+  --c0:#EFF0F8; --c1:#74ABFF; --c2:#FF7FAB; --c3:#4FD694; --c4:#FFA662; --c5:#AE96FF;
+  --ink:#090A10; --ok:#4FD694; --bad:#FF7489; --gold:#F2C45A; --silver:#C4CBE0; --bronze:#E3A06D;
+  --s1:#74ABFF; --s2:#FF7FAB; --s3:#4FD694; --sh:none; color-scheme:dark;
+}
+:root[data-theme="dark"]:not(.t-light), :root.t-dark{--panel:#12141D}
+/* logo */
+.wmk,.sym{display:block;overflow:visible}
+.wmk .d1,.sym .d1{fill:var(--s1)} .wmk .d2,.sym .d2{fill:var(--s2)} .wmk .d3,.sym .d3{fill:var(--s3)}
+.wmk circle,.sym circle{transform-box:fill-box;transform-origin:center;transition:fill .4s ease,opacity .4s ease}
+.plan circle{opacity:.3;fill:currentColor!important}
+.plan .d1.lit{opacity:1;fill:var(--s1)!important} .plan .d2.lit{opacity:1;fill:var(--s2)!important} .plan .d3.lit{opacity:1;fill:var(--s3)!important}
+.pop .lit{animation:dotpop .7s var(--out)}
+@keyframes dotpop{0%{transform:scale(.4)}45%{transform:scale(1.55)}100%{transform:scale(1)}}
+/* micrographs */
+.mic{position:absolute;inset:0;overflow:hidden;background:#07080D}
+.mic img,.mic canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mic canvas{opacity:0;transition:opacity .7s ease}
+.mic canvas.on{opacity:1}
+[hidden]{display:none!important}
+
+/* ===== developer page: one neuron, one axon. The axon runs down the page and every section hangs on it ===== */
+*{box-sizing:border-box}
+html{background:#07080D;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+body{margin:0;background:#07080D;color:var(--fg);font:400 1.0625rem/1.9 var(--f-b);overflow-x:hidden}
+h1,h2,h3,p,figure,ol{margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--s1);outline-offset:4px;border-radius:10px}
+::selection{background:rgba(255,127,171,.4)}
+.num{font-variant-numeric:lining-nums tabular-nums}
+.w{max-width:1160px;margin-inline:auto;padding-inline:20px}
+h2{font:800 clamp(1.75rem,7.4vw,3.25rem)/1.36 var(--f-d);text-wrap:balance}
+.p{color:var(--mut);max-width:50ch}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:999px;background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-weight:600;transition:transform .15s var(--out),background .15s}
+.b:active{transform:scale(.97)}
+.b.w1{background:#fff;color:#0B0C12}
+.b svg{width:20px;height:20px;flex:none}
+@media (hover:hover) and (pointer:fine){.b:hover{background:rgba(255,255,255,.2)}.b.w1:hover{background:#E8EAF4}}
+
+/* hero */
+.hero{position:relative;isolation:isolate;min-height:max(600px,100svh);display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+.hero>.mic{z-index:-1}
+.hero>.mic::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#07080D 0%,rgba(7,8,13,.88) 24%,rgba(7,8,13,.35) 52%,rgba(7,8,13,.05) 76%,rgba(7,8,13,.4) 100%)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding-top:calc(16px + env(safe-area-inset-top,0px));width:100%}
+.bar .wmk{height:34px;width:auto}
+.bar a:last-child{display:grid;place-items:center;min-height:44px;font-weight:600}
+.id{align-self:end;display:grid;gap:14px;padding-bottom:calc(34px + env(safe-area-inset-bottom,0px));width:100%}
+.id h1{font:800 clamp(3.25rem,16.6vw,9.5rem)/1.2 var(--f-d);letter-spacing:-.015em;margin-inline-start:-.03em}
+.id p{font-size:clamp(1.125rem,4.6vw,1.5rem);line-height:1.75;color:#DDE0EC;max-width:26ch}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.face{width:112px;height:112px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #07080D,0 0 0 6px var(--s3)}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* the axon */
+.axon{position:relative}
+.axon::before{content:"";position:absolute;inset-block:0;inset-inline-start:max(20px,calc((100vw - 1160px)/2 + 20px));width:2px;background:linear-gradient(to bottom,rgba(79,214,148,0),#2F8F62 90px,#2F8F62 calc(100% - 90px),rgba(79,214,148,0))}
+.axon i.sig{position:absolute;inset-inline-start:calc(max(20px,(100vw - 1160px)/2 + 20px) - 4px);width:10px;height:10px;border-radius:50%;background:#B9FFDC;box-shadow:0 0 18px 5px rgba(79,214,148,.75);top:0;will-change:transform}
+.s{position:relative;padding-block:72px 0}
+.s>.w{padding-inline-start:52px}
+.s .nd{position:absolute;top:84px;inset-inline-start:calc(max(20px,(100vw - 1160px)/2 + 20px) - 7px);width:16px;height:16px;border-radius:50%;background:#07080D;box-shadow:inset 0 0 0 3px var(--s3)}
+
+/* one sentence instead of a grid of numbers */
+.say{font:700 clamp(1.5625rem,6.9vw,3.125rem)/1.86 var(--f-d);max-width:23ch}
+.say b{font-weight:800;white-space:nowrap}
+.say .c1{color:var(--c1)}.say .c2{color:var(--c2)}.say .c3{color:var(--c3)}.say .c4{color:var(--c4)}.say .c5{color:var(--c5)}
+.say img{display:inline-block;vertical-align:middle;width:2.1em;height:1.18em;border-radius:.6em;object-fit:cover;margin:0 .1em .16em}
+
+/* chapter pictures */
+.pics{display:grid;gap:22px}
+.scope{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;background:#0B0C14}
+.scope .mic{transition:opacity .45s ease}
+.scope figcaption{position:absolute;z-index:3;inset:auto 0 0;padding:54px 20px 18px;background:linear-gradient(to top,rgba(7,8,13,.9),rgba(7,8,13,0));font-weight:600;line-height:1.6}
+.scope figcaption small{display:block;font-weight:400;color:#C9CDDF;font-size:.9375rem}
+.pick{display:flex;gap:10px}
+.pick button{position:relative;flex:1;max-width:76px;aspect-ratio:1;border-radius:50%;overflow:hidden;padding:0;transition:transform .15s var(--out)}
+.pick button:active{transform:scale(.94)}
+.pick img{width:100%;height:100%;object-fit:cover;display:block;opacity:.62;transition:opacity .2s}
+.pick [aria-pressed=true]{box-shadow:0 0 0 3px #07080D,0 0 0 5px #fff}
+.pick [aria-pressed=true] img{opacity:1}
+
+/* the microscope */
+.eye{display:grid;gap:22px;justify-items:center}
+.lens{position:relative;width:min(100%,400px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 0 10px #12141D,0 0 0 12px #2B3042}
+.lens img{position:absolute;left:50%;top:50%;max-width:none;transform:translate(-50%,-50%);transition:filter .32s ease,opacity .32s ease}
+.lens.sw img{filter:blur(14px) brightness(.5)}
+.lens::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 60px 14px rgba(0,0,0,.62)}
+.ctl{display:grid;gap:12px;width:100%;max-width:400px}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:999px;background:#171A25}
+.sg button{min-height:46px;border-radius:999px;font-weight:600;color:var(--mut);transition:background .16s,color .16s}
+.sg [aria-pressed=true]{background:#fff;color:#0B0C12}
+
+/* drawing */
+.paper{border-radius:24px;overflow:hidden;background:#FBF8F1;aspect-ratio:440/340;transform:rotate(-1.4deg)}
+.paper svg{display:block;width:100%;height:100%;font-family:var(--f-b)}
+.paper .sd{stroke-dasharray:1 1;stroke-dashoffset:1}.paper .sf,.paper .sl{opacity:0}
+.paper.go2 .sd{animation:d1 .62s ease-out calc(var(--i)*.13s) forwards,d2 .4s ease calc(var(--i)*.13s + .5s) forwards}
+.paper.go2 .sf,.paper.go2 .sl{animation:d3 .35s ease calc(var(--i)*.13s) forwards}
+.paper.done .sd{stroke-dashoffset:0;fill-opacity:var(--fo,0)}.paper.done .sf,.paper.done .sl{opacity:1}
+@keyframes d1{to{stroke-dashoffset:0}}@keyframes d2{to{fill-opacity:var(--fo,0)}}@keyframes d3{to{opacity:1}}
+.two{display:grid;gap:26px}
+.h{display:grid;gap:12px}
+
+/* history */
+.tl{list-style:none;display:grid;gap:30px;margin-top:30px}
+.tl li{display:grid;gap:2px}
+.tl time{color:var(--s3);font-weight:600}
+.tl b{font:700 1.25rem/1.6 var(--f-d)}
+
+/* contact */
+.end{padding-block:96px calc(40px + env(safe-area-inset-bottom,0px));display:grid;gap:22px}
+.s.last{padding-top:0}.s.last .nd{top:118px}
+.end h2{font-size:clamp(2.125rem,10vw,5rem);max-width:14ch;line-height:1.32}
+.ways{display:grid;gap:12px}
+.ways a{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;padding:16px 18px;border-radius:24px;background:#12141D;transition:transform .15s var(--out),background .15s}
+.ways a:active{transform:scale(.985)}
+.ways .ico{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:#0B0C12}
+.ways svg{width:24px;height:24px}
+.ways b{display:block;font:700 1.1875rem/1.5 var(--f-d)}
+.ways small{color:var(--mut);font-size:.9375rem}
+.ft{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;color:var(--dim);font-size:.875rem;margin-top:26px}
+.ft a{text-decoration:underline;text-underline-offset:4px}
+@media (min-width:900px){
+  .bar .wmk{height:42px}
+  .hero>.mic::after{background:linear-gradient(to top,#07080D 0%,rgba(7,8,13,.6) 30%,rgba(7,8,13,.05) 64%,rgba(7,8,13,.35) 100%)}
+  .id{padding-bottom:64px}
+  .id p{max-width:none}
+  .s{padding-top:136px}.s .nd{top:158px}
+  .s>.w{padding-inline-start:88px}
+  .pics{grid-template-columns:7fr 5fr;gap:56px;align-items:center}
+  .pics .h{order:2;gap:18px}
+  .two{grid-template-columns:5fr 7fr;gap:64px;align-items:center}
+  .eye{grid-template-columns:auto;}
+  .lens{width:440px}
+  .tl{grid-template-columns:repeat(2,1fr);gap:38px 56px}
+  .ways{grid-template-columns:1fr 1fr}
+  .ways a{padding:24px 26px}
+  .end{padding-top:160px}.s.last .nd{top:192px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.axon i.sig{display:none}.lens img,.scope .mic{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <div class="bar w"><a href="../" aria-label="بايوڤيرس، المنصة"><svg class="wmk" viewBox="0 -98 482 132" aria-hidden="true"><path fill="currentColor" d="M42.4 23.2Q32.7 23.2 25.5 19.9Q18.3 16.5 13.6 10.5Q8.8 4.5 6.4 -3.4Q4 -11.3 4 -20.6Q4 -24.2 4.4 -27.8Q4.8 -31.4 5.6 -35L22.4 -31.8Q21.8 -29 21.6 -26.2Q21.4 -23.4 21.4 -20.6Q21.4 -12.9 23.6 -7.6Q25.7 -2.3 30.4 0.3Q35 3 42.4 3Q49.8 3 54.9 0.3Q59.9 -2.3 62.5 -7.7Q65.1 -13 65.1 -20.9V-42.7H82.5V-20.9Q82.5 -11.5 79.9 -3.5Q77.3 4.5 72.2 10.5Q67 16.5 59.5 19.9Q52.1 23.2 42.4 23.2ZM94 0Q88.7 0 83.8 -2.5Q79 -4.9 75.8 -10.1Q72.5 -15.3 72.2 -23.3L81.9 -27.9Q82.1 -23.8 84.7 -21.6Q87.3 -19.5 90.3 -19.5Q93.5 -19.5 96.1 -21.8Q98.6 -24 98.6 -28.6V-47.6H116V-25Q116 -16.4 112.8 -10.9Q109.5 -5.3 104.5 -2.7Q99.5 0 94 0ZM127.2 0Q121.9 0 117.1 -2.5Q112.2 -4.9 109 -10.1Q105.7 -15.3 105.4 -23.3L115.1 -27.9Q115.3 -23.8 117.9 -21.6Q120.5 -19.5 123.5 -19.5Q126.7 -19.5 129.2 -21.8Q131.8 -24 131.8 -28.6V-52.5H149.2V-25Q149.2 -16.4 146 -10.9Q142.8 -5.3 137.8 -2.7Q132.7 0 127.2 0ZM236.4 0V-20.2Q237.3 -20.2 237.9 -17.5Q238.4 -14.7 238.4 -10.2Q238.4 -5.6 237.9 -2.8Q237.3 0 236.4 0ZM233 0Q224.5 0 218.6 -3.4Q212.6 -6.8 209.4 -13.3Q206.2 -19.7 206.2 -28.6V-52.5H223.5V-28.6Q223.5 -25.3 224.3 -23.5Q225.1 -21.7 227.2 -21Q229.2 -20.2 233 -20.2H236.4V0ZM193.8 -22.3Q186.5 -22.3 179.5 -23.4Q172.5 -24.4 166 -26.3V-47.3Q171.8 -44.9 179 -43.7Q186.1 -42.5 193.8 -42.5Q201.6 -42.5 208.6 -43.8Q215.6 -45 221.5 -47.4V-26.3Q215 -24.4 208.1 -23.4Q201.2 -22.3 193.8 -22.3ZM152.8 9.7Q158 9.5 160.9 8.5Q163.7 7.5 164.9 5.7Q166 3.8 166 1V-52.5H183.4V1Q183.4 9.2 180.1 15.3Q176.7 21.4 170.6 24.9Q164.5 28.4 156 28.9ZM223.5 24.1Q220.2 24.1 218.1 22Q215.9 19.8 215.9 16.5Q215.9 13.2 218.1 11.1Q220.2 8.9 223.5 8.9Q226.8 8.9 229 11.1Q231.1 13.2 231.1 16.5Q231.1 19.8 229 22Q226.8 24.1 223.5 24.1ZM206.1 24.1Q202.8 24.1 200.7 22Q198.5 19.8 198.5 16.5Q198.5 13.2 200.7 11.1Q202.8 8.9 206.1 8.9Q209.4 8.9 211.6 11.1Q213.8 13.2 213.8 16.5Q213.8 19.8 211.6 22Q209.4 24.1 206.1 24.1ZM236.4 0V-20.2H280.7V-49.3H298.1V0ZM261.3 -1Q257.2 -2.6 253.9 -6.3Q250.6 -10 248.7 -15.2Q246.7 -20.3 246.7 -26.3Q246.7 -34.9 250.7 -41.3Q254.6 -47.7 261.4 -51.2Q268.1 -54.8 276.1 -54.8Q282.2 -54.8 287.9 -53.1Q293.7 -51.3 298.1 -49.3L291.1 -31.8Q286.5 -33.8 282.4 -34.8Q278.4 -35.8 274.9 -35.8Q270.8 -35.8 267.9 -34.5Q265 -33.2 263.4 -31.1Q261.9 -28.9 261.9 -26.2Q261.9 -23.2 263.5 -20.2Q265.1 -17.1 267.5 -15.7ZM236.4 0Q235.5 0 234.9 -2.8Q234.4 -5.6 234.4 -10.2Q234.4 -14.7 234.9 -17.5Q235.5 -20.2 236.4 -20.2ZM355.1 0V-20.2H370.3V0ZM370.3 0V-20.2Q371.2 -20.2 371.8 -17.5Q372.3 -14.7 372.3 -10.2Q372.3 -5.6 371.8 -2.8Q371.2 0 370.3 0ZM311.8 29.1V8.9H328.9Q336.1 8.9 338.8 6.9Q341.4 4.8 341.4 1.1V-49.3H358.7V1.1Q358.7 9.7 355.1 16Q351.4 22.3 344.7 25.7Q338 29.1 328.9 29.1ZM336.8 0Q327.8 0 321.2 -3.7Q314.6 -7.4 311 -13.6Q307.3 -19.7 307.3 -27.1Q307.3 -33.1 309.6 -38.1Q311.9 -43.1 316 -46.9Q320 -50.6 325.4 -52.7Q330.7 -54.8 336.9 -54.8Q342.9 -54.8 348.6 -53.1Q354.3 -51.3 358.7 -49.3L351.7 -31.4Q343.3 -36.4 336.9 -36.4Q333.1 -36.4 330.4 -35Q327.7 -33.6 326.2 -31.5Q324.7 -29.3 324.7 -27Q324.7 -24.9 326.1 -22.9Q327.4 -20.9 330.1 -19.7Q332.8 -18.4 336.8 -18.4H353.2V0ZM385.8 -52.5H403.2V0H370.3V-20.2H385.8ZM370.3 0Q369.4 0 368.9 -2.8Q368.3 -5.6 368.3 -10.2Q368.3 -14.7 368.9 -17.5Q369.4 -20.2 370.3 -20.2ZM397.2 24.1Q393.9 24.1 391.8 22Q389.6 19.8 389.6 16.5Q389.6 13.2 391.8 11.1Q393.9 8.9 397.2 8.9Q400.5 8.9 402.6 11.1Q404.8 13.2 404.8 16.5Q404.8 19.8 402.6 22Q400.5 24.1 397.2 24.1ZM379.8 24.1Q376.5 24.1 374.4 22Q372.2 19.8 372.2 16.5Q372.2 13.2 374.4 11.1Q376.5 8.9 379.8 8.9Q383.1 8.9 385.3 11.1Q387.5 13.2 387.5 16.5Q387.5 19.8 385.3 22Q383.1 24.1 379.8 24.1ZM433.2 0V-20.2H444.8V0ZM416.6 0V-88.4H434V0ZM444.8 0V-20.2Q445.6 -20.2 446.2 -17.5Q446.8 -14.7 446.8 -10.2Q446.8 -5.6 446.2 -2.8Q445.6 0 444.8 0ZM460.3 -52.5H477.7V0H444.8V-20.2H460.3ZM444.8 0Q443.9 0 443.4 -2.8Q442.8 -5.6 442.8 -10.2Q442.8 -14.7 443.4 -17.5Q443.9 -20.2 444.8 -20.2ZM463 30.2Q458.8 30.2 456.1 27.5Q453.4 24.8 453.4 20.6Q453.4 16.4 456.1 13.7Q458.8 11 463 11Q467.3 11 470 13.7Q472.6 16.4 472.6 20.6Q472.6 24.8 470 27.5Q467.3 30.2 463 30.2Z"/><circle class="d1" cx="284.9" cy="-71.3" r="8.6"/><circle class="d2" cx="267.5" cy="-71.3" r="8.6"/><circle class="d3" cx="276.1" cy="-86.9" r="8.6"/></svg></a><a href="../">ادخل المنصة</a></div>
+  <div class="id w"><h1>مؤمن العبيدي</h1><p>صمّم وبنى بايوڤيرس، منصة أحياء السادس العلمي.</p>
+    <div class="go"><a class="b w1" href="https://instagram.com/os_iraq0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>إنستغرام</a><a class="b" href="https://t.me/os_iraq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.3 2.900 11.400c-1.300.5-1.200 1.200-.2 1.500l4.700 1.500 1.800 5.600c.2.6.4.8.9.8.4 0 .6-.2.8-.4l2.300-2.200 4.700 3.500c.9.5 1.500.2 1.700-.8l3.100-14.600c.3-1.300-.5-1.900-1.300-1.500Zm-3.500 3.400-8.400 7.600-.3 3.400-1.500-4.800 9.700-6.100c.4-.3.8-.1.5-.1Z"/></svg>تلگرام</a></div></div>
+</header>
+
+<main class="axon" id="axon"><i class="sig" aria-hidden="true"></i>
+<section class="s"><span class="nd" aria-hidden="true"></span><div class="w">
+  <p class="say">بيها <b class="c1"><span class="num">76</span> درس</b> <img src="../assets/img/ch1-s.webp" alt=""> بتسلسل الكتاب، و<b class="c2"><span class="num">46</span> تجربة</b> <img src="../assets/labs/cell3d.webp" alt=""> تشتغل بالإيد، و<b class="c3"><span class="num">45</span> رسمة</b> تنرسم خطوة خطوة، و<b class="c4"><span class="num">327</span> بطاقة</b> <img src="../assets/img/ch4-s.webp" alt=""> تنجمع، و<b class="c5"><span class="num">810</span> سؤال وزاري</b> بأجوبتها.</p>
+</div></section>
+
+<section class="s"><span class="nd" aria-hidden="true"></span><div class="w pics">
+  <div class="h"><h2>كل فصل إله صورة تعرّفه</h2><p class="p">الصور الخمسة مرسومة بالكود، خيط خيط وخلية خلية، وتقلّد شكل المجهر الحقيقي حتى عين الطالب تتعود عليه. المس صورة حتى تشوفها.</p>
+    <div class="pick" id="pick" role="group" aria-label="صور الفصول"></div></div>
+  <figure class="scope" id="scope"><figcaption id="cap" aria-live="polite"></figcaption></figure>
+</div></section>
+
+<section class="s"><span class="nd" aria-hidden="true"></span><div class="w two">
+  <div class="h"><h2>مجهر يشتغل بالموبايل</h2><p class="p">هذا جزء من مختبر المنصة. اختار الشريحة، وبدّل العدسة من 4 إلى 40، وشوف الفرق بنفسك.</p></div>
+  <div class="eye"><div class="lens" id="lens"><img alt=""></div>
+    <div class="ctl"><div class="sg" id="sl" role="group" aria-label="الشريحة"><button data-v="onion" aria-pressed="true">بشرة البصل</button><button data-v="cheek" aria-pressed="false">باطن الخد</button><button data-v="blood" aria-pressed="false">الدم</button></div>
+    <div class="sg" id="ob" role="group" aria-label="العدسة الشيئية" dir="ltr"><button class="num" data-v="4" aria-pressed="false">4×</button><button class="num" data-v="10" aria-pressed="true">10×</button><button class="num" data-v="40" aria-pressed="false">40×</button></div></div></div>
+</div></section>
+
+<section class="s"><span class="nd" aria-hidden="true"></span><div class="w two">
+  <div class="h"><h2>الرسمة تنرسم قدامك</h2><p class="p">كل رسمة مقسومة خطوات بنفس الترتيب اللي ترسمه على ورقة الامتحان: الشكل أول، وبعده الأجزاء، وبالأخير التأشير.</p></div>
+  <div class="paper" id="sk" aria-hidden="true"></div>
+</div></section>
+
+<section class="s"><span class="nd" aria-hidden="true"></span><div class="w">
+  <div class="h"><h2>من أول نسخة لليوم</h2></div>
+  <ol class="tl">
+    <li><time datetime="2026-11-11">11 تشرين الثاني 2026</time><b>أول نسخة</b><p class="p">دروس الكتاب كلها، وبنك الأسئلة الوزارية، والدخول بحساب Google.</p></li>
+    <li><time datetime="2026-11-12">12 تشرين الثاني</time><b>التدريب والمنافسة</b><p class="p">الامتحان الذكي، وتحدي الأسبوع، ومراجعة الأخطاء، ووزاري 2026 بأدواره الأربعة.</p></li>
+    <li><time datetime="2026-11-20">20 تشرين الثاني</time><b>المختبر والرسومات</b><p class="p">المجهر، وتجارب المختبر المدرسي، والرسومات خطوة خطوة.</p></li>
+    <li><time datetime="2026-11-28">28 تشرين الثاني</time><b>خطة اليوم</b><p class="p">جولة تعرّف الطالب على المنصة، وثلاث مهام صغيرة لكل يوم.</p></li>
+    <li><time datetime="2026-12-23">23 كانون الأول</time><b>الهوية الجديدة</b><p class="p">شعار وألوان وصور جديدة، وشرائح مجهر أقرب للحقيقة.</p></li>
+  </ol>
+</div></section>
+
+<section class="s last"><span class="nd" aria-hidden="true"></span><div class="w end" style="padding-inline-end:20px">
+  <h2>عندك سؤال، أو لگيت غلط؟ راسله مباشرة</h2>
+  <div class="ways">
+    <a href="https://t.me/os_iraq" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.3 2.900 11.400c-1.300.5-1.200 1.200-.2 1.500l4.700 1.500 1.800 5.600c.2.6.4.8.9.8.4 0 .6-.2.8-.4l2.300-2.200 4.700 3.500c.9.5 1.500.2 1.700-.8l3.100-14.600c.3-1.300-.5-1.900-1.300-1.500Zm-3.500 3.400-8.400 7.600-.3 3.400-1.500-4.800 9.700-6.100c.4-.3.8-.1.5-.1Z"/></svg></span><span><b>تلگرام</b><small>للأسئلة والاشتراك، <bdi dir="ltr">@os_iraq</bdi></small></span></a>
+    <a href="https://instagram.com/os_iraq0" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></span><span><b>إنستغرام</b><small>الشروحات وتحديثات المنصة، <bdi dir="ltr">@os_iraq0</bdi></small></span></a>
+  </div>
+  <div class="go"><a class="b w1" href="../">ادخل بايوڤيرس</a></div>
+  <footer class="ft"><span>المادة من كتاب علم الأحياء للصف السادس العلمي</span><a href="../">الرجوع للمنصة</a></footer>
+</div></section>
+</main>
+<script>window.BV_BASE='../';
+/* ===== BioVerse brand layer: logo, living micrographs, plan dots. Shared by the gate, the app and the developer page ===== */
+window.BR=(function(){
+const WM=`<svg class="wmk" viewBox="0 -98 482 132" aria-hidden="true"><path fill="currentColor" d="M42.4 23.2Q32.7 23.2 25.5 19.9Q18.3 16.5 13.6 10.5Q8.8 4.5 6.4 -3.4Q4 -11.3 4 -20.6Q4 -24.2 4.4 -27.8Q4.8 -31.4 5.6 -35L22.4 -31.8Q21.8 -29 21.6 -26.2Q21.4 -23.4 21.4 -20.6Q21.4 -12.9 23.6 -7.6Q25.7 -2.3 30.4 0.3Q35 3 42.4 3Q49.8 3 54.9 0.3Q59.9 -2.3 62.5 -7.7Q65.1 -13 65.1 -20.9V-42.7H82.5V-20.9Q82.5 -11.5 79.9 -3.5Q77.3 4.5 72.2 10.5Q67 16.5 59.5 19.9Q52.1 23.2 42.4 23.2ZM94 0Q88.7 0 83.8 -2.5Q79 -4.9 75.8 -10.1Q72.5 -15.3 72.2 -23.3L81.9 -27.9Q82.1 -23.8 84.7 -21.6Q87.3 -19.5 90.3 -19.5Q93.5 -19.5 96.1 -21.8Q98.6 -24 98.6 -28.6V-47.6H116V-25Q116 -16.4 112.8 -10.9Q109.5 -5.3 104.5 -2.7Q99.5 0 94 0ZM127.2 0Q121.9 0 117.1 -2.5Q112.2 -4.9 109 -10.1Q105.7 -15.3 105.4 -23.3L115.1 -27.9Q115.3 -23.8 117.9 -21.6Q120.5 -19.5 123.5 -19.5Q126.7 -19.5 129.2 -21.8Q131.8 -24 131.8 -28.6V-52.5H149.2V-25Q149.2 -16.4 146 -10.9Q142.8 -5.3 137.8 -2.7Q132.7 0 127.2 0ZM236.4 0V-20.2Q237.3 -20.2 237.9 -17.5Q238.4 -14.7 238.4 -10.2Q238.4 -5.6 237.9 -2.8Q237.3 0 236.4 0ZM233 0Q224.5 0 218.6 -3.4Q212.6 -6.8 209.4 -13.3Q206.2 -19.7 206.2 -28.6V-52.5H223.5V-28.6Q223.5 -25.3 224.3 -23.5Q225.1 -21.7 227.2 -21Q229.2 -20.2 233 -20.2H236.4V0ZM193.8 -22.3Q186.5 -22.3 179.5 -23.4Q172.5 -24.4 166 -26.3V-47.3Q171.8 -44.9 179 -43.7Q186.1 -42.5 193.8 -42.5Q201.6 -42.5 208.6 -43.8Q215.6 -45 221.5 -47.4V-26.3Q215 -24.4 208.1 -23.4Q201.2 -22.3 193.8 -22.3ZM152.8 9.7Q158 9.5 160.9 8.5Q163.7 7.5 164.9 5.7Q166 3.8 166 1V-52.5H183.4V1Q183.4 9.2 180.1 15.3Q176.7 21.4 170.6 24.9Q164.5 28.4 156 28.9ZM223.5 24.1Q220.2 24.1 218.1 22Q215.9 19.8 215.9 16.5Q215.9 13.2 218.1 11.1Q220.2 8.9 223.5 8.9Q226.8 8.9 229 11.1Q231.1 13.2 231.1 16.5Q231.1 19.8 229 22Q226.8 24.1 223.5 24.1ZM206.1 24.1Q202.8 24.1 200.7 22Q198.5 19.8 198.5 16.5Q198.5 13.2 200.7 11.1Q202.8 8.9 206.1 8.9Q209.4 8.9 211.6 11.1Q213.8 13.2 213.8 16.5Q213.8 19.8 211.6 22Q209.4 24.1 206.1 24.1ZM236.4 0V-20.2H280.7V-49.3H298.1V0ZM261.3 -1Q257.2 -2.6 253.9 -6.3Q250.6 -10 248.7 -15.2Q246.7 -20.3 246.7 -26.3Q246.7 -34.9 250.7 -41.3Q254.6 -47.7 261.4 -51.2Q268.1 -54.8 276.1 -54.8Q282.2 -54.8 287.9 -53.1Q293.7 -51.3 298.1 -49.3L291.1 -31.8Q286.5 -33.8 282.4 -34.8Q278.4 -35.8 274.9 -35.8Q270.8 -35.8 267.9 -34.5Q265 -33.2 263.4 -31.1Q261.9 -28.9 261.9 -26.2Q261.9 -23.2 263.5 -20.2Q265.1 -17.1 267.5 -15.7ZM236.4 0Q235.5 0 234.9 -2.8Q234.4 -5.6 234.4 -10.2Q234.4 -14.7 234.9 -17.5Q235.5 -20.2 236.4 -20.2ZM355.1 0V-20.2H370.3V0ZM370.3 0V-20.2Q371.2 -20.2 371.8 -17.5Q372.3 -14.7 372.3 -10.2Q372.3 -5.6 371.8 -2.8Q371.2 0 370.3 0ZM311.8 29.1V8.9H328.9Q336.1 8.9 338.8 6.9Q341.4 4.8 341.4 1.1V-49.3H358.7V1.1Q358.7 9.7 355.1 16Q351.4 22.3 344.7 25.7Q338 29.1 328.9 29.1ZM336.8 0Q327.8 0 321.2 -3.7Q314.6 -7.4 311 -13.6Q307.3 -19.7 307.3 -27.1Q307.3 -33.1 309.6 -38.1Q311.9 -43.1 316 -46.9Q320 -50.6 325.4 -52.7Q330.7 -54.8 336.9 -54.8Q342.9 -54.8 348.6 -53.1Q354.3 -51.3 358.7 -49.3L351.7 -31.4Q343.3 -36.4 336.9 -36.4Q333.1 -36.4 330.4 -35Q327.7 -33.6 326.2 -31.5Q324.7 -29.3 324.7 -27Q324.7 -24.9 326.1 -22.9Q327.4 -20.9 330.1 -19.7Q332.8 -18.4 336.8 -18.4H353.2V0ZM385.8 -52.5H403.2V0H370.3V-20.2H385.8ZM370.3 0Q369.4 0 368.9 -2.8Q368.3 -5.6 368.3 -10.2Q368.3 -14.7 368.9 -17.5Q369.4 -20.2 370.3 -20.2ZM397.2 24.1Q393.9 24.1 391.8 22Q389.6 19.8 389.6 16.5Q389.6 13.2 391.8 11.1Q393.9 8.9 397.2 8.9Q400.5 8.9 402.6 11.1Q404.8 13.2 404.8 16.5Q404.8 19.8 402.6 22Q400.5 24.1 397.2 24.1ZM379.8 24.1Q376.5 24.1 374.4 22Q372.2 19.8 372.2 16.5Q372.2 13.2 374.4 11.1Q376.5 8.9 379.8 8.9Q383.1 8.9 385.3 11.1Q387.5 13.2 387.5 16.5Q387.5 19.8 385.3 22Q383.1 24.1 379.8 24.1ZM433.2 0V-20.2H444.8V0ZM416.6 0V-88.4H434V0ZM444.8 0V-20.2Q445.6 -20.2 446.2 -17.5Q446.8 -14.7 446.8 -10.2Q446.8 -5.6 446.2 -2.8Q445.6 0 444.8 0ZM460.3 -52.5H477.7V0H444.8V-20.2H460.3ZM444.8 0Q443.9 0 443.4 -2.8Q442.8 -5.6 442.8 -10.2Q442.8 -14.7 443.4 -17.5Q443.9 -20.2 444.8 -20.2ZM463 30.2Q458.8 30.2 456.1 27.5Q453.4 24.8 453.4 20.6Q453.4 16.4 456.1 13.7Q458.8 11 463 11Q467.3 11 470 13.7Q472.6 16.4 472.6 20.6Q472.6 24.8 470 27.5Q467.3 30.2 463 30.2Z"/><circle class="d1" cx="284.9" cy="-71.3" r="8.6"/><circle class="d2" cx="267.5" cy="-71.3" r="8.6"/><circle class="d3" cx="276.1" cy="-86.9" r="8.6"/></svg>`;
+const SYM=`<svg class="sym" viewBox="-2 -5 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M20 56.5A13.5 13.5 0 0 1 6.5 43v-5H14v5a6 6 0 0 0 6 6h20a14.5 14.500 0 1 1 14.5-14.500V42A14.500 14.500 0 0 1 40 56.500zM40 27.250a7.250 7.250 0 1 0 0 14.500 7.250 7.250 0 0 0 0-14.500z"/><circle class="d1" cx="48.8" cy="12.4" r="5"/><circle class="d2" cx="31.2" cy="12.4" r="5"/><circle class="d3" cx="40" cy="1.8" r="5"/></svg>`;
+/* where the subject sits inside each square picture (used as crop focus) */
+const FOC={ch1:[47,43],ch2:[42,38],ch3:[40,36],ch4:[50,46],ch5:[42,38],gate:[50,45],dev:[42,42]};
+const base=()=>window.BV_BASE||'';
+const calm=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+/* a micrograph. o: {live:1 -> moves with depth, cls, sizes, eager} */
+function img(k,o={}){const f=FOC[k]||[50,50],b=base()+'assets/img/'+k;
+  return `<span class="mic ${o.cls||''}" data-k="${k}"${o.live?' data-live="1"':''} aria-hidden="true"><img src="${b}-s.webp" srcset="${b}-s.webp 600w, ${b}.webp 1200w" sizes="${o.sizes||'(min-width:900px) 520px, 100vw'}" alt="" decoding="async"${o.eager?' fetchpriority="high"':' loading="lazy"'} style="object-position:${f[0]}% ${f[1]}%"></span>`}
+
+/* ---- living picture: one textured quad, shifted by a depth map. Falls back to the plain image. ---- */
+const VS='attribute vec2 p;varying vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+const FS='precision mediump float;varying vec2 u;uniform sampler2D I,D;uniform vec2 S,F,M;uniform float T;'+
+ 'vec2 fit(vec2 q){float a=S.x/S.y;vec2 k=a>1.?vec2(1.,1./a):vec2(a,1.);k*=.94;return vec2(F.x*(1.-k.x)+q.x*k.x,F.y*(1.-k.y)+q.y*k.y);}'+
+ 'void main(){vec2 q=fit(vec2(u.x,1.-u.y));float d=texture2D(D,q).r;vec2 o=M*(d-.30);d=texture2D(D,q-o).r;o=M*(d-.30);'+
+ 'o+=.0022*d*vec2(sin(q.y*11.+T*.9),cos(q.x*10.+T*.75));vec3 c=texture2D(I,q-o).rgb;float l=max(c.r,max(c.g,c.b));'+
+ 'c+=c*l*.16*d*(.5+.5*sin(T*1.1+q.x*5.-q.y*3.));gl_FragColor=vec4(c,1.);}';
+const LIVE=new Set();let tick=0,mx=0,my=0,last=0;
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;mx=Math.max(-1,Math.min(1,e.gamma/28));my=Math.max(-1,Math.min(1,(e.beta-45)/32))},{passive:true});
+function tex(g,im,unit){const t=g.createTexture();g.activeTexture(g.TEXTURE0+unit);g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);
+  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);
+  g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);return t}
+const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+async function wake(host){
+  const k=host.dataset.k,pic=host.querySelector('img');if(!pic)return;
+  try{const wide=host.clientWidth*(window.devicePixelRatio||1)>700,[a,b]=await Promise.all([load(base()+'assets/img/'+k+(wide?'':'-s')+'.webp'),load(base()+'assets/img/'+k+'-d.webp')]);
+    if(!host.isConnected)return;
+    const cv=document.createElement('canvas'),g=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});if(!g)return;
+    const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);return x},P=g.createProgram();
+    g.attachShader(P,sh(g.VERTEX_SHADER,VS));g.attachShader(P,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return;g.useProgram(P);
+    const bf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,bf);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(P,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+    tex(g,a,0);tex(g,b,1);const U=n=>g.getUniformLocation(P,n);g.uniform1i(U('I'),0);g.uniform1i(U('D'),1);const f=FOC[k]||[50,50];g.uniform2f(U('F'),f[0]/100,f[1]/100);
+    const o={host,cv,g,S:U('S'),M:U('M'),T:U('T'),x:0,y:0,on:true,w:0,h:0};
+    o.io=new IntersectionObserver(r=>{o.on=r[r.length-1].isIntersecting;if(o.on)run()});o.io.observe(host);
+    cv.addEventListener('webglcontextlost',()=>{drop(o);cv.remove()});
+    host.appendChild(cv);LIVE.add(o);run();requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.add('on')));
+  }catch(e){}
+}
+function drop(o){LIVE.delete(o);o.io&&o.io.disconnect();const x=o.g.getExtension('WEBGL_lose_context');x&&x.loseContext()}
+function run(){if(!tick&&!document.hidden)tick=requestAnimationFrame(frame)}
+function frame(ts){tick=0;let any=false;
+  if(ts-last>=30){last=ts;for(const o of [...LIVE]){if(!o.host.isConnected){drop(o);continue}if(!o.on)continue;
+    const r=o.host.getBoundingClientRect(),dp=Math.min(1.5,window.devicePixelRatio||1),w=Math.round(r.width*dp),h=Math.round(r.height*dp);if(!w||!h)continue;
+    if(w!==o.w||h!==o.h){o.w=o.cv.width=w;o.h=o.cv.height=h;o.g.viewport(0,0,w,h)}
+    const t=ts/1000,sc=(r.top+r.height/2)/innerHeight*2-1,tx=mx*.8+Math.sin(t*.42)*.45,ty=my*.6+sc*.7+Math.cos(t*.36)*.35;
+    o.x+=(tx-o.x)*.07;o.y+=(ty-o.y)*.07;o.g.uniform2f(o.S,w,h);o.g.uniform2f(o.M,o.x*.045,o.y*.045);o.g.uniform1f(o.T,t%1000);o.g.drawArrays(o.g.TRIANGLES,0,3)}}
+  for(const o of LIVE)if(o.on)any=true;if(any&&!document.hidden)tick=requestAnimationFrame(frame)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)run()});
+function live(root=document){if(calm()||(navigator.connection&&navigator.connection.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<3)||document.documentElement.classList.contains('lite')||!window.WebGLRenderingContext||!window.IntersectionObserver)return;
+  root.querySelectorAll('.mic[data-live]').forEach(h=>{if(h.dataset.live==='on')return;h.dataset.live='on';const go=()=>wake(h);'requestIdleCallback'in window?requestIdleCallback(go,{timeout:900}):setTimeout(go,250)})}
+
+/* ---- the three dots of the letter light up with the three tasks of the day ---- */
+function dots(root,st){if(!root)return;root.querySelectorAll('.wmk,.sym').forEach(s=>{s.classList.add('plan');[0,1,2].forEach(i=>{const c=s.querySelector('.d'+(i+1));if(c)c.classList.toggle('lit',!!st[i])})})}
+return {WM,SYM,img,live,dots,calm};
+})();
+
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#hero').insertAdjacentHTML('afterbegin',BR.img('dev',{live:1,eager:1,sizes:'100vw'}));
+/* chapter pictures */
+const P=[['الخلية','هيكل الخلية ونواتها، مثل مجهر التألق'],['الأنسجة','نسيج غدي مصبوغ بالوردي والبنفسجي'],['التكاثر','حبة لقاح، مثل المجهر الإلكتروني'],['التكوين الجنيني','الجنين بمرحلة التوتية'],['الوراثة','كروموسومات مضاعفة']];
+$('#pick').innerHTML=P.map((x,i)=>`<button aria-pressed="${!i}" aria-label="${x[0]}" data-i="${i}"><img src="../assets/img/ch${i+1}-s.webp" alt="" loading="lazy"></button>`).join('');
+const show=i=>{const f=$('#scope'),o=f.querySelector('.mic');f.insertAdjacentHTML('afterbegin',BR.img('ch'+(i+1),{live:1,sizes:'(min-width:900px) 620px, 90vw'}));if(o){o.style.zIndex=1;o.style.opacity=0;setTimeout(()=>o.remove(),RM?0:460)}
+  $('#cap').innerHTML=P[i][0]+'<small>'+P[i][1]+'</small>';document.querySelectorAll('#pick button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));BR.live(f)};
+$('#pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.getAttribute('aria-pressed')!=='true')show(+b.dataset.i)});show(0);
+/* microscope: the lo picture covers 900 units of the slide, hi covers 104. The eye sees 880/objective*4 units */
+const M={s:'onion',o:10},lens=$('#lens'),im=lens.querySelector('img');
+const N={onion:'بشرة البصل',cheek:'باطن الخد',blood:'الدم'};
+const look=now=>{const hi=M.o===40,span=hi?104:900,vis=hi?88:M.o===10?352:880,go=()=>{im.src='../assets/img/ms-'+M.s+'-'+(hi?'hi':'lo')+'.webp';im.alt=N[M.s]+' بالعدسة '+M.o;im.style.width=im.style.height=(span/vis*100)+'%';const d=()=>lens.classList.remove('sw');im.decode?im.decode().then(d,d):d()};if(now||RM)go();else{lens.classList.add('sw');setTimeout(go,240)}};
+[['#sl','s'],['#ob','o']].forEach(([q,k])=>$(q).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;M[k]=k==='o'?+b.dataset.v:b.dataset.v;$(q).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));look()}));look(1);
+/* the flower draws itself when its paper arrives */
+const sk=$('#sk');fetch('../assets/sketch.svg').then(r=>r.ok?r.text():'').then(t=>{if(!t)return;sk.innerHTML=t;if(RM||!window.IntersectionObserver){sk.classList.add('done');return}
+  const io=new IntersectionObserver(r=>{if(r.some(x=>x.isIntersecting)){io.disconnect();sk.classList.add('go2')}},{threshold:.45});io.observe(sk)}).catch(()=>{sk.hidden=true});
+/* an impulse travels down the axon with the reader */
+const ax=$('#axon'),sg=ax.querySelector('.sig');let want=0,at=0,raf=0;
+const step=()=>{raf=0;at+=(want-at)*.14;sg.style.transform=`translateY(${at.toFixed(1)}px)`;if(Math.abs(want-at)>.5)raf=requestAnimationFrame(step)};
+const aim=()=>{const r=ax.getBoundingClientRect();want=Math.max(0,Math.min(r.height-20,innerHeight*.5-r.top));if(!raf&&!RM)raf=requestAnimationFrame(step)};
+addEventListener('scroll',aim,{passive:true});addEventListener('resize',aim);aim();
+BR.live(document);
+})();
+</script>
+</body>
+</html>
