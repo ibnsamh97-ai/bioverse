@@ -66,6 +66,7 @@ function frame(n){requestAnimationFrame(frame);if(!on)return;const t=n/1000,y=sc
  if(shapes){const iv=intro.v;ptr.k*=.96;if(iv<1)Dust.draw(0,iv,t,[0,0,0]);else Dust.draw(1+idx,mix,t,[ptr.x,ptr.y,cl(ptr.k*1.4)])}
 }
 const vidEl=$('#vid'),s1=$('.s1'),s2=$('.s2'),phone=$('#phone');
+if(!G||calm){price.insertAdjacentHTML('beforeend','<b aria-hidden="true">$20</b>');if(calm)$('#gl').style.display='none'}
 /* reveals + lazy media */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});$$('.rv').forEach(e=>io.observe(e));
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){V.play().catch(()=>{})}else V.pause()}),{threshold:.15}).observe(vidEl);
