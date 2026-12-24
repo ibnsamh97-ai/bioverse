@@ -1870,6 +1870,19 @@ html.gf-on,html.gf-on body{overflow:hidden}
 .gf-bar.is-gift b{background:#FFD27A;color:#2B1A00}
 .gf-bar:active{transform:scale(.97)}
 @keyframes gf-bar{from{transform:translateY(-90px)}}
+/* admin: last seen */
+.ls-g{display:grid}
+.ls-g+.ls-g{margin-top:16px}
+.ls-g h3{font:700 1rem/1.6 var(--f-d);margin-bottom:2px}
+.ls-g h3 .num{color:var(--mut);font-weight:600;margin-inline-start:4px}
+.ls-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:54px;padding:8px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);font:inherit;text-align:start;cursor:pointer}
+.ls-r:last-child{border-bottom:0}
+.ls-n{display:grid;min-width:0}
+.ls-n b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ls-n small{color:var(--mut)}
+.ls-t{color:var(--mut);font-size:.9375rem;white-space:nowrap}
+.ls-t.on{display:inline-flex;align-items:center;gap:7px;color:var(--c3);font-weight:700}
+.ls-t.on::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
 </style>
 </head>
 <body class="gated">
@@ -7099,6 +7112,9 @@ function openLetter(u,l,done){const b=document.getElementById('gf-bar');if(b)b.r
 /* inside the app the letter waits on a small bar, so it never covers a running exam */
 function letterBar(u,l){let b=document.getElementById('gf-bar');if(b)b.remove();b=document.createElement('button');b.id='gf-bar';b.type='button';b.className='gf-bar'+(l.k==='gift'?' is-gift':'');
   b.innerHTML=`<span>${l.k==='gift'?'وصلتك هدية من مؤمن':'وصلتك رسالة من مؤمن'}</span><b>افتحها</b>`;b.onclick=()=>openLetter(u,l);document.body.appendChild(b)}
+/* last seen: stamped on opening, every five minutes while the page is on screen, and when it is left */
+function beat(ref){let at=Date.now();const go=gap=>{if(Date.now()-at<gap)return;at=Date.now();ref.update({last:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{})};
+  setInterval(()=>{if(!document.hidden)go(290e3)},60e3);document.addEventListener('visibilitychange',()=>go(document.hidden?60e3:120e3))}
 let unWatch=null;
 function watch(u,ref){if(unWatch)unWatch();unWatch=null;if(!ref.onSnapshot)return;
   try{unWatch=ref.onSnapshot(s=>{const d=s.exists?s.data():null;if(!d||document.querySelector('.gf'))return;const l=letterOf(u,d);
@@ -7129,7 +7145,7 @@ async function enter(u){
     for(const id in T){const n=document.createElement('script');n.type='text/plain';n.id='src-'+id;n.textContent=T[id];document.body.appendChild(n)}
     booted=true;G.hidden=true;G.innerHTML='';document.body.classList.remove('gated');
     window.__boot();chip();
-    if(!admin){if(isNew(u.uid,ACC.act))openLetter(u,ACC.act);watch(u,ref)}
+    if(!admin){if(isNew(u.uid,ACC.act))openLetter(u,ACC.act);watch(u,ref);beat(ref)}
     if(ACC.mode!=='admin'){clearInterval(timer);timer=setInterval(()=>{if(ACC.ends&&Date.now()>ACC.ends.getTime())location.reload()},60e3)}
   }catch(e){console.error(e);vError()}
 }
@@ -7215,7 +7231,21 @@ function cfgBox(){
     <label>موعد الوزاري (يظهر بخطة الطلاب)<input class="inp" id="cfg-exam" type="date" value="${E(CFGD.examDate)}"></label>
     <button class="btn pri sm" data-g="cfg-save">احفظ الإعدادات</button></div></details>`;
 }
-const AD={f:'wait',q:'',list:null};
+const AD={f:'wait',q:'',list:null,ls:false};
+/* ---- last seen ---- */
+const LIVE_MS=6*60e3,cnt3=(n,a,b,c,d)=>n===1?a:n===2?b:n<=10?n+' '+c:n+' '+d;
+const seenAt=x=>ms(x.last)||ms(x.created);
+function ago(t){const d=Date.now()-t;if(d<LIVE_MS)return 'هسه بالمنصة';if(d<3600e3)return 'قبل '+cnt3(Math.round(d/60e3),'دقيقة','دقيقتين','دقايق','دقيقة');if(d<864e5)return 'قبل '+cnt3(Math.floor(d/3600e3),'ساعة','ساعتين','ساعات','ساعة');
+  const n=Math.floor(d/864e5);return n<60?'قبل '+days(n):'قبل '+cnt3(Math.floor(n/30),'شهر','شهرين','أشهر','شهر')}
+const dayNo=t=>{const d=new Date(t);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const clock=t=>new Date(t).toLocaleString('ar-IQ-u-nu-latn',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
+const SEEN=[['هسه بالمنصة',(d,n)=>d<LIVE_MS],['اليوم',(d,n)=>n<=0],['أمس',(d,n)=>n===1],['هالأسبوع',(d,n)=>n<=7],['هالشهر',(d,n)=>n<=30],['أكثر من شهر',()=>true]];
+function seenBox(L){const now=Date.now(),td=dayNo(now),G=SEEN.map(()=>[]);
+  L.slice().sort((a,b)=>seenAt(b)-seenAt(a)).forEach(x=>{const t=seenAt(x);G[SEEN.findIndex(g=>g[1](now-t,td-dayNo(t)))].push(x)});
+  const today=G[0].length+G[1].length;
+  return `<details class="adm-cfg" id="adm-ls"${AD.ls?' open':''}><summary>آخر ظهور الطلاب: ${G[0].length?G[0].length+' هسه، ':''}${today} اليوم من ${L.length}</summary><div class="adm-cfgb"><button class="btn sm" data-g="ls-re">حدّث القائمة</button>
+    ${G.map((g,i)=>g.length?`<div class="ls-g"><h3>${SEEN[i][0]} <span class="num">${g.length}</span></h3>${g.map(x=>{const t=seenAt(x),once=dayNo(t)===dayNo(ms(x.created)||t)&&dayNo(t)!==td;
+      return `<button class="ls-r" data-g="who" data-v="${x.id}"><span class="ls-n"><b>${E(x.name||x.email||'بدون اسم')}</b><small>${clock(t)}${once?'، يوم التسجيل بس وما رجع':''}</small></span><span class="ls-t${i?'':' on'}">${i?ago(t):'هسه'}</span></button>`}).join('')}</div>`:'').join('')}</div></details>`}
 const isGift=d=>!!(d.act&&d.act.k==='gift');
 function stOf(d){const now=Date.now(),c=d.created?d.created.toDate().getTime():now,te=trialEndOf(c),u=d.until?d.until.toDate().getTime():0;
   if(d.blocked)return['blocked','موقوف'];if(u>now){const g=isGift(d);return['paid',(g?'هدية لحد ':'مفعّل لحد ')+fmtD(new Date(u)),g?'gift':'paid']}if(te>now)return['trial','تجربة · باقي '+left(te-now)];return['wait',u?'انتهى الاشتراك':'انتهت التجربة']}
@@ -7230,12 +7260,13 @@ async function adminView(app){
   if(!AD.fSet&&AD.f==='wait'&&!cnt('wait')&&L.length)AD.f=cnt('trial')?'trial':'all';
   const q=AD.q.trim().toLowerCase();
   const rows=L.filter(x=>(AD.f==='all'||(AD.f==='gift'?gifted(x):stOf(x)[0]===AD.f))&&(!q||(x.name+' '+x.email+' '+x.id).toLowerCase().includes(q)));
-  app.innerHTML=`<div class="phead"><h1>لوحة الإدارة</h1><p>${L.length===0?'ماكو طلاب سجّلوا بعد':L.length===1?'طالب واحد سجّل':L.length===2?'طالبين سجّلوا':L.length+(L.length>2&&L.length<11?' طلاب':' طالب')+' سجّلوا'}. كل تفعيل توصل وياه رسالة منك للطالب.</p></div>${cfgBox()}<details class="adm-cfg" id="adm-fn"><summary>المسار: وين يوقفون الطلاب</summary><div class="adm-cfgb" id="adm-fnb"><p class="mut">افتحها حتى نجيب الأرقام.</p></div></details><details class="adm-cfg" id="adm-st"><summary>إحصائيات الطلاب: منو يدرس وشكد</summary><div class="adm-cfgb" id="adm-stb"><p class="mut">افتحها حتى نجيب الأرقام.</p></div></details>
+  app.innerHTML=`<div class="phead"><h1>لوحة الإدارة</h1><p>${L.length===0?'ماكو طلاب سجّلوا بعد':L.length===1?'طالب واحد سجّل':L.length===2?'طالبين سجّلوا':L.length+(L.length>2&&L.length<11?' طلاب':' طالب')+' سجّلوا'}. كل تفعيل توصل وياه رسالة منك للطالب.</p></div>${L.length?seenBox(L):''}${cfgBox()}<details class="adm-cfg" id="adm-fn"><summary>المسار: وين يوقفون الطلاب</summary><div class="adm-cfgb" id="adm-fnb"><p class="mut">افتحها حتى نجيب الأرقام.</p></div></details><details class="adm-cfg" id="adm-st"><summary>إحصائيات الطلاب: منو يدرس وشكد</summary><div class="adm-cfgb" id="adm-stb"><p class="mut">افتحها حتى نجيب الأرقام.</p></div></details>
   <div class="adm-bar"><input class="inp" id="adm-q" placeholder="ابحث بالاسم، الإيميل، أو رمز الحساب" value="${E(AD.q)}"><div class="chips">${F.map(f=>`<button class="chipb ${AD.f===f[0]?'on':''}" data-g="f" data-v="${f[0]}">${f[1]} <span class="num">${f[2]}</span></button>`).join('')}</div></div>
   <div class="adm-list">${rows.length?rows.map(x=>{const s=stOf(x),same=x.dev&&dev[x.dev].length>1?dev[x.dev].length-1:0;return `<div class="adm-u" data-uid="${x.id}">
-    <div class="adm-h">${x.photo?`<img src="${E(x.photo)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph"></span>'}<div class="adm-id"><b>${E(x.name||'بدون اسم')}</b><small>${E(x.email)}</small><small>الرمز <span class="num">${x.id.slice(0,6).toUpperCase()}</span> · سجّل ${fmtD(x.created&&x.created.toDate())}${x.last?' · آخر دخول '+fmtD(x.last.toDate()):''}</small></div><span class="st ${s[2]||s[0]}">${s[1]}</span></div>
+    <div class="adm-h">${x.photo?`<img src="${E(x.photo)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph"></span>'}<div class="adm-id"><b>${E(x.name||'بدون اسم')}</b><small>${E(x.email)}</small><small>الرمز <span class="num">${x.id.slice(0,6).toUpperCase()}</span> · سجّل ${fmtD(x.created&&x.created.toDate())}</small><small>آخر ظهور ${ago(seenAt(x))}</small></div><span class="st ${s[2]||s[0]}">${s[1]}</span></div>
     ${same?`<p class="adm-warn">نفس الجهاز مسجّل بـ${same===1?'حساب ثاني':same+' حسابات ثانية'}: ${dev[x.dev].filter(y=>y.id!==x.id).map(y=>E(y.email)).join('، ')}</p>`:''}
     <div class="adm-a"><button class="btn sm pri" data-g="act" data-v="paid">فعّل، دافع</button><button class="btn sm ga-gb" data-g="act" data-v="gift">${GIFTI}هدية مجانية</button>${x.until?'<button class="btn sm" data-g="unpay">ألغِ التفعيل</button>':''}<button class="btn sm ${x.blocked?'':'warn'}" data-g="${x.blocked?'unblock':'block'}">${x.blocked?'رجّع الحساب':'أوقف'}</button></div></div>`}).join(''):'<p class="mut" style="padding:20px 0">ماكو أحد بهالقائمة.</p>'}</div>`;
+  const lsD=document.getElementById('adm-ls');if(lsD)lsD.addEventListener('toggle',()=>{AD.ls=lsD.open});
   const fnD=document.getElementById('adm-fn');if(fnD)fnD.addEventListener('toggle',async()=>{if(!fnD.open||fnD.dataset.ld)return;fnD.dataset.ld=1;const b=document.getElementById('adm-fnb');
     try{const s=await db.collection('funnel').limit(1000).get(),F=s.docs.map(d=>d.data()),n=k=>F.filter(x=>x[k]).length,now=Date.now();
       const paid=AD.list.filter(x=>x.until&&x.until.toDate().getTime()>now).length,base=Math.max(1,n('s'));
@@ -7318,6 +7349,8 @@ document.addEventListener('click',async e=>{
   else if(g==='cfg-ch'){const n=+b.dataset.v;CFGD.lgch=CFGD.lgch.includes(n)?CFGD.lgch.filter(x=>x!==n):[...CFGD.lgch,n].sort();b.classList.toggle('on')}
   else if(g==='cfg-save'){CFGD.text=document.getElementById('cfg-text').value.trim();CFGD.examDate=document.getElementById('cfg-exam').value;b.disabled=true;
     try{await BVG.setCfg({lgch:CFGD.lgch,text:CFGD.text,examDate:CFGD.examDate});alertBar('انحفظت الإعدادات. الطلاب يشوفونها من يفتحون المنصة.')}catch(e){console.error(e);alertBar('ما انحفظت، جرّب مرة ثانية.')}finally{b.disabled=false}}
+  else if(g==='ls-re'){b.disabled=true;b.textContent='نحدّث…';AD.list=null;AD.ls=true;adminView(document.getElementById('app'))}
+  else if(g==='who'){AD.q=b.dataset.v;AD.f='all';AD.fSet=1;AD.ls=false;adminView(document.getElementById('app')).then(()=>{const c=document.querySelector('.adm-u');if(c)c.scrollIntoView({block:'center'})})}
   else if(g==='letter'){if(ACC&&ACC.act)BVGIFT.show(ACC.act)}
   else if(['act','unpay','block','unblock'].includes(g))adminAct(b);
 });
