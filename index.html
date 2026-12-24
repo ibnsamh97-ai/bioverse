@@ -2134,6 +2134,73 @@ html.gf-on,html.gf-on body{overflow:hidden}
 .fq-o .n,.fq-o .n:disabled{opacity:1;background:#C62440;color:#fff}
 @media (min-width:760px){.ld .fq{width:min(100%,720px);margin-inline:auto;padding:30px}}
 .ld-try{display:block;min-height:44px;padding:0;text-align:start;color:#FFC94A;font-weight:700}
+
+/* ---------- the competition ---------- */
+.dock a{min-width:0}
+.dock a span.ic{width:min(58px,100%)}
+.pod{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr) minmax(0,1fr);align-items:end;gap:8px;margin:0;padding:0}
+.pod li{display:grid;min-width:0;text-align:center}
+.pod .p1{order:2}.pod .p2{order:1}.pod .p3{order:3}
+.pod-n{display:grid;gap:1px;min-height:26px;padding-bottom:8px;align-content:end;color:#fff}
+.pod-n b{font:700 1.0625rem/1.5 var(--f-d);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod-n small{font-size:.9375rem;color:#D3CDE6}
+.pod-s{display:grid;align-content:start;padding:12px 4px 14px;border-radius:22px 22px 8px 8px;color:#221503;transform-origin:bottom;animation:pod-up .55s var(--out) both}
+.pod-s b{font:800 1.375rem/1.2 var(--f-d);opacity:.72}
+.pod-s small{font-size:.875rem;font-weight:600;line-height:1.5}
+.pod-s i{font:800 clamp(1.125rem,5vw,1.375rem)/1.35 var(--f-d);font-style:normal;white-space:nowrap}
+.p1 .pod-s{min-height:178px;background:#FFC94A;animation-delay:.24s}.p1 .pod-s b{font-size:2.5rem}.p1 .pod-s i{font-size:clamp(1.375rem,6.2vw,1.75rem)}
+.p2 .pod-s{min-height:140px;background:#D5DAE8;color:#161C2E;animation-delay:.12s}
+.p3 .pod-s{min-height:112px;background:#F0A874}
+@keyframes pod-up{from{transform:scaleY(.05);opacity:0}}
+.cp{display:grid;gap:16px;padding:30px 18px 24px;border-radius:32px;background:#1C1533;color:#fff;text-align:center}
+.cp h1{font:800 clamp(1.875rem,8.4vw,2.75rem)/1.35 var(--f-d);text-wrap:balance}
+.cp h2{font:800 clamp(1.5rem,6.6vw,2.125rem)/1.4 var(--f-d);text-wrap:balance}
+.cp-s{color:#D3CDE6;line-height:1.8;max-width:38ch;margin-inline:auto}
+.cp .pod{width:min(100%,460px);margin:6px auto 0}
+.cp-go{display:grid;gap:10px;justify-items:center;margin-top:6px}
+.cp-go .row{justify-content:center}
+.cp .btn{background:rgba(255,255,255,.13);color:#fff;border-color:transparent}
+.cp .cp-cta,.cp-f .btn{min-height:60px;width:min(100%,460px);font-size:1.1875rem;font-weight:700;background:#FFC94A;color:#221503}
+.cp-t{color:#D3CDE6}.cp-t b{color:#fff}
+.cp-me{line-height:1.8;max-width:34ch;margin-inline:auto}.cp-me b{color:#FFC94A}
+.cp-f{display:grid;gap:12px;width:min(100%,460px);text-align:start}
+.cp-f label{display:grid;gap:6px;font-weight:600}
+.cp-r{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:18px}
+.cp-r li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;line-height:1.8;color:var(--mut)}
+.cp-r svg{width:28px;height:28px;margin-top:2px;color:var(--fg)}
+.cp-r b{display:block;font:700 1.125rem/1.6 var(--f-d);color:var(--fg)}
+.cp-b{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;align-items:center;margin-bottom:12px;padding:14px 16px;border-radius:26px;background:#1C1533;color:#fff;transition:transform .16s var(--out)}
+.cp-b:active{transform:scale(.98)}
+.sec .cp-b{margin-top:14px}
+.cp-i{width:54px;height:auto}
+.cp-b b{display:block;font:700 1.0625rem/1.55 var(--f-d);text-wrap:balance}
+.cp-b small{display:block;margin-top:2px;font-size:.9375rem;color:#D3CDE6}
+.cp-b .btn{min-height:46px;padding-inline:20px;background:#FFC94A;color:#221503;border-color:transparent;font-weight:700}
+.cp-win{display:grid;gap:8px;justify-items:start;margin-bottom:12px;padding:20px;border-radius:26px;background:#FFC94A;color:#221503}
+.cp-win b{font:800 1.375rem/1.45 var(--f-d)}.cp-win p{line-height:1.8}
+.cp-win .btn{background:#221503;color:#FFC94A;border-color:transparent}
+.cp-cd p{font-weight:600;font-size:1.125rem}
+.cp-cd b{font:800 9rem/1 var(--f-d);animation:cp-pop .7s var(--out) both}
+@keyframes cp-pop{from{transform:scale(1.7);opacity:0}}
+.cp-sg{gap:3px}
+.cp-tm{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center}
+.cp-tm b{font:800 2.75rem/1 var(--f-d);text-align:center;font-variant-numeric:tabular-nums lining-nums}
+.cp-tm .low{color:#FF8495}
+.cpq .evp-q{min-height:118px}
+.cpq .evp-o button{animation:none}
+.cp-ar{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.cp-ar>.num{font:800 1.25rem/1 var(--f-d);text-align:center}
+.cp-ar small{display:block;color:var(--mut);line-height:1.6;overflow-wrap:anywhere;text-align:start}
+.cp-ar small[dir=ltr]{text-align:right}
+.cp-ar .wr{color:var(--bad);font-weight:600}
+#adm-cpb h3{font:700 1.0625rem/1.5 var(--f-d);margin-top:8px}
+@media (min-width:760px){.cp{padding:44px 40px 36px}.ld .cp{width:min(100%,820px);margin-inline:auto}}
+@media (prefers-reduced-motion:reduce){.pod-s,.cp-cd b{animation:none}}
+.lite .pod-s,.lite .cp-cd b{animation:none}
+.cp .inp{background:#fff;color:#221503;border-color:transparent;font-weight:500}
+.cp .inp::placeholder{color:#6B6480}
+.hm .ann,.hm .nudge{margin-bottom:12px}
+.lg-list .lg-r b{font-size:1.0313rem}
 </style>
 </head>
 <body class="gated">
@@ -2208,7 +2275,10 @@ function live(root=document){if(calm()||(navigator.connection&&navigator.connect
 
 /* ---- the three dots of the letter light up with the three tasks of the day ---- */
 function dots(root,st){if(!root)return;root.querySelectorAll('.wmk,.sym').forEach(s=>{s.classList.add('plan');[0,1,2].forEach(i=>{const c=s.querySelector('.d'+(i+1));if(c)c.classList.toggle('lit',!!st[i])})})}
-return {WM,SYM,img,live,dots,calm};
+/* the winners' steps: prizes always written on them, and whoever holds the place right now stands on top */
+const PRZ=[['3 أشهر','m3'],['شهرين','m2'],['شهر','m']];
+const pod=(r=[])=>`<ol class="pod">${PRZ.map((p,i)=>`<li class="p${i+1}"><span class="pod-n">${r[i]||''}</span><span class="pod-s"><b class="num">${i+1}</b><small>اشتراك</small><i>${p[0]}</i></span></li>`).join('')}</ol>`;
+return {WM,SYM,img,live,dots,calm,pod,PRZ};
 })();
 
 var qrcode=(()=>{var or=(L,T)=>()=>(T||L((T={exports:{}}).exports,T),T.exports);var vr=or((W,V)=>{var $=function(){var L=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,h=null,i=[],v={},_=function(a,f){r=n*4+17,t=function(e){for(var u=new Array(e),o=0;o<e;o+=1){u[o]=new Array(e);for(var d=0;d<e;d+=1)u[o][d]=null}return u}(r),B(0,0),B(r-7,0),B(0,r-7),E(),C(),m(a,f),n>=7&&N(a),h==null&&(h=ir(n,s,i)),U(h,f)},B=function(a,f){for(var e=-1;e<=7;e+=1)if(!(a+e<=-1||r<=a+e))for(var u=-1;u<=7;u+=1)f+u<=-1||r<=f+u||(0<=e&&e<=6&&(u==0||u==6)||0<=u&&u<=6&&(e==0||e==6)||2<=e&&e<=4&&2<=u&&u<=4?t[a+e][f+u]=!0:t[a+e][f+u]=!1)},y=function(){for(var a=0,f=0,e=0;e<8;e+=1){_(!0,e);var u=P.getLostPoint(v);(e==0||a>u)&&(a=u,f=e)}return f},C=function(){for(var a=8;a<r-8;a+=1)t[a][6]==null&&(t[a][6]=a%2==0);for(var f=8;f<r-8;f+=1)t[6][f]==null&&(t[6][f]=f%2==0)},E=function(){for(var a=P.getPatternPosition(n),f=0;f<a.length;f+=1)for(var e=0;e<a.length;e+=1){var u=a[f],o=a[e];if(t[u][o]==null)for(var d=-2;d<=2;d+=1)for(var c=-2;c<=2;c+=1)d==-2||d==2||c==-2||c==2||d==0&&c==0?t[u+d][o+c]=!0:t[u+d][o+c]=!1}},N=function(a){for(var f=P.getBCHTypeNumber(n),e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[Math.floor(e/3)][e%3+r-8-3]=u}for(var e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[e%3+r-8-3][Math.floor(e/3)]=u}},m=function(a,f){for(var e=s<<3|f,u=P.getBCHTypeInfo(e),o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<6?t[o][8]=d:o<8?t[o+1][8]=d:t[r-15+o][8]=d}for(var o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<8?t[8][r-o-1]=d:o<9?t[8][15-o-1+1]=d:t[8][15-o-1]=d}t[r-8][8]=!a},U=function(a,f){for(var e=-1,u=r-1,o=7,d=0,c=P.getMaskFunction(f),p=r-1;p>0;p-=2)for(p==6&&(p-=1);;){for(var b=0;b<2;b+=1)if(t[u][p-b]==null){var D=!1;d<a.length&&(D=(a[d]>>>o&1)==1);var A=c(u,p-b);A&&(D=!D),t[u][p-b]=D,o-=1,o==-1&&(d+=1,o=7)}if(u+=e,u<0||r<=u){u-=e,e=-e;break}}},H=function(a,f){for(var e=0,u=0,o=0,d=new Array(f.length),c=new Array(f.length),p=0;p<f.length;p+=1){var b=f[p].dataCount,D=f[p].totalCount-b;u=Math.max(u,b),o=Math.max(o,D),d[p]=new Array(b);for(var A=0;A<d[p].length;A+=1)d[p][A]=255&a.getBuffer()[A+e];e+=b;var R=P.getErrorCorrectPolynomial(D),I=K(d[p],R.getLength()-1),S=I.mod(R);c[p]=new Array(R.getLength()-1);for(var A=0;A<c[p].length;A+=1){var X=A+S.getLength()-c[p].length;c[p][A]=X>=0?S.getAt(X):0}}for(var Z=0,A=0;A<f.length;A+=1)Z+=f[A].totalCount;for(var J=new Array(Z),Q=0,A=0;A<u;A+=1)for(var p=0;p<f.length;p+=1)A<d[p].length&&(J[Q]=d[p][A],Q+=1);for(var A=0;A<o;A+=1)for(var p=0;p<f.length;p+=1)A<c[p].length&&(J[Q]=c[p][A],Q+=1);return J},ir=function(a,f,e){for(var u=Y.getRSBlocks(a,f),o=G(),d=0;d<e.length;d+=1){var c=e[d];o.put(c.getMode(),4),o.put(c.getLength(),P.getLengthInBits(c.getMode(),a)),c.write(o)}for(var p=0,d=0;d<u.length;d+=1)p+=u[d].dataCount;if(o.getLengthInBits()>p*8)throw"code length overflow. ("+o.getLengthInBits()+">"+p*8+")";for(o.getLengthInBits()+4<=p*8&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=p*8||(o.put(g,8),o.getLengthInBits()>=p*8));)o.put(l,8);return H(o,u)};v.addData=function(a,f){f=f||"Byte";var e=null;switch(f){case"Numeric":e=q(a);break;case"Alphanumeric":e=z(a);break;case"Byte":e=rr(a);break;case"Kanji":e=tr(a);break;default:throw"mode:"+f}i.push(e),h=null},v.isDark=function(a,f){if(a<0||r<=a||f<0||r<=f)throw a+","+f;return t[a][f]},v.getModuleCount=function(){return r},v.make=function(){if(n<1){for(var a=1;a<40;a++){for(var f=Y.getRSBlocks(a,s),e=G(),u=0;u<i.length;u++){var o=i[u];e.put(o.getMode(),4),e.put(o.getLength(),P.getLengthInBits(o.getMode(),a)),o.write(e)}for(var d=0,u=0;u<f.length;u++)d+=f[u].dataCount;if(e.getLengthInBits()<=d*8)break}n=a}_(!1,y())},v.createTableTag=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+f+"px;",e+='">',e+="<tbody>";for(var u=0;u<v.getModuleCount();u+=1){e+="<tr>";for(var o=0;o<v.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+a+"px;",e+=" height: "+a+"px;",e+=" background-color: ",e+=v.isDark(u,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>",e},v.createSvgTag=function(a,f,e,u){var o={};typeof arguments[0]=="object"&&(o=arguments[0],a=o.cellSize,f=o.margin,e=o.alt,u=o.title),a=a||2,f=typeof f>"u"?a*4:f,e=typeof e=="string"?{text:e}:e||{},e.text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,u=typeof u=="string"?{text:u}:u||{},u.text=u.text||null,u.id=u.text?u.id||"qrcode-title":null;var d=v.getModuleCount()*a+f*2,c,p,b,D,A="",R;for(R="l"+a+",0 0,"+a+" -"+a+",0 0,-"+a+"z ",A+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',A+=o.scalable?"":' width="'+d+'px" height="'+d+'px"',A+=' viewBox="0 0 '+d+" "+d+'" ',A+=' preserveAspectRatio="xMinYMin meet"',A+=u.text||e.text?' role="img" aria-labelledby="'+F([u.id,e.id].join(" ").trim())+'"':"",A+=">",A+=u.text?'<title id="'+F(u.id)+'">'+F(u.text)+"</title>":"",A+=e.text?'<description id="'+F(e.id)+'">'+F(e.text)+"</description>":"",A+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',A+='<path d="',b=0;b<v.getModuleCount();b+=1)for(D=b*a+f,c=0;c<v.getModuleCount();c+=1)v.isDark(b,c)&&(p=c*a+f,A+="M"+p+","+D+R);return A+='" stroke="transparent" fill="black"/>',A+="</svg>",A},v.createDataURL=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f;return fr(e,e,function(d,c){if(u<=d&&d<o&&u<=c&&c<o){var p=Math.floor((d-u)/a),b=Math.floor((c-u)/a);return v.isDark(b,p)?0:1}else return 1})},v.createImgTag=function(a,f,e){a=a||2,f=typeof f>"u"?a*4:f;var u=v.getModuleCount()*a+f*2,o="";return o+="<img",o+=' src="',o+=v.createDataURL(a,f),o+='"',o+=' width="',o+=u,o+='"',o+=' height="',o+=u,o+='"',e&&(o+=' alt="',o+=F(e),o+='"'),o+="/>",o};var F=function(a){for(var f="",e=0;e<a.length;e+=1){var u=a.charAt(e);switch(u){case"<":f+="&lt;";break;case">":f+="&gt;";break;case"&":f+="&amp;";break;case'"':f+="&quot;";break;default:f+=u;break}}return f},ur=function(a){var f=1;a=typeof a>"u"?f*2:a;var e=v.getModuleCount()*f+a*2,u=a,o=e-a,d,c,p,b,D,A={"\u2588\u2588":"\u2588","\u2588 ":"\u2580"," \u2588":"\u2584","  ":" "},R={"\u2588\u2588":"\u2580","\u2588 ":"\u2580"," \u2588":" ","  ":" "},I="";for(d=0;d<e;d+=2){for(p=Math.floor((d-u)/f),b=Math.floor((d+1-u)/f),c=0;c<e;c+=1)D="\u2588",u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/f))&&(D=" "),u<=c&&c<o&&u<=d+1&&d+1<o&&v.isDark(b,Math.floor((c-u)/f))?D+=" ":D+="\u2588",I+=a<1&&d+1>=o?R[D]:A[D];I+=`
@@ -2302,7 +2372,7 @@ const el=(html)=>{const t=document.createElement('template');t.innerHTML=html.tr
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const IC={
- home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
+ home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',cup:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5.500H3.500C3.500 9 5 10.500 7.500 11M17 5.500h3.500c0 3.500-1.500 5-4 5.500M12 14v4M8 21h8M9.500 18h5"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
  flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 15h9"/>',doc:'<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/>',
  cards:'<rect x="4" y="6" width="12" height="15" rx="2"/><path d="M8 3h10a2 2 0 012 2v13"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',fire:'<path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
@@ -5866,13 +5936,16 @@ document.addEventListener('click',async e=>{
 });
 
 'use strict';
-/* ===== social: تحدي الأسبوع (weekly challenge), leaderboard, provinces, hall of fame =====
+/* ===== social: مسابقة الأسبوع (weekly competition), leaderboard, provinces, hall of fame =====
    Firestore: league/{week}/s/{uid} {name,gov,score(0-20),time(sec),at}. Every attempt draws a fresh random set;
    only the student's best attempt (higher score, then faster) is written. */
 const GOVS=['بغداد','البصرة','نينوى','أربيل','النجف','كربلاء','بابل','ذي قار','الأنبار','ديالى','صلاح الدين','كركوك','واسط','ميسان','المثنى','القادسية','دهوك','السليمانية','حلبجة'];
-const LG_N=20,LG_SEC=600;
-const lgWeekN=()=>Math.floor((dn()+5)/7);              // weeks run Saturday → Friday
-const lgWeek=(off=0)=>'w'+(lgWeekN()+off);
+const LG_N=20,LG_T1=15,LG_T2=10,LG_FAST=5;               // 15 s a question, 10 s for the last five
+/* first round with prizes starts Fri 25 Dec 2026 on its own board ('c' keys). On those boards score = right answers − time/1000,
+   so the server's own order already breaks ties by speed and three reads give the true winners. */
+const CP0=2974,grWeek=()=>'w'+Math.floor((dn()+5)/7);
+const lgWeekN=()=>Math.max(CP0,Math.floor((dn()+5)/7));              // weeks run Saturday → Friday
+const lgWeek=(off=0)=>(lgWeekN()+off<CP0?'w':'c')+(lgWeekN()+off);
 const lgLeft=()=>(lgWeekN()+1)*7-5-dn();               // days until the week resets (1 = ends tonight)
 const lgOnline=()=>!!(window.BVG&&BVG.lg&&BVG.user);
 const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s)%60).padStart(2,'0');
@@ -5888,7 +5961,7 @@ function lgName(){const n=(S.lgName||S.prof.name||(window.BVG&&BVG.user&&BVG.use
 function lgPool(){
   const chs=lgChs(),out=[];
   CHS.filter(C=>chs.includes(C.n)).forEach(C=>C.lessons.forEach(L=>L.blocks.forEach(b=>{
-    if(b.t!=='quiz'||b.o.filter(o=>o[0]==='*').length!==1)return;out.push({q:b.q,o:b.o,ch:C.n,lid:L.id})})));
+    if(b.t!=='quiz'||b.o.filter(o=>o[0]==='*').length!==1)return;if(b.q.length+b.o.join('').length<190)out.push({q:b.q,o:b.o,ch:C.n,lid:L.id})})));
   return out;
 }
 function lgDraw(){
@@ -5898,7 +5971,8 @@ function lgDraw(){
   const lanes=Object.values(by).map(fresh),out=[];let i=0;
   while(out.length<LG_N&&lanes.some(l=>l.length)){const l=lanes[i%lanes.length];if(l.length)out.push(l.shift());i++}
   S.lgSeen=[...seen,...out.map(x=>x.q)].slice(-160);save();
-  return shuffle(out).map(x=>{const os=shuffle(x.o);return {q:x.q,lid:x.lid,ch:x.ch,o:os.map(o=>o.replace(/^\*/,'')),ok:os.findIndex(o=>o[0]==='*')}});
+  const len=x=>x.q.length+x.o.join('').length,sh=out.slice().sort((a,b)=>len(a)-len(b)).slice(0,LG_FAST); // the 10-second ones are the shortest
+  return shuffle(out.filter(x=>!sh.includes(x))).concat(shuffle(sh)).map(x=>{const os=shuffle(x.o);return {q:x.q,lid:x.lid,ch:x.ch,o:os.map(o=>o.replace(/^\*/,'')),ok:os.findIndex(o=>o[0]==='*')}});
 }
 
 /* ---- data: tiny read budget (Spark plan), cached in memory ---- */
@@ -5907,99 +5981,115 @@ const lgKeep=()=>{try{const now=Date.now();for(const k in LGC)if(now-LGC[k].at>8
 async function lgTop(w,n,ttl){
   const k=w+':'+n,c=LGC[k];if(c&&Date.now()-c.at<(ttl===undefined?300e3:ttl))return c.rows;
   if(!lgOnline())return [];
-  const rows=(await BVG.lg.top(w,n)).sort((a,b)=>b.score-a.score||a.time-b.time);
+  const rows=(await BVG.lg.top(w,n)).map(r=>w[0]==='c'?Object.assign({},r,{score:Math.ceil(r.score-1e-9)}):r).sort((a,b)=>b.score-a.score||a.time-b.time);
   LGC[k]={at:Date.now(),rows};lgKeep();return rows;
 }
 const lgBust=()=>{for(const k in LGC)delete LGC[k];lgKeep()};
 const medal=i=>i===0?'gold':i===1?'silver':i===2?'bronze':'';
 function lgRow(r,i,me){return `<li class="lg-r ${medal(i)}${r.me?' me':''}"><span class="lg-n num">${i+1}</span><span class="lg-nm"><b>${esc(r.name||'طالب')}</b><small>${esc(r.gov||'')}</small></span><span class="lg-sc"><b class="num">${r.score}<small>/${LG_N}</small></b><small class="num">${mmss(r.time||0)}</small></span></li>`}
 
-/* ---- home card ---- */
-function lgHome(){
-  const w=lgWeek(),mine=S.lg[w],d=lgLeft();
-  return `<section class="lg-card" id="lg-card">
-    <div class="lg-hd"><div><p class="k">تحدي الأسبوع · ${esc(lgChLabel())}</p><h2>${mine?'نتيجتك '+mine.score+' من '+LG_N:'مين الأول هالأسبوع؟'}</h2></div><span class="lg-end">${d<=1?'ينتهي الليلة':'باقي '+d+' أيام'}</span></div>
-    <div class="lg-body"><ol class="lg-list" id="lg-top">${'<li class="lg-r sk"><span></span></li>'.repeat(3)}</ol>
-    <div class="lg-side"><p class="lg-me" id="lg-me">${mine?`أحسن نتيجة إلك: <b class="num">${mine.score}/${LG_N}</b> بـ<b class="num">${mmss(mine.time)}</b>. عيده بأسئلة جديدة وحسّن مركزك.`:`${LG_N} سؤال و10 دقايق. كل دخلة أسئلة جديدة، وتنحسب أحسن نتيجة إلك. اسمك يطلع هنا لكل الطلاب.`}</p>
-    <div class="row"><a class="btn pri" href="#chal">${ic('bolt')} ${mine?'عيد التحدي':'ادخل التحدي'}</a><a class="btn sm" href="#league">الترتيب الكامل</a></div>
-    <p class="lg-champ" id="lg-champ" hidden></p></div></div></section>`;
-}
-async function lgHomeLoad(){
-  const box=$('#lg-top');if(!box)return;
-  if(!lgOnline()){box.innerHTML='<li class="lg-empty">الترتيب يظهر بالنسخة الأونلاين.</li>';return}
-  try{
-    const rows=await lgTop(lgWeek(),8);if(!box.isConnected)return;
-    const mi=rows.findIndex(r=>r.me),show=rows.slice(0,5);
-    box.innerHTML=show.length?show.map((r,i)=>lgRow(r,i)).join('')+(mi>4?`<li class="lg-gap" aria-hidden="true">…</li>${lgRow(rows[mi],mi)}`:''):'<li class="lg-empty">ماكو أحد دخل هالأسبوع بعد. ادخل هسه وكون الأول، واسمك يطلع لكل الطلاب.</li>';
-    const ch=await lgTop(lgWeek(-1),3,6*3600e3),cp=$('#lg-champ');
-    if(ch.length&&cp&&cp.isConnected){cp.hidden=false;cp.innerHTML=`${ic('star')} بطل الأسبوع الفات: <b>${esc(ch[0].name)}</b>${ch[0].gov?' من '+esc(ch[0].gov):''} بـ<span class="num">${ch[0].score}/${LG_N}</span>`}
-  }catch(e){console.error('[lg]',e);if(box.isConnected)box.innerHTML='<li class="lg-empty">ما گدرنا نجيب الترتيب هسه. ارجع بعد شوية.</li>'}
-}
+/* ---- the competition: prizes, time left, banner ---- */
+const PRZ=BR.PRZ.map(x=>x[0]),RANK=['الأول','الثاني','الثالث'];
+const arN=(n,a,b,c,d)=>n===1?a:n===2?b:n+' '+(n<11?c:d);
+const cpQs=i=>i<LG_N-LG_FAST?LG_T1:LG_T2;
+function cpLeft(){const e=new Date();e.setHours(0,0,0,0);const m=Math.max(1,Math.floor((e.getTime()+lgLeft()*864e5-Date.now())/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);
+  const D=arN(d,'يوم','يومين','أيام','يوم'),H=arN(h,'ساعة','ساعتين','ساعات','ساعة');return d?D+(h&&d<8?' و'+H:''):h?H:arN(m,'دقيقة','دقيقتين','دقايق','دقيقة')}
+const CPB='<svg class="cp-i" viewBox="0 0 64 56" aria-hidden="true"><rect x="2" y="30" width="19" height="26" rx="5" fill="#D5DAE8"/><rect x="22.500" y="18" width="19" height="38" rx="5" fill="#FFC94A"/><rect x="43" y="37" width="19" height="19" rx="5" fill="#F0A874"/><path d="M32 1l2.700 5.500 6 .900-4.350 4.200 1.050 6L32 14.700l-5.400 2.900 1.050-6L23.300 7.400l6-.900z" fill="#FFC94A"/></svg>';
+function cpBanner(){const m=S.lg[lgWeek()];return `<div id="cp-w"></div><a class="cp-b" href="#chal">${CPB}<span><b>${m?`نتيجتك ${m.score} من ${LG_N}`:'مسابقة الأسبوع'}</b><small>${m?'بمسابقة الأسبوع. ':''}الأول ياخذ اشتراك 3 أشهر. باقي ${cpLeft().split(' و')[0]}</small></span><span class="btn">${m?'حسّنها':'ادخل'}</span></a>`}
+/* a winner hears about it on the home page as soon as the week is over */
+async function cpWin(){const k=lgWeek(-1),b=$('#cp-w');if(!b||k[0]!=='c'||!lgOnline()||S.cpw===k)return;
+  try{const R=await lgTop(k,3,6*3600e3),i=R.findIndex(r=>r.me);if(i<0||!b.isConnected)return;
+    b.innerHTML=`<div class="cp-win"><b>مبروك! طلعت ${RANK[i]} بمسابقة الأسبوع الفات</b><p>جائزتك اشتراك ${PRZ[i]}. يفعّلها إلك مؤمن بيده، وتوصلك رسالة هنا.</p><button class="btn" data-act="cp-ok" data-v="${k}">تمام</button></div>`}catch(e){console.error('[cp]',e)}}
+const podName=r=>r?`<b>${esc(String(r.name||'طالب').split(' ')[0])}</b><small class="num">${r.score}/${LG_N}</small>`:'<b>مكانك؟</b>';
 
-/* ---- the challenge ---- */
+/* ---- the competition page ---- */
 let LG=null;
+function cpForm(){const g=lgGov();return `<form class="cp-f" id="cp-f"><label>اسمك اللي يشوفه الطلاب<input class="inp" id="lg-name" maxlength="40" value="${esc(lgName())}" placeholder="مثلاً: علي حسين" autocomplete="name"></label>
+    <label>محافظتك<select class="inp" id="lg-gov"><option value="">اختار محافظتك</option>${GOVS.map(x=>`<option${x===g?' selected':''}>${x}</option>`).join('')}</select></label><button class="btn" data-act="lg-go" type="button">يلا، نبدي</button></form>`}
 function vChal(){
   setAc(0);app.className='wrap narrow';
   if(LG&&LG.run)return lgQ();
-  const w=lgWeek(),mine=S.lg[w],g=lgGov();
-  app.innerHTML=`<a class="back" href="#home">${ic('right')} الرئيسية</a>
-  <div class="prize">${ic('star')}<span><b>جائزة:</b> اطلع الأول بتحدي الأسبوع خلال أسبوعك الأول على المنصة، وتاخذ تفعيل شهر كامل مجاناً.</span></div><div class="phead"><h1>تحدي الأسبوع</h1><p>${LG_N} سؤال من ${esc(lgChLabel())}، وعندك 10 دقايق. كل مرة تدخل تطلعلك أسئلة جديدة، وبالترتيب تنحسب أحسن نتيجة إلك: الأكثر درجة، وإذا تعادلتوا يتقدم الأسرع.</p></div>
-  ${mine?`<div class="lg-best"><span>أحسن نتيجة إلك هالأسبوع</span><b class="num">${mine.score}/${LG_N}</b><small class="num">${mmss(mine.time)}</small></div>`:''}
-  <section class="sec"><h2>شلون يطلع اسمك بالترتيب</h2><div class="form">
-    <label>اسمك اللي يشوفه الطلاب<input class="inp" id="lg-name" maxlength="40" value="${esc(lgName())}" placeholder="مثلاً: علي حسين" autocomplete="name"></label>
-    <label>محافظتك<select class="inp" id="lg-gov"><option value="">اختار محافظتك</option>${GOVS.map(x=>`<option${x===g?' selected':''}>${x}</option>`).join('')}</select></label></div>
-    <p class="mut" style="font-size:.875rem;margin-top:8px">يكفي اسمين. الترتيب يتصفّر كل سبت.</p>
-    <div class="row" style="margin-top:14px"><button class="btn pri" data-act="lg-go">${ic('bolt')} ابدأ التحدي</button><a class="btn" href="#league">شوف الترتيب</a></div></section>`;
+  const mine=S.lg[lgWeek()];
+  app.innerHTML=`<section class="cp"><h1>الأول ياخذ اشتراك 3 أشهر</h1><p class="cp-s">مسابقة كل أسبوع لكل طلاب المنصة. ${LG_N} سؤال من ${esc(lgChLabel())}، والوقت ضدك.</p>
+    <div id="cp-pod">${BR.pod()}</div>
+    <div class="cp-go">${mine?`<p class="cp-me">أحسن نتيجة إلك <b class="num">${mine.score}/${LG_N}</b> بـ<b class="num">${mmss(mine.time)}</b> <span id="cp-rk"></span></p>`:''}
+      <button class="btn cp-cta" data-act="cp-in">${mine?'حاول مرة ثانية':'ادخل المسابقة'}</button><p class="cp-t">باقي <b>${cpLeft()}</b>. تخلص الجمعة 12 بالليل.</p></div></section>
+  <section class="sec"><h2>شلون تفوز</h2><ul class="cp-r">
+    <li>${ic('clock')}<span><b>${LG_T1} ثانية لكل سؤال</b>وآخر ${LG_FAST} أسئلة ${LG_T2} ثواني بس. اللي ما تلحگ عليه ينحسب غلط.</span></li>
+    <li>${ic('star')}<span><b>الأكثر درجة يفوز</b>وإذا تساويتوا، يفوز الأسرع.</span></li>
+    <li>${ic('bolt')}<span><b>حاول شگد ما تريد</b>كل مرة أسئلة جديدة، وتنحسب أحسن نتيجة إلك.</span></li>
+    <li>${ic('cup')}<span><b>الجوائز لأول ثلاثة</b>بعد ما تخلص المسابقة، مؤمن يراجع النتائج ويفعّل الاشتراك للفائزين.</span></li></ul></section>
+  <section class="sec"><div class="hm-h"><h2>الترتيب هسه</h2><a class="btn sm" href="#league">الترتيب الكامل</a></div><ol class="lg-list" id="lg-top" style="margin-top:14px">${'<li class="lg-r sk"><span></span></li>'.repeat(3)}</ol></section>
+  <section class="sec" id="cp-last" hidden></section>`;
+  cpLoad();
+}
+async function cpLoad(){
+  const box=$('#lg-top');if(!lgOnline()){box.innerHTML='<li class="lg-empty">الترتيب يظهر بالنسخة الأونلاين.</li>';return}
+  try{
+    const w=lgWeek(),R=await lgTop(w,100,120e3);if(!box.isConnected)return;const mi=R.findIndex(r=>r.me);
+    if(mi>=0&&better(R[mi],S.lg[w])){S.lg[w]={score:R[mi].score,time:R[mi].time,at:Date.now()};save()}
+    $('#cp-pod').innerHTML=BR.pod([0,1,2].map(i=>podName(R[i])));const rk=$('#cp-rk');if(rk&&mi>=0)rk.innerHTML=`ومركزك <b class="num">${mi+1}</b>`;
+    box.innerHTML=R.length?R.slice(0,10).map((r,i)=>lgRow(r,i)).join('')+(mi>9?`<li class="lg-gap" aria-hidden="true">…</li>${lgRow(R[mi],mi)}`:''):'<li class="lg-empty">ماكو أحد دخل بعد. ادخل هسه وتصير الأول.</li>';
+    const L=await lgTop(lgWeek(-1),3,6*3600e3),b=$('#cp-last');if(L.length&&b&&b.isConnected){b.hidden=false;b.innerHTML=`<h2>أبطال الأسبوع الفات</h2><ol class="lg-list" style="margin-top:14px">${L.map((r,i)=>lgRow(r,i)).join('')}</ol>`}
+  }catch(e){console.error('[lg]',e);if(box.isConnected)box.innerHTML='<li class="lg-empty">ما گدرنا نجيب الترتيب هسه. ارجع بعد شوية.</li>'}
 }
 function lgStart(){
-  const name=($('#lg-name').value||'').trim().replace(/\s+/g,' ').slice(0,40),gov=$('#lg-gov').value;
-  if(name.split(' ').filter(Boolean).length<1||name.length<3){toast('اكتب اسمك حتى يطلع بالترتيب');$('#lg-name').focus();return}
+  const N=$('#lg-name'),name=(N?N.value:S.lgName||'').trim().replace(/\s+/g,' ').slice(0,40),gov=N?$('#lg-gov').value:lgGov();
+  if(name.length<3){toast('اكتب اسمك حتى يطلع بالترتيب');N&&N.focus();return}
   if(!gov){toast('اختار محافظتك');$('#lg-gov').focus();return}
   S.lgName=name;S.lgGov=gov;save();
   const qs=lgDraw();if(qs.length<5){toast('ماكو أسئلة كافية بهذا الفصل');return}
-  LG={run:true,w:lgWeek(),qs,i:0,ans:[],t0:Date.now(),name,gov};lgQ();
+  LG={run:true,w:lgWeek(),qs,i:0,ans:[],used:0,name,gov,cd:3};lgQ();window.scrollTo(0,0);
 }
-function lgTick(){const t=$('#lg-t');if(!t||!LG||!LG.run)return;const left=LG_SEC-(Date.now()-LG.t0)/1000;
-  if(left<=0){lgEnd();return}t.textContent=mmss(left);t.classList.toggle('low',left<60)}
+const lgBar=()=>`<div class="evp-b"><button class="evp-x" data-act="lg-quit" aria-label="سلّم واطلع">${ic('x')}</button><span class="evp-s cp-sg">${LG.qs.map((q,i)=>`<i class="${i<LG.i?(LG.ans[i]===q.ok?'y':'n'):i===LG.i?'c':''}"></i>`).join('')}</span></div>`;
 function lgQ(){
-  const q=LG.qs[LG.i];app.className='wrap narrow';
-  app.innerHTML=`<div class="lg-run" data-c="${q.ch}"><div class="lg-bar"><span class="num">${LG.i+1} / ${LG.qs.length}</span><div class="bar"><i style="width:${LG.i/LG.qs.length*100}%"></i></div><b class="lg-t num" id="lg-t">${mmss(LG_SEC-(Date.now()-LG.t0)/1000)}</b></div>
-    <div class="lg-q"><span class="tag a">${CHS[q.ch-1].name}</span><p>${fmt(q.q)}</p></div>
-    <div class="lg-os">${q.o.map((o,j)=>`<button class="lg-o" data-act="lg-a" data-v="${j}">${fmt(o)}</button>`).join('')}</div>
-    <button class="btn sm lg-quit" data-act="lg-quit">إنهاء وتسليم</button></div>`;
-  const iv=setInterval(lgTick,500);cleanups.push(()=>clearInterval(iv));
+  app.className='wrap narrow evw';clearInterval(lgQ.iv);
+  if(LG.cd){app.innerHTML=`<section class="evp e-fin cp-cd" aria-live="assertive"><p>${LG_T1} ثانية لكل سؤال. ركّز!</p><b class="num">${LG.cd}</b></section>`;
+    const t=setTimeout(()=>{if(!LG||!LG.run)return;LG.cd--;if(location.hash==='#chal')lgQ()},800);cleanups.push(()=>clearTimeout(t));return}
+  const q=LG.qs[LG.i],sec=cpQs(LG.i);if(LG.at!==LG.i){LG.at=LG.i;LG.t0=Date.now()}
+  const gone=(Date.now()-LG.t0)/1000,fast=sec===LG_T2;
+  app.innerHTML=`<section class="evp run e-fin cpq">${lgBar()}
+    <div class="cp-tm"><b class="num" id="lg-t">${Math.max(0,Math.ceil(sec-gone))}</b><div class="evp-t"><i style="animation-duration:${sec}s;animation-delay:-${gone.toFixed(2)}s"></i></div></div>
+    <p class="evp-k">${fast&&LG.i===LG_N-LG_FAST?`آخر ${LG_FAST} أسئلة: ${LG_T2} ثواني بس!`:`السؤال ${LG.i+1} من ${LG.qs.length}، ${CHS[q.ch-1].name}`}</p><div class="evp-q">${fmt(q.q)}</div>
+    <div class="evp-o">${q.o.map((o,j)=>`<button data-act="lg-a" data-v="${j}"><span>${fmt(o)}</span></button>`).join('')}</div></section>`;
+  lgQ.iv=setInterval(()=>{const t=$('#lg-t');if(!t||!LG||!LG.run||LG.lock)return;const l=sec-(Date.now()-LG.t0)/1000;if(l<=0){lgAnswer(-1);return}t.textContent=Math.ceil(l);t.classList.toggle('low',l<=5)},100);
+  cleanups.push(()=>clearInterval(lgQ.iv));
 }
-function lgAnswer(b){
-  if(!LG||!LG.run||LG.lock)return;LG.lock=true;const q=LG.qs[LG.i],v=+b.dataset.v,ok=v===q.ok;LG.ans[LG.i]=v;
-  $$('.lg-o').forEach((x,j)=>{x.disabled=true;if(j===q.ok)x.classList.add('ok');else if(x===b)x.classList.add('no')});
-  setTimeout(()=>{LG.lock=false;if(!LG||!LG.run)return;LG.i++;if(LG.i>=LG.qs.length)lgEnd();else lgQ()},ok?450:1100);
+function lgAnswer(v){
+  if(!LG||!LG.run||LG.lock||LG.cd)return;LG.lock=true;clearInterval(lgQ.iv);const q=LG.qs[LG.i],ok=v===q.ok,sec=cpQs(LG.i);LG.ans[LG.i]=v;LG.used+=Math.min(sec,(Date.now()-LG.t0)/1000);
+  const b=$('.evp-t i');if(b)b.style.animationPlayState='paused';if(v<0&&$('#lg-t'))$('#lg-t').textContent='0';sfx(ok?'ok':'no');
+  $$('.evp-o button').forEach((x,j)=>{x.disabled=true;if(j===q.ok)x.classList.add('y');else if(j===v)x.classList.add('n')});
+  setTimeout(()=>{if(!LG||!LG.run)return;LG.lock=false;LG.i++;if(LG.i>=LG.qs.length)lgEnd();else if(location.hash==='#chal')lgQ()},ok?420:1100);
 }
 async function lgEnd(){
-  if(!LG||!LG.run)return;LG.run=false;
-  const time=Math.min(LG_SEC,Math.round((Date.now()-LG.t0)/1000)),score=LG.qs.filter((q,i)=>LG.ans[i]===q.ok).length,res={score,time};
+  if(!LG||!LG.run)return;LG.run=false;clearInterval(lgQ.iv);
+  for(let i=0;i<LG.qs.length;i++)if(LG.ans[i]===undefined){LG.ans[i]=-1;LG.used+=cpQs(i)}
+  const time=Math.round(LG.used*10)/10,score=LG.qs.filter((q,i)=>LG.ans[i]===q.ok).length,res={score,time};
   const w=LG.w,prev=S.lg[w],isBest=better(res,prev);if(isBest)S.lg[w]={score,time,at:Date.now()};
   const dk=today();S.lgDay=S.lgDay&&S.lgDay.d===dk?S.lgDay:{d:dk,n:0};S.lgDay.n++;save();
-  if(score&&S.lgDay.n<=5)gain(score,'تحدي الأسبوع');
+  if(score&&S.lgDay.n<=5)gain(score,'المسابقة');
   location.hash!=='#chal'?history.replaceState(null,'','#chal'):0;
-  const wrong=LG.qs.map((q,i)=>({q,i})).filter(x=>LG.ans[x.i]!==x.q.ok);
-  app.innerHTML=`<div class="lg-res"><p class="k">${score===LG_N?'علامة كاملة!':score>=15?'عاشت إيدك':score>=10?'زين، وتگدر أحسن':'ولا يهمك، عيده'}</p>
-    <div class="lg-big num">${score}<small>/${LG_N}</small></div><p class="mut">الوقت <b class="num">${mmss(time)}</b>${isBest&&prev?' · هذي أحسن نتيجة إلك هالأسبوع':!isBest?` · أحسن نتيجة إلك تبقى <b class="num">${prev.score}/${LG_N}</b>`:''}</p>
-    <p class="lg-rank" id="lg-rank">${lgOnline()?'نحسب مركزك…':''}</p>
-    <div class="row" style="justify-content:center"><button class="btn pri" data-act="lg-again">${ic('bolt')} عيده بأسئلة جديدة</button><button class="btn" data-act="lg-story">${ic('star')} شارك نتيجتك</button><a class="btn" href="#league">الترتيب</a></div></div>
-    ${wrong.length?`<details class="sec lg-wd"><summary>راجع الأسئلة اللي غلطت بيها <small>${wrong.length} ${wrong.length===1?'سؤال':wrong.length===2?'سؤالين':wrong.length<11?'أسئلة':'سؤال'}</small></summary><div class="lg-wr">${wrong.map(x=>`<div class="lg-w"><p>${fmt(x.q.q)}</p><span class="ok">${ic('check')} ${fmt(x.q.o[x.q.ok])}</span>${LG.ans[x.i]!==undefined?`<span class="no">${ic('x')} ${fmt(x.q.o[LG.ans[x.i]])}</span>`:'<span class="no">ما جاوبته</span>'}<a class="ac" href="#${x.q.lid}">ارجع للدرس</a></div>`).join('')}</div></details>`:''}`;
+  const wrong=LG.qs.map((q,i)=>({q,i})).filter(x=>LG.ans[x.i]!==x.q.ok);app.className='wrap narrow';
+  app.innerHTML=`<section class="cp cp-res"><h1><span class="num">${score}</span> من <span class="num">${LG.qs.length}</span></h1><p class="cp-s">بـ<b class="num">${mmss(time)}</b>${isBest&&prev?'. هذي أحسن نتيجة إلك':!isBest?`. أحسن نتيجة إلك تبقى <b class="num">${prev.score}/${LG_N}</b>`:''}</p>
+    <div id="cp-pod">${BR.pod()}</div><p class="cp-me" id="lg-rank" aria-live="polite">${lgOnline()?'نحسب مركزك…':''}</p>
+    <div class="cp-go"><button class="btn cp-cta" data-act="lg-again">حاول مرة ثانية</button><div class="row"><button class="btn" data-act="lg-story">${ic('star')} شارك نتيجتك</button><button class="btn" data-act="cp-home">صفحة المسابقة</button></div></div></section>
+    ${wrong.length?`<details class="sec lg-wd"><summary>راجع الأسئلة اللي غلطت بيها <small>${arN(wrong.length,'سؤال','سؤالين','أسئلة','سؤال')}</small></summary><div class="lg-wr">${wrong.map(x=>`<div class="lg-w"><p>${fmt(x.q.q)}</p><span class="ok">${ic('check')} ${fmt(x.q.o[x.q.ok])}</span>${LG.ans[x.i]>=0?`<span class="no">${ic('x')} ${fmt(x.q.o[LG.ans[x.i]])}</span>`:'<span class="no">خلص وقته</span>'}<a class="ac" href="#${x.q.lid}">ارجع للدرس</a></div>`).join('')}</div></details>`:''}`;
   window.scrollTo(0,0);LG.res=res;
   if(!lgOnline())return;
   const rk=$('#lg-rank');
   try{
-    if(isBest){await BVG.lg.put(w,{name:LG.name,gov:LG.gov,score:S.lg[w].score,time:S.lg[w].time});lgBust()}
-    const rows=await lgTop(w,100,0),i=rows.findIndex(r=>r.me);LG.rank=i>=0?i+1:0;
-    if(rk&&rk.isConnected)rk.innerHTML=i>=0?`مركزك هالأسبوع: <b class="num">${i+1}</b> من <b class="num">${rows.length}</b>${rows.length>=100?'+':''}`:'مركزك خارج أول 100. عيده وصعّد.';
-  }catch(e){console.error('[lg]',e);if(rk&&rk.isConnected)rk.textContent='ما انحفظت نتيجتك بالترتيب، تأكد من النت وعيده.'}
+    if(isBest){const sv=BVG.lg.mine?await BVG.lg.mine(w):null,o=sv&&{score:Math.ceil(sv.score-1e-9),time:sv.time};
+      if(o&&!better(res,o))S.lg[w]=o;else await BVG.lg.put(w,{name:LG.name,gov:LG.gov,score:Math.max(0,score-time/1000),time});save();lgBust()}
+    const R=await lgTop(w,100,0),i=R.findIndex(r=>r.me);LG.rank=i>=0?i+1:0;if(!rk||!rk.isConnected)return;
+    $('#cp-pod').innerHTML=BR.pod([0,1,2].map(k=>podName(R[k])));const t=R[2],m=R[i];
+    rk.innerHTML=i<0?'مركزك خارج أول 100. حاول مرة ثانية وصعّد.':i<3?`انت هسه <b>${RANK[i]}</b>! إذا بقيت لحد الجمعة، تاخذ اشتراك ${PRZ[i]}.`:`مركزك <b class="num">${i+1}</b>. ${t.score>m.score?`يحتاجلك ${arN(t.score-m.score,'سؤال واحد','سؤالين','أسئلة','سؤال')} حتى تلحگ الثالث.`:'نفس درجة الثالث، بس لازم تكون أسرع.'}`;
+    if(i<3&&i>=0){sfx('up');confettiFx(110)}
+  }catch(e){console.error('[lg]',e);if(rk&&rk.isConnected)rk.textContent='ما انحفظت نتيجتك بالترتيب، تأكد من النت وحاول مرة ثانية.'}
 }
 async function lgStory(b){
   b.disabled=true;const w=lgWeek(),m=S.lg[w]||LG&&LG.res;if(!m){b.disabled=false;return}
-  try{const cv=await storyCanvas({kicker:'تحدي الأسبوع ببايوڤيرس',big:m.score+'/'+LG_N,sub:LG&&LG.rank?'المركز '+LG.rank+' بالعراق':'بـ'+mmss(m.time)+' دقيقة',line:lgChLabel(),name:S.lgName||'',foot:'تگدر تغلبني؟ ادخل وتحداني'});
-    await shareFile(await toBlob(cv,'image/png'),'bioverse-challenge.png','تحدي الأسبوع ببايوڤيرس')}catch(e){console.error(e);toast('ما گدرنا نجهّز الصورة')}finally{b.disabled=false}
+  try{const cv=await storyCanvas({kicker:'مسابقة بايوڤيرس',big:m.score+'/'+LG_N,sub:LG&&LG.rank?'المركز '+LG.rank+' بالعراق':'بـ'+mmss(m.time)+' دقيقة',line:lgChLabel(),name:S.lgName||'',foot:'الأول ياخذ اشتراك 3 أشهر'});
+    await shareFile(await toBlob(cv,'image/png'),'bioverse-challenge.png','مسابقة بايوڤيرس')}catch(e){console.error(e);toast('ما گدرنا نجهّز الصورة')}finally{b.disabled=false}
 }
 
 /* ---- full leaderboard ---- */
@@ -6007,11 +6097,11 @@ let LGT='s';
 async function vLeague(){
   setAc(0);app.className='wrap narrow';const w=lgWeek();
   const tabs=[['s','الطلاب'],['g','المحافظات'],['h','لوحة الشرف']];
-  app.innerHTML=`<a class="back" href="#home">${ic('right')} الرئيسية</a>
-  <div class="phead"><h1>ترتيب تحدي الأسبوع</h1><p>${esc(lgChLabel())}. ${lgLeft()<=1?'ينتهي الليلة ويتصفّر السبت.':'باقي '+lgLeft()+' أيام ويتصفّر السبت.'}</p></div>
+  app.innerHTML=`<a class="back" href="#chal">${ic('right')} المسابقة</a>
+  <div class="phead"><h1>ترتيب المسابقة</h1><p>باقي ${cpLeft()}. الأول ياخذ 3 أشهر، الثاني شهرين، والثالث شهر.</p></div>
   <div class="chips" role="tablist">${tabs.map(t=>`<button class="chipb${LGT===t[0]?' on':''}" data-act="lg-tab" data-v="${t[0]}" role="tab" aria-selected="${LGT===t[0]}">${t[1]}</button>`).join('')}</div>
   <div id="lg-pane" class="sec" style="margin-top:18px"><p class="mut">نجيب الترتيب…</p></div>
-  <div class="row" style="margin-top:20px"><a class="btn pri" href="#chal">${ic('bolt')} ${S.lg[w]?'عيد التحدي':'ادخل التحدي'}</a></div>`;
+  <div class="row" style="margin-top:20px"><a class="btn pri" href="#chal">${ic('bolt')} ${S.lg[w]?'حاول مرة ثانية':'ادخل المسابقة'}</a></div>`;
   const pane=$('#lg-pane');
   if(!lgOnline()){pane.innerHTML='<p class="mut">الترتيب يظهر بالنسخة الأونلاين.</p>';return}
   try{
@@ -6019,7 +6109,7 @@ async function vLeague(){
     else if(LGT==='g'){const rows=await lgTop(w,300,600e3),m={};
       rows.forEach(r=>{const g=r.gov||'غير محددة';(m[g]=m[g]||{g,n:0,sum:0,best:0});m[g].n++;m[g].sum+=r.score;m[g].best=Math.max(m[g].best,r.score)});
       const gs=Object.values(m).sort((a,b)=>b.sum-a.sum||b.best-a.best),mg=lgGov();
-      pane.innerHTML=gs.length?`<p class="mut" style="margin-bottom:12px;font-size:.875rem">نقاط المحافظة = مجموع درجات طلابها بالتحدي. كل صديق يدخل من محافظتك يصعّدها.</p><ol class="lg-list full">${gs.map((x,i)=>`<li class="lg-r ${medal(i)}${x.g===mg?' me':''}"><span class="lg-n num">${i+1}</span><span class="lg-nm"><b>${esc(x.g)}</b><small>${x.n===1?'طالب واحد':x.n===2?'طالبين':x.n<11?x.n+' طلاب':x.n+' طالب'}</small></span><span class="lg-sc"><b class="num">${x.sum}</b><small>نقطة</small></span></li>`).join('')}</ol>`:'<p class="mut">ماكو نتائج هالأسبوع بعد.</p>'}
+      pane.innerHTML=gs.length?`<p class="mut" style="margin-bottom:12px;font-size:.875rem">نقاط المحافظة = مجموع درجات طلابها بالمسابقة. كل صديق يدخل من محافظتك يصعّدها.</p><ol class="lg-list full">${gs.map((x,i)=>`<li class="lg-r ${medal(i)}${x.g===mg?' me':''}"><span class="lg-n num">${i+1}</span><span class="lg-nm"><b>${esc(x.g)}</b><small>${x.n===1?'طالب واحد':x.n===2?'طالبين':x.n<11?x.n+' طلاب':x.n+' طالب'}</small></span><span class="lg-sc"><b class="num">${x.sum}</b><small>نقطة</small></span></li>`).join('')}</ol>`:'<p class="mut">ماكو نتائج هالأسبوع بعد.</p>'}
     else{const ws=[-1,-2,-3,-4],all=await Promise.all(ws.map(o=>lgTop(lgWeek(o),3,6*3600e3)));
       const hs=ws.map((o,k)=>({o,rows:all[k]})).filter(x=>x.rows.length);
       pane.innerHTML=hs.length?hs.map(x=>`<div class="lg-hof"><h3>${x.o===-1?'الأسبوع الفات':'قبل '+(-x.o)+' أسابيع'}</h3><ol class="lg-list">${x.rows.map((r,i)=>lgRow(r,i)).join('')}</ol></div>`).join(''):'<p class="mut">لوحة الشرف تبدي من الأسبوع الجاي. أبطال كل أسبوع ينحفظون هنا.</p>'}
@@ -6029,9 +6119,12 @@ async function vLeague(){
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
   if(a==='lg-go')lgStart();
-  else if(a==='lg-a')lgAnswer(t);
-  else if(a==='lg-quit'){if(t.dataset.sure)lgEnd();else{t.dataset.sure=1;t.textContent='متأكد؟ اضغط مرة ثانية وتنحسب الأسئلة اللي جاوبتها'}}
-  else if(a==='lg-again'){LG=null;vChal();window.scrollTo(0,0)}
+  else if(a==='lg-a')lgAnswer(+t.dataset.v);
+  else if(a==='cp-in'){if((S.lgName||'').length>2&&lgGov())lgStart();else{t.insertAdjacentHTML('afterend',cpForm());t.remove();$('#cp-f').scrollIntoView({block:'center',behavior:BR.calm()?'auto':'smooth'});if(!$('#lg-name').value)$('#lg-name').focus({preventScroll:true})}}
+  else if(a==='cp-home'){LG=null;vChal();window.scrollTo(0,0)}
+  else if(a==='cp-ok'){S.cpw=t.dataset.v;save();t.closest('.cp-win').remove()}
+  else if(a==='lg-quit'){if(t.dataset.sure)lgEnd();else{t.dataset.sure=1;toast('اضغط مرة ثانية حتى تسلّم. اللي ما جاوبته ينحسب غلط')}}
+  else if(a==='lg-again')lgStart();
   else if(a==='lg-story')lgStory(t);
   else if(a==='lg-tab'){LGT=t.dataset.v;vLeague()}
 });
@@ -6100,11 +6193,11 @@ document.addEventListener('click',async e=>{
 });
 
 /* ===== مجموعات الدراسة + القراءة الجماعية ===== */
-const wkXP=()=>{const w=lgWeek();if(!S.wk||S.wk.w!==w){S.wk={w,base:S.xp};save()}return Math.max(0,S.xp-S.wk.base)};
+const wkXP=()=>{const w=grWeek();if(!S.wk||S.wk.w!==w){S.wk={w,base:S.xp};save()}return Math.max(0,S.xp-S.wk.base)};
 let GRC=null;
 async function grpSync(live){
   if(!S.grp||!lgOnline())return;
-  try{const ok=await BVG.grp.me(S.grp,{name:lgName()||'طالب',xp:wkXP(),done:Object.keys(S.done).length,week:lgWeek()},live);S.grpLive=ok;S.grpSync=Date.now()}catch(e){console.error('[grp]',e);if(e.code==='permission-denied'||e.code==='not-found'){}}
+  try{const ok=await BVG.grp.me(S.grp,{name:lgName()||'طالب',xp:wkXP(),done:Object.keys(S.done).length,week:grWeek()},live);S.grpLive=ok;S.grpSync=Date.now()}catch(e){console.error('[grp]',e);if(e.code==='permission-denied'||e.code==='not-found'){}}
 }
 async function vGroups(){
   setAc(0);app.className='wrap narrow';
@@ -6118,7 +6211,7 @@ async function vGroups(){
   if(!lgOnline()){$('.phead p').textContent='المجموعات تشتغل بالنسخة الأونلاين.';return}
   await grpSync();let g;try{g=await BVG.grp.get(S.grp)}catch(e){console.error(e);$('.phead p').textContent='ما گدرنا نجيب المجموعة. تأكد من النت.';return}
   if(!g){S.grp='';save();vGroups();return}
-  GRC=g;const w=lgWeek(),now=Date.now();
+  GRC=g;const w=grWeek(),now=Date.now();
   const ms=g.members.map(m=>Object.assign(m,{wxp:m.week===w?m.xp:0})).sort((a,b)=>b.wxp-a.wxp);
   const live=ms.filter(m=>m.lid&&now-m.seen<4*60e3&&LESSONS.has(m.lid));
   const link=(window.BVG&&BVG.site||'')+'#group-'+g.code,msg=`انضم لمجموعتنا «${g.name}» على بايوڤيرس حتى نقرا أحياء سوة. الرمز: ${g.code} ${link}`;
@@ -6591,7 +6684,7 @@ function whatNow(){
   const L=[],nl=x=>({h:x.id,t:x.title,w:`${doneToday?'درس ثاني لليوم':'درس اليوم'} · ${x.C.name} · ${x.mins} دقايق`,i:'play'});
   if(due>=8)L.push({h:'review',t:`راجع ${due} سؤال مستحق`,w:'صار وقت مراجعتهن، وإذا فاتن يطيرن من بالك. خمس دقايق وتخلص.',i:'cards'});
   if(nx&&doneToday<2)L.push(nl(nx));
-  if(!chal&&typeof lgWeek==='function')L.push({h:'chal',t:'تحدي الأسبوع',w:'بعدك ما لعبته هالأسبوع. 20 سؤال، واسمك يطلع لكل الطلاب.',i:'star'});
+  if(!chal&&typeof lgWeek==='function')L.push({h:'chal',t:'المسابقة',w:'بعدك ما دخلتها هالأسبوع. الأول ياخذ اشتراك 3 أشهر.',i:'cup'});
   if(due)L.push({h:'review',t:`راجع ${due} سؤال مستحق`,w:'مراجعة قصيرة تثبّت اللي قريته.',i:'cards'});
   if(mis>=3)L.push({h:'mistakes',t:'صلّح أخطائك',w:`${mis} سؤال غلطت بيها. خلّي نخلّصها وحدة وحدة.`,i:'warn'});
   if(nx)L.push(nl(nx));
@@ -6613,7 +6706,7 @@ function homeTabs(nx){
   const P={
     study:[tile('scope','target','وين واصل؟',esc(scopeLabel()),'sc-tile'),tile('review','cards','مراجعة اليوم',srsDue().length?srsDue().length+' سؤال مستحق':'أسئلة ترجعلك بوقتها'),tile('plan','map','خطتي','لحد الوزاري، يوم بيوم'),tile('summary','doc','ملخصي الشخصي','ملخص من أغلاطك إنت بالذات'),tile('mistakes','warn','بنك أخطائي',mistakes().length?mistakes().length+' سؤال تحتاج تصلّحها':'أسئلة غلطت بيها'),tile('album','cards','ألبوم البطاقات','تعاريف وتعاليل تجمعها'),tile('web','link','شبكة الكتاب','دروسك تضوي وتنربط ببعض'),tile('map','target','خريطة الضعف','شوف أضعف دروسك'),tile('focus','clock','مؤقت الدراسة','25 دقيقة تركيز و5 راحة')],
     practice:[tile('snap','eye','صوّر سؤالك','جواب نموذجي وشرح لأي سؤال تصوّره'),tile('exam','bolt','الامتحان الذكي','أسئلة وزارية جديدة وتصحيح وشهادة','ax-tile'),tile('quick','clock','اختبار 5 دقايق','أكثر عدد من الأسئلة بخمس دقايق'),tile('gen','link','مولّد مسائل الوراثة','مسائل لا نهائية ويّا مربع بونيت'),tile('draw','pen','ارسم وأنا أصحح',DRAWS.length+' رسمة وزارية'),tile('bq','book','أسئلة الكتاب','أسئلة نهاية كل فصل وأجوبتها'),tile('bank','doc','بنك الوزاريات',EXAMS.length+' نموذج، '+GROUPS.size+' سؤال'),tile('whatif','bulb','ماذا لو؟',WHATIF.length+' سؤال «ماذا يحدث»'),tile('order','cards','رتّبها',ORDS.length+' تمرين على الخطوات'),tile('labs','flask','المختبر',Object.keys(LABS).length+' تجربة تشتغل بإيدك'),tile('night','moon','ليلة الامتحان','الأكثر تكراراً فقط')],
-    compete:[tile('events','star','فعالية اليوم','كل يوم لعبة تختلف'),tile('chal','star','تحدي الأسبوع','20 سؤال و10 دقايق، واسمك يطلع للكل'),tile('league','target','الترتيب','الطلاب والمحافظات وأبطال الأسابيع'),tile('duel','target','تحدّى صديقك','رابط بنفس الأسئلة، منو يطلع أشطر'),tile('groups','user',S.grp?'مجموعتي':'مجموعة دراسة',S.grp?'شوف منو يقرا هسه':'اقرون سوة وتنافسوا'),tile('survive','fire','وضع النجاة','3 أرواح، شكد تصمد؟'+(S.survBest?' أحسن: '+S.survBest:'')),tile('boss-'+((nx&&nx.C)||CHS[0]).key,'target','وحش الفصل','عشرة أسئلة وزارية، 70% وتاخذ الوسام')]};
+    compete:[tile('events','star','فعالية اليوم','كل يوم لعبة تختلف'),tile('chal','cup','المسابقة','الأول ياخذ اشتراك 3 أشهر'),tile('league','target','الترتيب','الطلاب والمحافظات وأبطال الأسابيع'),tile('duel','target','تحدّى صديقك','رابط بنفس الأسئلة، منو يطلع أشطر'),tile('groups','user',S.grp?'مجموعتي':'مجموعة دراسة',S.grp?'شوف منو يقرا هسه':'اقرون سوة وتنافسوا'),tile('survive','fire','وضع النجاة','3 أرواح، شكد تصمد؟'+(S.survBest?' أحسن: '+S.survBest:'')),tile('boss-'+((nx&&nx.C)||CHS[0]).key,'target','وحش الفصل','عشرة أسئلة وزارية، 70% وتاخذ الوسام')]};
   return `<section class="htabs"><div class="seg3" role="tablist">${HT.map(([k,n])=>`<button role="tab" data-act="ht" data-v="${k}" aria-selected="${cur===k}">${n}</button>`).join('')}</div>${HT.map(([k])=>`<div class="tiles" role="tabpanel" data-ht="${k}"${cur===k?'':' hidden'}>${P[k].join('')}</div>`).join('')}</section>`;
 }
 
@@ -6657,7 +6750,7 @@ function dpState(){const k=dKey();if(!S.dp||S.dp.d!==k){S.dp={d:k,t:{}};save()}
    [!!S.dp.t.five,'#five','5 أسئلة وزاري','من الأسئلة اللي تتكرر'],
    [!!(S.ev&&S.ev[dn()]),'#event','فعالية اليوم','«'+evT().name+'»، دقيقتين بس']]}
 /* the tour points at the real things on the page instead of describing them on ten slides */
-const COACH=[['.hm-1','هنا درسك','كل يوم درس قصير، من المكان اللي وصلتله.'],['.hm-2','هنا أسئلة الوزاري','خمسة بس كل يوم، من اللي يتكررون. تفكر، وبعدها تشوف الجواب.'],['.hm-3','هنا فعالية اليوم','لعبة قصيرة تتبدل كل يوم، واسمك يطلع ويا الأبطال.'],['dock','وهنا باقي المنصة','الدروس، الوزاري، والمختبر. وإذا ضعت، ارجع للرئيسية.']];
+const COACH=[['.hm-1','هنا درسك','كل يوم درس قصير، من المكان اللي وصلتله.'],['.hm-2','هنا أسئلة الوزاري','خمسة بس كل يوم، من اللي يتكررون. تفكر، وبعدها تشوف الجواب.'],['.hm-3','هنا فعالية اليوم','لعبة قصيرة تتبدل كل يوم، واسمك يطلع ويا الأبطال.'],['dock','وهنا باقي المنصة','الدروس، الوزاري، المختبر، والمسابقة اللي الأول بيها ياخذ اشتراك 3 أشهر.']];
 function coach(after){$$('.co-ov').forEach(x=>x.remove());let i=0;const m=el('<div class="co-ov" role="dialog" aria-modal="true" aria-label="جولة قصيرة"><i class="co-h"></i><div class="co-c"></div></div>');
   const pick=s=>s==='dock'?[$('#dock'),$('#nav')].find(x=>x&&x.getBoundingClientRect().height>0):$(s);
   const place=()=>{const t=pick(COACH[i][0]);if(!t)return;const r=t.getBoundingClientRect(),p=6,h=$('.co-h',m),c=$('.co-c',m);h.style.cssText=`left:${Math.max(4,r.left-p)}px;top:${r.top-p}px;width:${Math.min(innerWidth-8,r.width+p*2)}px;height:${r.height+p*2}px`;
@@ -6732,7 +6825,7 @@ function vHome(){
   const kn=repKnown(),MS=[10,25,50,100,150,REPG.length],ms=MS.find(x=>x>kn)||REPG.length,pv=MS.filter(x=>x<=kn).pop()||0;
   const dots=BR.SYM.replace('class="sym"','class="sym plan"').replace(/class="d(\d)"/g,(x,i)=>`class="d${i}${T[i-1][0]?' lit':''}"`);
   const mark=(i,ok)=>`<span class="hm-n n${i}${ok?' ok':''}">${ok?ic('check'):i}</span>`;
-  app.innerHTML=`<header class="hm-top"><div><h1>${n===3?`عاشت إيدك${first?' '+esc(first):''}`:`${first?'هلا '+esc(first)+'، ':''}شغلك اليوم ثلاث أشياء`}</h1><p>${n===3?`خلصت شغل اليوم. باچر ${dayName(1)}، وفعاليتك «${evT(1).name}».`:n?n===2?'باقيلك وحدة بس، وتخلص اليوم.':'باقيلك ثنتين، وتخلص اليوم.':'ربع ساعة وتخلص. كل وحدة تضوّي نقطة من الڤ.'}</p>${n===3?`<button class="btn sm" data-act="remind">${ic('clock')} ذكّرني كل يوم</button>`:''}</div>${dots}</header>
+  app.innerHTML=`${cpBanner()}<header class="hm-top"><div><h1>${n===3?`عاشت إيدك${first?' '+esc(first):''}`:`${first?'هلا '+esc(first)+'، ':''}شغلك اليوم ثلاث أشياء`}</h1><p>${n===3?`خلصت شغل اليوم. باچر ${dayName(1)}، وفعاليتك «${evT(1).name}».`:n?n===2?'باقيلك وحدة بس، وتخلص اليوم.':'باقيلك ثنتين، وتخلص اليوم.':'ربع ساعة وتخلص. كل وحدة تضوّي نقطة من الڤ.'}</p>${n===3?`<button class="btn sm" data-act="remind">${ic('clock')} ذكّرني كل يوم</button>`:''}</div>${dots}</header>
   ${window.BVG&&BVG.nudge?BVG.nudge():''}${window.BVCFG&&BVCFG.text?`<p class="ann">${ic('chat')} ${esc(BVCFG.text)}</p>`:''}
   <div class="hm-g">
   ${nx?`<a class="hm-c hm-1 dk${T[0][0]?' ok':''}" href="#${nx.id}" data-c="${nx.C.n}">${BR.img('ch'+nx.C.n,{live:1,eager:1,sizes:'(min-width:900px) 620px, 100vw'})}<span class="tx">${mark(1,T[0][0])}<small>${T[0][0]?'خلصت درس اليوم. إذا تريد تزيد:':'افهم درس'}</small><b>${esc(nx.title)}</b><i>${nx.C.name}، الدرس ${nx.i+1} من ${nx.C.lessons.length}، ${nx.mins} دقايق</i>${segs(nx.C)}<span class="btn go">${ic('play')} ${T[0][0]?'الدرس الجاي':'ابدأ الدرس'}</span></span></a>`
@@ -6749,7 +6842,7 @@ function vHome(){
   <nav class="hm-more" aria-label="باقي المنصة"><a href="#lessons">${ic('book')}<b>كل الدروس</b><small>${LESSONS.size} درس، خمس فصول</small></a><a href="#tools">${ic('flask')}<b>كل الأدوات</b><small>امتحان ذكي، صوّر سؤالك، وغيرها</small></a><a href="#guide">${ic('bulb')}<b>شلون أستعمل المنصة؟</b><small>شرح كل قسم بسطرين</small></a></nav>
   <a class="hm-by" href="developer/">صمّم وبنى المنصة <b>مؤمن العبيدي</b></a>
   <footer class="credit"><span>المادة من كتاب علم الأحياء للصف السادس العلمي</span></footer>`;
-  BR.live(app);evWinners($('#ev-win'));
+  BR.live(app);evWinners($('#ev-win'));cpWin();
 }
 
 /* ---------- lessons and tools each get a page of their own ---------- */
@@ -6760,13 +6853,13 @@ function vLessons(){setAc(0);app.className='wrap';const nx=dpState.nx;
 function vTools(){setAc(0);app.className='wrap narrow';
   app.innerHTML=`<div class="phead"><h1>كل الأدوات</h1><p>أدوات تساعدك إذا تريد تزيد. ما تحتاجها كلها، اختار اللي ينفعك.</p></div><button class="btn wn-btn" data-act="wn">${ic('bulb')} محتار؟ خلّي المنصة تختارلك</button>${homeTabs(dpState.nx)}`}
 function vEvents(){setAc(0);app.className='wrap narrow';const e=evT(),m=evMine();
-  app.innerHTML=`<div class="phead"><h1>الفعاليات</h1><p>كل يوم فعالية تختلف، وتنتهي بنص الليل. وكل أسبوع تحدي كبير.</p></div>${evWeek()}
+  app.innerHTML=`<div class="phead"><h1>الفعاليات</h1><p>كل يوم فعالية تختلف، وتنتهي بنص الليل. وكل أسبوع مسابقة بجوائز.</p></div>${evWeek()}
   <a class="hm-c hm-3 e-${e.c} wide" href="#event"><span class="tx"><small>فعالية اليوم</small><b>${e.name}</b><i>${m?`نتيجتك ${m.s} من ${m.n}`:e.how}</i><span class="btn">${m?'شوف النتيجة':'العب هسه'}</span></span>${e.a}</a>
   <section class="sec"><h2>أبطال اليوم</h2><ol class="ev-win" id="ev-win"></ol></section>
   <section class="sec"><h2>الأيام الجاية</h2><ul class="ev-nx">${[1,2,3,4,5,6].map(i=>{const x=evT(i);return `<li><span class="ev-st e-${x.c}">${x.a}</span><span><b>${x.name}</b><small>${i===1?'باچر':dayName(i)}. ${x.how}</small></span></li>`}).join('')}</ul></section>
-  <section class="sec">${lgHome()}</section>
+  <section class="sec"><h2>مسابقة الأسبوع</h2>${cpBanner()}</section>
   <section class="sec"><h2>ويا أصدقائك</h2><div class="hm-more two"><a href="#duel">${ic('target')}<b>تحدّى صديقك</b><small>نفس الأسئلة، ومنو يطلع أشطر</small></a><a href="#groups">${ic('user')}<b>مجموعة دراسة</b><small>اقرون سوة وتشوفون نقاط بعض</small></a></div></section>`;
-  evWinners($('#ev-win'),10);lgHomeLoad()}
+  evWinners($('#ev-win'),10)}
 
 /* ---------- playing the event ---------- */
 let EVR=null;
@@ -6853,6 +6946,7 @@ function vSum(n){setAc(n);app.className='wrap narrow';const C=CHS[n-1];if(!C)ret
 const GUIDE=[['lessons','book','الدروس','الكتاب كله مقسوم دروس قصيرة بنفس تسلسله.','اختار الفصل، اقرا الدرس لجوه، وبنهايته اضغط «أكملت الدرس».','assets/img/ch1-s.webp'],
  ['bank','doc','الوزاري','كل أسئلة الوزاري من 2021 لحد 2026، ومكتوب على كل سؤال شگد تكرر.','ابدأ من «الأكثر تكراراً»، فكّر بالجواب، وبعدها اضغط «اكشف الجواب».','assets/img/ch3-s.webp'],
  ['events','star','الفعاليات','كل يوم لعبة قصيرة تختلف، واسمك يطلع ويا أبطال اليوم.','افتحها من الرئيسية قبل نص الليل، لأن باچر تتبدل.','assets/img/ch2-s.webp'],
+ ['chal','cup','المسابقة','مسابقة كل أسبوع. الأول ياخذ اشتراك 3 أشهر، الثاني شهرين، والثالث شهر.','اضغط «ادخل المسابقة»، وجاوب قبل ما يخلص الوقت. تگدر تعيدها شگد ما تريد.','assets/img/ch5-s.webp'],
  ['prep','target','تجهيز الامتحان','خطة بأربع خطوات لأي فصل عندك بيه امتحان بالمدرسة.','اختار الفصل وامشي عليها بالترتيب.','assets/img/ch4-s.webp'],
  ['labs','flask','المختبر','مجهر وتجارب ورسومات تشتغل قدامك بدل ما تحفظها.','اختار تجربة. وإذا ما عرفت شلون، اضغط «شغّل تلقائي» وتفرّج.','assets/labs/cell3d.webp'],
  ['snap','eye','صوّر سؤالك','تصوّر أي سؤال أحياء وتاخذ جوابه وشرحه.','اضغط «صوّر»، وخلي السؤال واضح بالصورة.','assets/labs/mscope.webp'],
@@ -6875,12 +6969,12 @@ document.addEventListener('click',e=>{const x=e.target.closest('[data-xp]');if(x
 
 /* ===== BioVerse views + router ===== */
 const app=$('#app');let cleanups=[];
-const NAVS=[['home','الرئيسية','home'],['lessons','الدروس','book'],['bank','الوزاري','doc'],['labs','المختبر','flask'],['me','ملفي','user']];
+const NAVS=[['home','الرئيسية','home'],['lessons','الدروس','book'],['bank','الوزاري','doc'],['chal','المسابقة','cup'],['labs','المختبر','flask'],['me','ملفي','user']];
 const isDark=()=>S.theme?S.theme==='dark':(document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches));
 function applyTheme(){const r=document.documentElement;r.classList.toggle('t-light',S.theme==='light');r.classList.toggle('t-dark',S.theme==='dark')}
 function paintTop(h){
   if(h===undefined)h=paintTop.h||'home';paintTop.h=h;
-  const on=k=>(h===k||(k==='home'&&/^(event|events|five|prep|prep-\d|five-\d|sum-\d|tools|guide)$/.test(h))||(k==='lessons'&&(/^ch\d$/.test(h)||LESSONS.has(h)))||(k==='labs'&&(h.startsWith('lab-')||h.startsWith('draw')))||(k==='me'&&h==='album')||(k==='bank'&&(/^(paper|boss)-/.test(h)||h==='night'||h==='exam')))?' class="on"':'';
+  const on=k=>(h===k||(k==='home'&&/^(event|events|five|prep|prep-\d|five-\d|sum-\d|tools|guide)$/.test(h))||(k==='lessons'&&(/^ch\d$/.test(h)||LESSONS.has(h)))||(k==='labs'&&(h.startsWith('lab-')||h.startsWith('draw')))||(k==='me'&&h==='album')||(k==='chal'&&h==='league')||(k==='bank'&&(/^(paper|boss)-/.test(h)||h==='night'||h==='exam')))?' class="on"':'';
   $('#nav').innerHTML=NAVS.map(n=>`<a href="#${n[0]}"${on(n[0])}>${n[1]}</a>`).join('');
   $('#dock').innerHTML=NAVS.map(n=>`<a href="#${n[0]}"${on(n[0])}><span class="ic">${ic(n[2])}</span><span>${n[1]}</span></a>`).join('');
   const st=S.last===today()?S.streak:0;
@@ -7226,7 +7320,7 @@ setTimeout(obMaybe,450);
 /* ===== activation letter: a wrapped cell that divides 1 > 2 > 4 > 8 and opens into the message ===== */
 window.BVGIFT=(function(){
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PLAN={d:'ثلاث أيام كاملة',w:'أسبوع كامل',m:'شهر كامل',y:'السنة الدراسية كاملة'};
+const PLAN={d:'ثلاث أيام كاملة',w:'أسبوع كامل',m:'شهر كامل',m2:'شهرين كاملين',m3:'ثلاث أشهر كاملة',y:'السنة الدراسية كاملة'};
 const TG='os_iraq';
 /* "عبد الله علي" keeps both parts of the first name */
 const first=n=>{const a=String(n||'').trim().split(/\s+/);if(!a[0])return'';
@@ -7396,6 +7490,8 @@ function vLogin(err){
       <p class="ld-free">أول ثلاث أيام مفتوحة بالكامل ومجاناً. <button class="g-link ld-try" data-g="fq-go">أو جرّب 3 أسئلة بدون تسجيل</button></p></div></header>
 
   <section class="ld-s">${fqBox()}</section>
+
+  <section class="ld-s"><div class="cp"><h2>كل أسبوع مسابقة، والأول ياخذ 3 أشهر</h2><p class="cp-s">20 سؤال، وكل سؤال إله 15 ثانية. تدخلها حتى وانت بالتجربة المجانية.</p>${BR.pod()}</div></section>
 
   <section class="ld-s"><div class="ld-h"><h2>خمسة فصول، وكل فصل تشوفه قبل ما تقراه</h2><p>${NUM.les} درس قصير بنفس تسلسل الكتاب. كل درس من 4 إلى 12 دقيقة، وبنهايته الأسئلة اللي إجت منه بالوزاري.</p></div>
     <div class="ld-chs" tabindex="0" role="group" aria-label="فصول الكتاب">${LCH.map((c,i)=>`<figure class="cov">${BR.img('ch'+(i+1),{sizes:'(min-width:900px) 420px, 80vw'})}<figcaption class="tx"><small>الفصل ${i+1}</small><b>${c[0]}</b><span class="q">${c[1]}</span><small class="cnt">${c[2]} درس</small></figcaption></figure>`).join('')}</div></section>
@@ -7613,6 +7709,7 @@ window.BVG={
   lg:{
     async top(w,n){const me=ACC.u.uid,s=await db.collection('league').doc(w).collection('s').orderBy('score','desc').limit(n||10).get();
       return s.docs.map(d=>Object.assign({},d.data(),{id:d.id,me:d.id===me}))},
+    async mine(w){const d=await db.collection('league').doc(w).collection('s').doc(ACC.u.uid).get();return d.exists?d.data():null},
     async put(w,x){await db.collection('league').doc(w).collection('s').doc(ACC.u.uid).set({name:String(x.name).slice(0,40),gov:String(x.gov).slice(0,30),score:x.score,time:x.time,at:firebase.firestore.FieldValue.serverTimestamp()})}
   },
   duel:{
@@ -7655,8 +7752,8 @@ const CHN=['الخلية','الأنسجة','التكاثر','التكوين ال
 let CFGD=null;
 function cfgBox(){
   const c=window.BVCFG||{};if(!CFGD)CFGD={lgch:Array.isArray(c.lgch)?c.lgch.slice():[],examDate:c.examDate||'',text:c.text||''};
-  return `<details class="adm-cfg"><summary>إعدادات المنصة: تحدي الأسبوع، الإعلان، موعد الوزاري</summary>
-    <div class="adm-cfgb"><p class="mut">فصول تحدي الأسبوع (إذا ما تختار شي، يصير من كل الكتاب):</p>
+  return `<details class="adm-cfg"><summary>إعدادات المنصة: فصول المسابقة، الإعلان، موعد الوزاري</summary>
+    <div class="adm-cfgb"><p class="mut">فصول المسابقة (إذا ما تختار شي، تصير من كل الكتاب):</p>
     <div class="chips">${CHN.map((n,i)=>`<button class="chipb ${CFGD.lgch.includes(i+1)?'on':''}" data-g="cfg-ch" data-v="${i+1}">${i+1}. ${n}</button>`).join('')}</div>
     <label>إعلان يظهر بالرئيسية لكل الطلاب (اتركه فارغ حتى يختفي)<input class="inp" id="cfg-text" maxlength="200" value="${E(CFGD.text)}"></label>
     <label>موعد الوزاري (يظهر بخطة الطلاب)<input class="inp" id="cfg-exam" type="date" value="${E(CFGD.examDate)}"></label>
@@ -7672,6 +7769,16 @@ const dayNo=t=>{const d=new Date(t);return Math.round(Date.UTC(d.getFullYear(),d
 const clock=t=>new Date(t).toLocaleString('ar-IQ-u-nu-latn',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
 const SEEN=[['هسه بالمنصة',(d,n)=>d<LIVE_MS],['اليوم',(d,n)=>n<=0],['أمس',(d,n)=>n===1],['هالأسبوع',(d,n)=>n<=7],['هالشهر',(d,n)=>n<=30],['أكثر من شهر',()=>true]];
 /* win-back: students whose free trial ended and who never had a plan */
+const CPM=['مبروك! طلعت الأول بمسابقة الأسبوع، وهاي جائزتك: اشتراك 3 أشهر. تستاهلها، وأريد أشوف اسمك فوق الأسبوع الجاي هم.','مبروك! طلعت الثاني بمسابقة الأسبوع، وهاي جائزتك: اشتراك شهرين. باقيلك درجة وتصير الأول.','مبروك! طلعت الثالث بمسابقة الأسبوع، وهاي جائزتك: اشتراك شهر. كمّل، والأسبوع الجاي أحسن.'];
+/* competition: who is ahead now, who won last week, and one button per prize */
+function cpAdm(){return `<details class="adm-cfg" id="adm-cp"${AD.cp?' open':''}><summary>المسابقة: الفائزين والجوائز</summary><div class="adm-cfgb" id="adm-cpb"><p class="mut">نجيب النتائج…</p></div></details>`}
+async function cpAdmLoad(){const box=document.getElementById('adm-cpb'),wk=Math.floor((Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)+5)/7),now=Math.max(2974,wk),last=now-1,old=last<2974,kN='c'+now,kL=(old?'w':'c')+last;
+  try{const get=(k,n)=>BVG.lg.top(k,n).then(R=>R.map(r=>k[0]==='c'?{...r,score:Math.ceil(r.score-1e-9)}:r).sort((a,b)=>b.score-a.score||a.time-b.time)),[A,B]=await Promise.all([get(kN,5),get(kL,old?30:5)]);if(!box.isConnected)return;
+    const P=((window.BVCFG||{}).prz||{})[kL]||{},row=(r,i,w)=>{const x=AD.list.find(u=>u.id===r.id),fast=r.score>=15&&r.time<40,same=x&&x.dev?AD.list.filter(u=>u.dev===x.dev).length-1:0,can=w&&x&&i<(old?1:3);
+      return `<div class="cp-ar"><span class="num">${i+1}</span><div><b>${E(r.name)}</b><small>${r.score} من 20 بـ${Math.floor(r.time/60)}:${String(Math.floor(r.time%60)).padStart(2,'0')}، ${E(r.gov||'')}</small><small dir="ltr">${E(x?x.email:'')}</small>${fast?'<small class="wr">وقته سريع هواية، تأكد منه قبل الجائزة</small>':''}${same?'<small class="wr">نفس الجهاز مسجّل بأكثر من حساب</small>':''}</div>${can?(P[i]?'<span class="st paid">انعطت</span>':`<button class="btn sm pri" data-g="prz" data-v="${kL}|${i}|${r.id}|${old?'m':BR.PRZ[i][1]}">انطيه ${old?'شهر':BR.PRZ[i][0]}</button>`):''}</div>`};
+    box.innerHTML=`<h3>الأسبوع الفات</h3>${old?'<p class="mut">هذا الترتيب بالنظام القديم: الأول بس، وجائزته شهر إذا چان بأول أسبوع إله بالمنصة.</p>':''}${B.slice(0,5).map((r,i)=>row(r,i,1)).join('')||'<p class="mut">ماكو نتائج.</p>'}<h3>هسه، لحد الجمعة بالليل</h3>${A.map((r,i)=>row(r,i,0)).join('')||'<p class="mut">محد دخل بعد.</p>'}`}
+  catch(e){console.error('[cp]',e);box.innerHTML='<p class="mut">ما گدرنا نجيب النتائج. حدّث الصفحة.</p>'}}
+function prizeOpen(v){const [k,i,id,p]=v.split('|'),x=AD.list.find(u=>u.id===id);if(!x)return;sheetOpen(x,'gift');GA.p=p;GA.msg=k[0]==='c'?CPM[i]:LETTERS.gift[1][1];GA.prz=[k,i];sheetDraw()}
 const wbCan=x=>!x.blocked&&!x.until&&stOf(x)[0]==='wait';
 const WBMSG='فتحتلك المنصة ثلاث أيام من جديد، هدية مني. تغيّرت هواية: كل يوم درس قصير، 5 أسئلة وزاري، وفعالية جديدة.';
 let WBL=[];
@@ -7705,12 +7812,13 @@ async function adminView(app){
   if(!AD.fSet&&AD.f==='wait'&&!cnt('wait')&&L.length)AD.f=cnt('trial')?'trial':'all';
   const q=AD.q.trim().toLowerCase();
   const rows=L.filter(x=>(AD.f==='all'||(AD.f==='gift'?gifted(x):stOf(x)[0]===AD.f))&&(!q||(x.name+' '+x.email+' '+x.id).toLowerCase().includes(q)));
-  app.innerHTML=`<div class="phead"><h1>لوحة الإدارة</h1><p>${L.length===0?'ماكو طلاب سجّلوا بعد':L.length===1?'طالب واحد سجّل':L.length===2?'طالبين سجّلوا':L.length+(L.length>2&&L.length<11?' طلاب':' طالب')+' سجّلوا'}. كل تفعيل توصل وياه رسالة منك للطالب.</p></div>${L.length?seenBox(L):''}${cfgBox()}<details class="adm-cfg" id="adm-fn"><summary>المسار: وين يوقفون الطلاب</summary><div class="adm-cfgb" id="adm-fnb"><p class="mut">افتحها حتى نجيب الأرقام.</p></div></details><details class="adm-cfg" id="adm-st"><summary>إحصائيات الطلاب: منو يدرس وشكد</summary><div class="adm-cfgb" id="adm-stb"><p class="mut">افتحها حتى نجيب الأرقام.</p></div></details>
+  app.innerHTML=`<div class="phead"><h1>لوحة الإدارة</h1><p>${L.length===0?'ماكو طلاب سجّلوا بعد':L.length===1?'طالب واحد سجّل':L.length===2?'طالبين سجّلوا':L.length+(L.length>2&&L.length<11?' طلاب':' طالب')+' سجّلوا'}. كل تفعيل توصل وياه رسالة منك للطالب.</p></div>${L.length?seenBox(L):''}${cpAdm()}${cfgBox()}<details class="adm-cfg" id="adm-fn"><summary>المسار: وين يوقفون الطلاب</summary><div class="adm-cfgb" id="adm-fnb"><p class="mut">افتحها حتى نجيب الأرقام.</p></div></details><details class="adm-cfg" id="adm-st"><summary>إحصائيات الطلاب: منو يدرس وشكد</summary><div class="adm-cfgb" id="adm-stb"><p class="mut">افتحها حتى نجيب الأرقام.</p></div></details>
   <div class="adm-bar"><input class="inp" id="adm-q" placeholder="ابحث بالاسم، الإيميل، أو رمز الحساب" value="${E(AD.q)}"><div class="chips">${F.map(f=>`<button class="chipb ${AD.f===f[0]?'on':''}" data-g="f" data-v="${f[0]}">${f[1]} <span class="num">${f[2]}</span></button>`).join('')}</div></div>
   <div class="adm-list">${rows.length?rows.map(x=>{const s=stOf(x),same=x.dev&&dev[x.dev].length>1?dev[x.dev].length-1:0;return `<div class="adm-u" data-uid="${x.id}">
     <div class="adm-h">${x.photo?`<img src="${E(x.photo)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph"></span>'}<div class="adm-id"><b>${E(x.name||'بدون اسم')}</b><small>${E(x.email)}</small><small>الرمز <span class="num">${x.id.slice(0,6).toUpperCase()}</span> · سجّل ${fmtD(x.created&&x.created.toDate())}</small><small>آخر ظهور ${ago(seenAt(x))}</small></div><span class="st ${s[2]||s[0]}">${s[1]}</span></div>
     ${same?`<p class="adm-warn">نفس الجهاز مسجّل بـ${same===1?'حساب ثاني':same+' حسابات ثانية'}: ${dev[x.dev].filter(y=>y.id!==x.id).map(y=>E(y.email)).join('، ')}</p>`:''}
     <div class="adm-a"><button class="btn sm pri" data-g="act" data-v="paid">فعّل، دافع</button><button class="btn sm ga-gb" data-g="act" data-v="gift">${GIFTI}هدية مجانية</button>${x.until?'<button class="btn sm" data-g="unpay">ألغِ التفعيل</button>':''}<button class="btn sm ${x.blocked?'':'warn'}" data-g="${x.blocked?'unblock':'block'}">${x.blocked?'رجّع الحساب':'أوقف'}</button></div></div>`}).join(''):'<p class="mut" style="padding:20px 0">ماكو أحد بهالقائمة.</p>'}</div>`;
+  const cpD=document.getElementById('adm-cp');if(cpD){cpD.addEventListener('toggle',()=>{AD.cp=cpD.open;if(cpD.open)cpAdmLoad()});if(cpD.open)cpAdmLoad()}
   const lsD=document.getElementById('adm-ls');if(lsD)lsD.addEventListener('toggle',()=>{AD.ls=lsD.open});
   const fnD=document.getElementById('adm-fn');if(fnD)fnD.addEventListener('toggle',async()=>{if(!fnD.open||fnD.dataset.ld)return;fnD.dataset.ld=1;const b=document.getElementById('adm-fnb');
     try{const s=await db.collection('funnel').limit(1000).get(),F=s.docs.map(d=>d.data()),n=k=>F.filter(x=>x[k]).length,now=Date.now();
@@ -7731,13 +7839,13 @@ const GIFTI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v8.500
 const PAIDI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.500A2.500 2.500 0 0 1 5.500 6H18v3M3 8.500V17a3 3 0 0 0 3 3h13.500a1.500 1.500 0 0 0 1.500-1.500v-8A1.500 1.500 0 0 0 19.500 9H5.500A2.500 2.500 0 0 1 3 8.500zM5.500 6 15 3v3M16.500 14.500h.01" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* ready texts, signed by the owner. He can edit any of them before sending */
 const LETTERS={gift:[['هدية','هاي هدية مني إلك. كل الدروس والتجارب والأسئلة الوزارية صارت مفتوحة، ادرس بيها براحتك. وإذا وگفت بأي موضوع راسلني.'],
-    ['الأول بالتحدي','طلعت الأول بتحدي الأسبوع، وهاي جائزتك مثل ما وعدت. تستاهلها، وأريد أشوف اسمك فوق الأسبوع الجاي هم.'],
+    ['الفوز بالمسابقة','طلعت الأول بالمسابقة، وهاي جائزتك مثل ما وعدت. تستاهلها، وأريد أشوف اسمك فوق الأسبوع الجاي هم.'],
     ['تشجيع','شفت تعبك، وحبّيت أوگف وياك. خذ هالوقت كله للدراسة، درس ورا درس، والدرجة اللي تريدها توصلها.']],
   paid:[['شكر','شكراً لثقتك ببايوڤيرس. كل الدروس والتجارب والأسئلة الوزارية صارت مفتوحة إلك. وإذا احتاجيت أي شي راسلني، أنا موجود.'],
     ['بداية قوية','وصل اشتراكك، وهسه يبدي الشغل. ابدأ بدرس واحد اليوم وخلي خطتك تمشي وياك لحد الوزاري. وإذا وگفت بشي راسلني.']]};
-const SPAN={gift:[['w','أسبوع'],['m','شهر'],['y','السنة الدراسية']],paid:[['m','شهر، 5,000'],['y','السنة الدراسية، 10,000']]};
+const SPAN={gift:[['w','أسبوع'],['m','شهر'],['m2','شهرين'],['m3','3 أشهر'],['y','السنة الدراسية']],paid:[['m','شهر، 5,000'],['y','السنة الدراسية، 10,000']]};
 /* a month and a week extend whatever is left; the school year always ends on the same day */
-function untilOf(x,p){const base=Math.max(Date.now(),ms(x.until));return p==='y'?YEAR_END:p==='x'?x.until.toDate():new Date(base+(p==='w'?7:30)*864e5)}
+function untilOf(x,p){const base=Math.max(Date.now(),ms(x.until));return p==='y'?YEAR_END:p==='x'?x.until.toDate():new Date(base+({w:7,m2:60,m3:90}[p]||30)*864e5)}
 let GA=null;
 function sheetClose(){const o=document.querySelector('.ga-ov');if(o)o.remove();GA=null;document.removeEventListener('keydown',sheetKey)}
 function sheetKey(e){if(e.key==='Escape'&&!document.querySelector('.gf'))sheetClose()}
@@ -7748,13 +7856,14 @@ function sheetDraw(){const g=GA,x=g.x,on=ms(x.until)>Date.now(),sp=SPAN[g.k].con
   const top=document.querySelector('.ga'),y=top.scrollTop;
   top.innerHTML=`<div class="ga-h"><div><h2>${E(x.name||'بدون اسم')}</h2><small dir="ltr" style="text-align:right">${E(x.email)}</small></div><button class="ga-x" data-ga="x" aria-label="سدّ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button></div>
    <div class="ga-k" role="radiogroup" aria-label="نوع التفعيل"><button role="radio" aria-checked="${g.k==='paid'}" class="${g.k==='paid'?'on':''}" data-ga="k" data-k="paid">${PAIDI}<b>دافع</b><small>وصلك المبلغ</small></button><button role="radio" aria-checked="${g.k==='gift'}" class="${g.k==='gift'?'on':''}" data-ga="k" data-k="gift">${GIFTI}<b>هدية مني</b><small>مجاناً بدون دفع</small></button></div>
-   <div class="ga-f"><span>المدة</span><div class="ga-c">${sp.map(s=>`<button class="${s[0]===g.p?'on':''}" aria-pressed="${s[0]===g.p}" data-ga="p" data-v="${s[0]}">${s[1]}</button>`).join('')}</div><small class="ga-u">يبقى مفتوح لحد ${BVGIFT.fmt(untilOf(x,g.p))}${on&&(g.p==='m'||g.p==='w')?'، تنضاف على الباقي إله':''}</small></div>
+   <div class="ga-f"><span>المدة</span><div class="ga-c">${sp.map(s=>`<button class="${s[0]===g.p?'on':''}" aria-pressed="${s[0]===g.p}" data-ga="p" data-v="${s[0]}">${s[1]}</button>`).join('')}</div><small class="ga-u">يبقى مفتوح لحد ${BVGIFT.fmt(untilOf(x,g.p))}${on&&g.p!=='y'&&g.p!=='x'?'، تنضاف على الباقي إله':''}</small></div>
    <div class="ga-f"><span id="ga-ml">رسالتك للطالب</span><div class="ga-c">${L.map((l,i)=>`<button class="${g.msg===l[1]?'on':''}" data-ga="t" data-v="${i}">${l[0]}</button>`).join('')}</div><textarea id="ga-m" maxlength="400" aria-labelledby="ga-ml">${E(g.msg)}</textarea></div>
    <div class="ga-ft"><button class="btn" data-ga="v">معاينة</button><button class="btn pri" data-ga="go">${g.p==='x'?'أرسل الرسالة':g.k==='gift'?'فعّل وأرسل الهدية':'فعّل وأرسل الرسالة'}</button></div>`;
   top.scrollTop=y;top.querySelector('#ga-m').oninput=e=>{g.msg=e.target.value;top.querySelectorAll('[data-ga=t]').forEach((b,i)=>b.classList.toggle('on',g.msg===L[i][1]))}}
 async function sheetGo(b){const g=GA,x=g.x,TSf=firebase.firestore.Timestamp.fromDate,l=sheetLetter(),patch={act:{k:l.k,p:l.p,msg:l.msg,at:TSf(new Date())}};
   if(l.p!=='x')Object.assign(patch,{until:TSf(l.until),blocked:false});b.disabled=true;b.textContent='نفعّل…';
   try{await db.collection('users').doc(x.id).update(patch)}catch(e){console.error('[act]',e&&e.code);b.disabled=false;b.textContent='جرّب مرة ثانية';alertBar('ما انحفظ التفعيل، جرّب مرة ثانية.');return}
+  if(g.prz){const [k,r]=g.prz,P=(window.BVCFG||{}).prz||{};await BVG.setCfg({prz:{...P,[k]:{...(P[k]||{}),[r]:x.id}}}).catch(e=>console.error('[prz]',e))}
   Object.assign(x,patch);if(location.hash==='#admin')adminView(document.getElementById('app'));if(GA!==g)return;
   const t=BVGIFT.letter(l),q=encodeURIComponent,touch=matchMedia('(pointer:coarse)').matches;
   const mail=touch?`mailto:${x.email}?subject=${q(t.subject)}&body=${q(t.body)}`:`https://mail.google.com/mail/?view=cm&fs=1&to=${q(x.email)}&su=${q(t.subject)}&body=${q(t.body)}`;
@@ -7796,6 +7905,7 @@ document.addEventListener('click',async e=>{
     try{await BVG.setCfg({lgch:CFGD.lgch,text:CFGD.text,examDate:CFGD.examDate});alertBar('انحفظت الإعدادات. الطلاب يشوفونها من يفتحون المنصة.')}catch(e){console.error(e);alertBar('ما انحفظت، جرّب مرة ثانية.')}finally{b.disabled=false}}
   else if(g==='ls-re'){b.disabled=true;b.textContent='نحدّث…';AD.list=null;AD.ls=true;adminView(document.getElementById('app'))}
   else if(g==='who'){AD.q=b.dataset.v;AD.f='all';AD.fSet=1;AD.ls=false;adminView(document.getElementById('app')).then(()=>{const c=document.querySelector('.adm-u');if(c)c.scrollIntoView({block:'center'})})}
+  else if(g==='prz')prizeOpen(b.dataset.v);
   else if(g==='wb')wbOpen();
   else if(g==='wb-go')wbGo(b);
   else if(g==='fq')fqTap(b);
