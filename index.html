@@ -2233,6 +2233,8 @@ html.gf-on,html.gf-on body{overflow:hidden}
 .sw::after{content:"";position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .2s var(--out)}
 .sw.on{background:#1FA864}.sw.on::after{transform:translateX(-22px)}
 .acc-sec .acc-row small{margin-top:6px;text-align:right}
+.cp-1{padding:16px 18px;border-radius:22px;background:rgba(255,255,255,.1);line-height:1.8;text-align:start}
+.cp-1 b{display:block;font:700 1.1875rem/1.5 var(--f-d);color:#FFC94A}
 
 /* ===== قراءة الدرس ===== */
 .rd [data-c]{--cd:#1F5FE0}.rd [data-c="2"]{--cd:#B81F54}.rd [data-c="3"]{--cd:#117A48}.rd [data-c="4"]{--cd:#A4480A}.rd [data-c="5"]{--cd:#5E3BD0}
@@ -6134,7 +6136,6 @@ const lgWeek=(off=0)=>(lgWeekN()+off<CP0?'w':'c')+(lgWeekN()+off);
 const lgLeft=()=>(lgWeekN()+1)*7-5-dn();               // days until the week resets (1 = ends tonight)
 const lgOnline=()=>!!(window.BVG&&BVG.lg&&BVG.user);
 const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s)%60).padStart(2,'0');
-const better=(a,b)=>!b||a.score>b.score||(a.score===b.score&&a.time<b.time);
 if(!S.lg||typeof S.lg!=='object')S.lg={};
 function lgChs(){const c=window.BVCFG&&BVCFG.lgch,all=CHS.filter(C=>C.lessons.length).map(C=>C.n);
   const v=Array.isArray(c)?c.map(Number).filter(n=>all.includes(n)):[];return v.length?v:all}
@@ -6166,7 +6167,7 @@ const lgKeep=()=>{try{const now=Date.now();for(const k in LGC)if(now-LGC[k].at>8
 async function lgTop(w,n,ttl){
   const k=w+':'+n,c=LGC[k];if(c&&Date.now()-c.at<(ttl===undefined?300e3:ttl))return c.rows;
   if(!lgOnline())return [];
-  const rows=(await BVG.lg.top(w,n)).map(r=>w[0]==='c'?Object.assign({},r,{score:Math.ceil(r.score-1e-9)}):r).sort((a,b)=>b.score-a.score||a.time-b.time);
+  const rows=(await BVG.lg.top(w,n)).filter(r=>w[0]!=='c'||r.time>0).map(r=>w[0]==='c'?Object.assign({},r,{score:Math.ceil(r.score-1e-9)}):r).sort((a,b)=>b.score-a.score||a.time-b.time);
   LGC[k]={at:Date.now(),rows};lgKeep();return rows;
 }
 const lgBust=()=>{for(const k in LGC)delete LGC[k];lgKeep()};
@@ -6180,7 +6181,17 @@ const cpQs=i=>i<LG_N-LG_FAST?LG_T1:LG_T2;
 function cpLeft(){const e=new Date();e.setHours(0,0,0,0);const m=Math.max(1,Math.floor((e.getTime()+lgLeft()*864e5-Date.now())/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);
   const D=arN(d,'يوم','يومين','أيام','يوم'),H=arN(h,'ساعة','ساعتين','ساعات','ساعة');return d?D+(h&&d<8?' و'+H:''):h?H:arN(m,'دقيقة','دقيقتين','دقايق','دقيقة')}
 const CPB='<svg class="cp-i" viewBox="0 0 64 56" aria-hidden="true"><rect x="2" y="30" width="19" height="26" rx="5" fill="#D5DAE8"/><rect x="22.500" y="18" width="19" height="38" rx="5" fill="#FFC94A"/><rect x="43" y="37" width="19" height="19" rx="5" fill="#F0A874"/><path d="M32 1l2.700 5.500 6 .900-4.350 4.200 1.050 6L32 14.700l-5.400 2.900 1.050-6L23.300 7.400l6-.900z" fill="#FFC94A"/></svg>';
-function cpBanner(){const m=S.lg[lgWeek()];return `<a class="cp-b" href="#chal">${CPB}<span><b>${m?`نتيجتك ${m.score} من ${LG_N}`:'مسابقة الأسبوع'}</b><small>${m?'بمسابقة الأسبوع. ':''}الأول ياخذ اشتراك 3 أشهر. باقي ${cpLeft().split(' و')[0]}</small></span><span class="btn">${m?'حسّنها':'ادخل'}</span></a>`}
+/* one try per round. It is claimed on the server before the first question, and kept on the phone step by step,
+   so a dropped call or a refresh continues the same try instead of losing it or giving a new one */
+const CPK='bv-cp',cpAdmin=()=>!!(window.BVG&&BVG.admin);
+const cpKeep=()=>{try{if(LG&&LG.run&&!LG.trial)localStorage.setItem(CPK,JSON.stringify(LG));else localStorage.removeItem(CPK)}catch(e){}};
+function cpSaved(){try{const o=JSON.parse(localStorage.getItem(CPK)||'null');return o&&o.w===lgWeek()&&o.run&&!S.lg[o.w]?o:null}catch(e){return null}}
+/* a result that could not be sent waits here and goes out on the next visit */
+async function cpSend(){if(!lgOnline())return;for(const w in S.lg||{}){const m=S.lg[w];if(!m||m.up!==0)continue;
+  try{await BVG.lg.put(w,{name:S.lgName||'طالب',gov:lgGov(),score:Math.max(0,m.score-m.time/1000),time:m.time})}
+  catch(e){const o=BVG.lg.mine?await BVG.lg.mine(w):null;if(!o||!(o.time>0))throw e} // it had arrived, only the answer was lost
+  m.up=1;save();lgBust()}}
+function cpBanner(){const m=S.lg[lgWeek()];return `<a class="cp-b" href="#chal">${CPB}<span><b>${m?`نتيجتك ${m.score} من ${LG_N}`:'مسابقة الأسبوع'}</b><small>${m?'بمسابقة الأسبوع. ':''}الأول ياخذ اشتراك 3 أشهر. باقي ${cpLeft().split(' و')[0]}</small></span><span class="btn">${m?'شوف':cpSaved()?'كمّل':'ادخل'}</span></a>`}
 /* a winner hears about it on the home page as soon as the week is over */
 async function cpWin(){const k=lgWeek(-1),b=$('#cp-w');if(!b||k[0]!=='c'||!lgOnline()||S.cpw===k)return;
   try{const R=await lgTop(k,3,6*3600e3),i=R.findIndex(r=>r.me);if(i<0||!b.isConnected)return;
@@ -6189,23 +6200,24 @@ const podName=r=>r?`<b>${esc(String(r.name||'طالب').split(' ')[0])}</b><smal
 
 /* ---- the competition page ---- */
 let LG=null;
-function cpForm(){const g=lgGov();return `<form class="cp-f" id="cp-f"><label>اسمك اللي يشوفه الطلاب<input class="inp" id="lg-name" maxlength="40" value="${esc(lgName())}" placeholder="مثلاً: علي حسين" autocomplete="name"></label>
-    <label>محافظتك<select class="inp" id="lg-gov"><option value="">اختار محافظتك</option>${GOVS.map(x=>`<option${x===g?' selected':''}>${x}</option>`).join('')}</select></label><button class="btn" data-act="lg-go" type="button">يلا، نبدي</button></form>`}
+function cpForm(){const g=lgGov(),ask=!((S.lgName||'').length>2&&g);return `<div class="cp-f" id="cp-f">${ask?`<label>اسمك اللي يشوفه الطلاب<input class="inp" id="lg-name" maxlength="40" value="${esc(lgName())}" placeholder="مثلاً: علي حسين" autocomplete="name"></label>
+    <label>محافظتك<select class="inp" id="lg-gov"><option value="">اختار محافظتك</option>${GOVS.map(x=>`<option${x===g?' selected':''}>${x}</option>`).join('')}</select></label>`:''}
+    <p class="cp-1"><b>عندك محاولة وحدة بس</b>من تضغط يبدي الوقت، وما تگدر تعيدها. خلّي نتك زين ومكانك هادئ.</p><button class="btn" data-act="lg-go" type="button">جاهز، ابدي</button><a class="cp-l" href="#quick">أتدرّب أول</a></div>`}
 function vChal(){
   setAc(0);app.className='wrap narrow';
+  if(!(LG&&LG.run)){const o=cpSaved();if(o){LG=Object.assign(o,{lock:false,cd:0});while(LG.i<LG.qs.length&&LG.ans[LG.i]!=null)LG.i++;if(LG.i>=LG.qs.length)return lgEnd()}}
   if(LG&&LG.run)return lgQ();
   const mine=S.lg[lgWeek()];
   const e=evT(),em=evMine(),row=(h,i,c,t,x)=>`<a class="hr" href="#${h}"><span class="hr-t ${c}">${ic(i)}</span><span><b>${t}</b><small>${x}</small></span>${ic('left')}</a>`;
   app.innerHTML=`<h1 class="cp-ttl">المسابقات</h1>
   <section class="cp"><h2>مسابقة الأسبوع: الأول ياخذ 3 أشهر</h2>
     <div id="cp-pod">${BR.pod()}</div>
-    <ul class="cp-fx"><li>${LG_N} سؤال</li><li>${LG_T1} ثانية للسؤال</li><li>باقي ${cpLeft().split(' و')[0]}</li></ul>
-    <div class="cp-go">${mine?`<p class="cp-me">أحسن نتيجة إلك <b class="num">${mine.score}/${LG_N}</b> بـ<b class="num">${mmss(mine.time)}</b> <span id="cp-rk"></span></p>`:''}
-      <button class="btn cp-cta" data-act="cp-in">${mine?'حاول مرة ثانية':'ادخل المسابقة'}</button><a class="cp-l" href="#league">شوف الترتيب الكامل</a></div>
+    <ul class="cp-fx"><li>${LG_N} سؤال</li><li>${LG_T1} ثانية للسؤال</li><li>محاولة وحدة</li><li>باقي ${cpLeft().split(' و')[0]}</li></ul>
+    <div class="cp-go">${mine?cpDone(mine):'<button class="btn cp-cta" data-act="cp-in">ادخل المسابقة</button>'}<a class="cp-l" href="#league">شوف الترتيب الكامل</a></div>
     <details class="cp-d"><summary>القوانين</summary><ul class="cp-r">
     <li>${ic('clock')}<span><b>الوقت ضدك</b>${LG_T1} ثانية لكل سؤال، وآخر ${LG_FAST} أسئلة ${LG_T2} ثواني بس. اللي ما تلحگ عليه ينحسب غلط.</span></li>
     <li>${ic('star')}<span><b>الأكثر درجة يفوز</b>وإذا تساويتوا، يفوز الأسرع.</span></li>
-    <li>${ic('bolt')}<span><b>حاول شگد ما تريد</b>كل مرة أسئلة جديدة من ${esc(lgChLabel())}، وتنحسب أحسن نتيجة إلك.</span></li>
+    <li>${ic('bolt')}<span><b>محاولة وحدة بكل مسابقة</b>الأسئلة من ${esc(lgChLabel())}، وكل طالب تطلعله أسئلة تختلف. إذا انقطع النت، ترجع وتكمّل من نفس السؤال.</span></li>
     <li>${ic('cup')}<span><b>الجوائز لأول ثلاثة</b>المسابقة تخلص الجمعة 12 بالليل. بعدها مؤمن يراجع النتائج ويفعّل الاشتراك للفائزين.</span></li></ul></details></section>
   <section class="sec"><h2>فعالية اليوم</h2><a class="hm-c hm-3 e-${e.c} wide" href="#event"><span class="tx"><b>${e.name}</b><i>${em?`نتيجتك ${em.s} من ${em.n}`:e.how}</i><span class="btn">${em?'شوف النتيجة':'العب هسه'}</span></span>${e.a}</a>${evWeek()}
     <details class="cp-n"><summary>شنو أكو باقي الأيام؟</summary><ul class="ev-nx">${[1,2,3,4,5,6].map(i=>{const x=evT(i);return `<li><span class="ev-st e-${x.c}">${x.a}</span><span><b>${x.name}</b><small>${i===1?'باچر':dayName(i)}. ${x.how}</small></span></li>`}).join('')}</ul></details></section>
@@ -6213,27 +6225,34 @@ function vChal(){
   <section class="sec"><h2>ويا أصدقائك</h2><div class="hpn">${row('duel','target','t2','تحدّى صديقك','نفس الأسئلة، ومنو يطلع أشطر')}${row('groups','user','t3','مجموعة دراسة','اقرون سوة وتشوفون نقاط بعض')}</div></section>`;
   evWinners($('#ev-win'),5);cpLoad();
 }
+const cpDone=m=>`<p class="cp-me">شاركت ونتيجتك <b class="num">${m.score}/${LG_N}</b> بـ<b class="num">${mmss(m.time)}</b> <span id="cp-rk"></span></p><p class="cp-t">النتائج تطلع بعد الجمعة 12 بالليل، والمسابقة الجديدة تبدي السبت.</p><button class="btn" data-act="lg-story">${ic('star')} شارك نتيجتك</button>`;
 async function cpLoad(){
   if(!lgOnline())return;
-  try{const w=lgWeek(),R=await lgTop(w,100,120e3),pod=$('#cp-pod');if(!pod)return;const mi=R.findIndex(r=>r.me);
-    if(mi>=0&&better(R[mi],S.lg[w])){S.lg[w]={score:R[mi].score,time:R[mi].time,at:Date.now()};save()}
+  try{await cpSend().catch(e=>console.error('[cp]',e));const w=lgWeek(),R=await lgTop(w,100,120e3),pod=$('#cp-pod');if(!pod)return;const mi=R.findIndex(r=>r.me);
+    if(mi>=0&&!S.lg[w]){S.lg[w]={score:R[mi].score,time:R[mi].time,at:Date.now(),up:1};save();vChal();return}
     pod.innerHTML=BR.pod([0,1,2].map(i=>podName(R[i])));const rk=$('#cp-rk');if(rk&&mi>=0)rk.innerHTML=`ومركزك <b class="num">${mi+1}</b>`;
   }catch(e){console.error('[lg]',e)}
 }
-function lgStart(){
-  const N=$('#lg-name'),name=(N?N.value:S.lgName||'').trim().replace(/\s+/g,' ').slice(0,40),gov=N?$('#lg-gov').value:lgGov();
+async function lgStart(b){
+  const N=$('#lg-name'),name=(N?N.value:S.lgName||'').trim().replace(/\s+/g,' ').slice(0,40),gov=N?$('#lg-gov').value:lgGov(),w=lgWeek(),adm=cpAdmin();
   if(name.length<3){toast('اكتب اسمك حتى يطلع بالترتيب');N&&N.focus();return}
   if(!gov){toast('اختار محافظتك');$('#lg-gov').focus();return}
+  if(S.lg[w]&&!adm){vChal();return}
   S.lgName=name;S.lgGov=gov;save();
   const qs=lgDraw();if(qs.length<5){toast('ماكو أسئلة كافية بهذا الفصل');return}
-  LG={run:true,w:lgWeek(),qs,i:0,ans:[],used:0,name,gov,cd:3};lgQ();window.scrollTo(0,0);
+  if(!adm){if(b){b.disabled=true;b.textContent='لحظة…'}
+    try{if(!lgOnline())throw new Error('offline');const sv=BVG.lg.mine?await BVG.lg.mine(w):null;
+      if(sv){if(sv.time>0){S.lg[w]={score:Math.ceil(sv.score-1e-9),time:sv.time,at:Date.now(),up:1};save();vChal();toast('شاركت بهاي المسابقة من قبل')}else{if(b)b.textContent='بديتها من قبل';toast('بديت هاي المسابقة من جهاز ثاني. كمّلها من هناك')}return}
+      await BVG.lg.put(w,{name,gov,score:0,time:0})}
+    catch(e){console.error('[cp]',e);if(b){b.disabled=false;b.textContent='جاهز، ابدي'}toast('ما گدرنا نبدي. تأكد من النت وجرّب، محاولتك ما انحسبت');return}}
+  LG={run:true,w,qs,i:0,ans:[],used:0,name,gov,cd:3,trial:adm};cpKeep();if(location.hash!=='#chal')location.hash='#chal';else lgQ();window.scrollTo(0,0);
 }
 const lgBar=()=>`<div class="evp-b"><button class="evp-x" data-act="lg-quit" aria-label="سلّم واطلع">${ic('x')}</button><span class="evp-s cp-sg">${LG.qs.map((q,i)=>`<i class="${i<LG.i?(LG.ans[i]===q.ok?'y':'n'):i===LG.i?'c':''}"></i>`).join('')}</span></div>`;
 function lgQ(){
   app.className='wrap narrow evw';clearInterval(lgQ.iv);
   if(LG.cd){app.innerHTML=`<section class="evp e-fin cp-cd" aria-live="assertive"><p>${LG_T1} ثانية لكل سؤال. ركّز!</p><b class="num">${LG.cd}</b></section>`;
     const t=setTimeout(()=>{if(!LG||!LG.run)return;LG.cd--;if(location.hash==='#chal')lgQ()},800);cleanups.push(()=>clearTimeout(t));return}
-  const q=LG.qs[LG.i],sec=cpQs(LG.i);if(LG.at!==LG.i){LG.at=LG.i;LG.t0=Date.now()}
+  const q=LG.qs[LG.i],sec=cpQs(LG.i);if(LG.at!==LG.i){LG.at=LG.i;LG.t0=Date.now();cpKeep()}
   const gone=(Date.now()-LG.t0)/1000,fast=sec===LG_T2;
   app.innerHTML=`<section class="evp run e-fin cpq">${lgBar()}
     <div class="cp-tm"><b class="num" id="lg-t">${Math.max(0,Math.ceil(sec-gone))}</b><div class="evp-t"><i style="animation-duration:${sec}s;animation-delay:-${gone.toFixed(2)}s"></i></div></div>
@@ -6243,35 +6262,31 @@ function lgQ(){
   cleanups.push(()=>clearInterval(lgQ.iv));
 }
 function lgAnswer(v){
-  if(!LG||!LG.run||LG.lock||LG.cd)return;LG.lock=true;clearInterval(lgQ.iv);const q=LG.qs[LG.i],ok=v===q.ok,sec=cpQs(LG.i);LG.ans[LG.i]=v;LG.used+=Math.min(sec,(Date.now()-LG.t0)/1000);
+  if(!LG||!LG.run||LG.lock||LG.cd)return;LG.lock=true;clearInterval(lgQ.iv);const q=LG.qs[LG.i],ok=v===q.ok,sec=cpQs(LG.i);LG.ans[LG.i]=v;LG.used+=Math.min(sec,(Date.now()-LG.t0)/1000);cpKeep();
   const b=$('.evp-t i');if(b)b.style.animationPlayState='paused';if(v<0&&$('#lg-t'))$('#lg-t').textContent='0';sfx(ok?'ok':'no');
   $$('.evp-o button').forEach((x,j)=>{x.disabled=true;if(j===q.ok)x.classList.add('y');else if(j===v)x.classList.add('n')});
-  setTimeout(()=>{if(!LG||!LG.run)return;LG.lock=false;LG.i++;if(LG.i>=LG.qs.length)lgEnd();else if(location.hash==='#chal')lgQ()},ok?420:1100);
+  setTimeout(()=>{if(!LG||!LG.run)return;LG.lock=false;LG.i++;cpKeep();if(LG.i>=LG.qs.length)lgEnd();else if(location.hash==='#chal')lgQ()},ok?420:1100);
 }
 async function lgEnd(){
   if(!LG||!LG.run)return;LG.run=false;clearInterval(lgQ.iv);
-  for(let i=0;i<LG.qs.length;i++)if(LG.ans[i]===undefined){LG.ans[i]=-1;LG.used+=cpQs(i)}
+  for(let i=0;i<LG.qs.length;i++)if(LG.ans[i]==null){LG.ans[i]=-1;LG.used+=cpQs(i)}
   const time=Math.round(LG.used*10)/10,score=LG.qs.filter((q,i)=>LG.ans[i]===q.ok).length,res={score,time};
-  const w=LG.w,prev=S.lg[w],isBest=better(res,prev);if(isBest)S.lg[w]={score,time,at:Date.now()};
-  const dk=today();S.lgDay=S.lgDay&&S.lgDay.d===dk?S.lgDay:{d:dk,n:0};S.lgDay.n++;save();
-  if(score&&S.lgDay.n<=5)gain(score,'المسابقة');
+  const w=LG.w,trial=LG.trial;if(!trial){S.lg[w]={score,time,at:Date.now(),up:0};save();if(score)gain(score,'المسابقة')}cpKeep();
   location.hash!=='#chal'?history.replaceState(null,'','#chal'):0;
   const wrong=LG.qs.map((q,i)=>({q,i})).filter(x=>LG.ans[x.i]!==x.q.ok);app.className='wrap narrow';
-  app.innerHTML=`<section class="cp cp-res"><h1><span class="num">${score}</span> من <span class="num">${LG.qs.length}</span></h1><p class="cp-s">بـ<b class="num">${mmss(time)}</b>${isBest&&prev?'. هذي أحسن نتيجة إلك':!isBest?`. أحسن نتيجة إلك تبقى <b class="num">${prev.score}/${LG_N}</b>`:''}</p>
+  app.innerHTML=`<section class="cp cp-res"><h1><span class="num">${score}</span> من <span class="num">${LG.qs.length}</span></h1><p class="cp-s">بـ<b class="num">${mmss(time)}</b>${trial?'. هاي تجربة للإدارة وما تنحسب بالترتيب':''}</p>
     <div id="cp-pod">${BR.pod()}</div><p class="cp-me" id="lg-rank" aria-live="polite">${lgOnline()?'نحسب مركزك…':''}</p>
-    <div class="cp-go"><button class="btn cp-cta" data-act="lg-again">حاول مرة ثانية</button><div class="row"><button class="btn" data-act="lg-story">${ic('star')} شارك نتيجتك</button><button class="btn" data-act="cp-home">صفحة المسابقة</button></div></div></section>
+    <div class="cp-go"><button class="btn cp-cta" data-act="lg-story">${ic('star')} شارك نتيجتك</button><button class="btn" data-act="cp-home">صفحة المسابقة</button></div></section>
     ${wrong.length?`<details class="sec lg-wd"><summary>راجع الأسئلة اللي غلطت بيها <small>${arN(wrong.length,'سؤال','سؤالين','أسئلة','سؤال')}</small></summary><div class="lg-wr">${wrong.map(x=>`<div class="lg-w"><p>${fmt(x.q.q)}</p><span class="ok">${ic('check')} ${fmt(x.q.o[x.q.ok])}</span>${LG.ans[x.i]>=0?`<span class="no">${ic('x')} ${fmt(x.q.o[LG.ans[x.i]])}</span>`:'<span class="no">خلص وقته</span>'}<a class="ac" href="#${x.q.lid}">ارجع للدرس</a></div>`).join('')}</div></details>`:''}`;
   window.scrollTo(0,0);LG.res=res;
-  if(!lgOnline())return;
-  const rk=$('#lg-rank');
+  const rk=$('#lg-rank');if(trial&&rk)rk.textContent='';if(!lgOnline()||trial)return;
   try{
-    if(isBest){const sv=BVG.lg.mine?await BVG.lg.mine(w):null,o=sv&&{score:Math.ceil(sv.score-1e-9),time:sv.time};
-      if(o&&!better(res,o))S.lg[w]=o;else await BVG.lg.put(w,{name:LG.name,gov:LG.gov,score:Math.max(0,score-time/1000),time});save();lgBust()}
+    await cpSend();
     const R=await lgTop(w,100,0),i=R.findIndex(r=>r.me);LG.rank=i>=0?i+1:0;if(!rk||!rk.isConnected)return;
     $('#cp-pod').innerHTML=BR.pod([0,1,2].map(k=>podName(R[k])));const t=R[2],m=R[i];
-    rk.innerHTML=i<0?'مركزك خارج أول 100. حاول مرة ثانية وصعّد.':i<3?`انت هسه <b>${RANK[i]}</b>! إذا بقيت لحد الجمعة، تاخذ اشتراك ${PRZ[i]}.`:`مركزك <b class="num">${i+1}</b>. ${t.score>m.score?`يحتاجلك ${arN(t.score-m.score,'سؤال واحد','سؤالين','أسئلة','سؤال')} حتى تلحگ الثالث.`:'نفس درجة الثالث، بس لازم تكون أسرع.'}`;
+    rk.innerHTML=i<0?'مركزك خارج أول 100.':i<3?`انت هسه <b>${RANK[i]}</b>! إذا بقيت لحد الجمعة، تاخذ اشتراك ${PRZ[i]}.`:`مركزك <b class="num">${i+1}</b>. ${t.score>m.score?`الفرق بينك وبين الثالث ${arN(t.score-m.score,'سؤال واحد','سؤالين','أسئلة','سؤال')}.`:'نفس درجة الثالث، بس هو أسرع.'}`;
     if(i<3&&i>=0){sfx('up');confettiFx(110)}
-  }catch(e){console.error('[lg]',e);if(rk&&rk.isConnected)rk.textContent='ما انحفظت نتيجتك بالترتيب، تأكد من النت وحاول مرة ثانية.'}
+  }catch(e){console.error('[lg]',e);if(rk&&rk.isConnected)rk.textContent='النت ضعيف. نتيجتك محفوظة عندك، ونرسلها للترتيب أول ما تفتح المنصة والنت زين.'}
 }
 async function lgStory(b){
   b.disabled=true;const w=lgWeek(),m=S.lg[w]||LG&&LG.res;if(!m){b.disabled=false;return}
@@ -6288,7 +6303,7 @@ async function vLeague(){
   <div class="phead"><h1>ترتيب المسابقة</h1><p>باقي ${cpLeft()}. الأول ياخذ 3 أشهر، الثاني شهرين، والثالث شهر.</p></div>
   <div class="chips" role="tablist">${tabs.map(t=>`<button class="chipb${LGT===t[0]?' on':''}" data-act="lg-tab" data-v="${t[0]}" role="tab" aria-selected="${LGT===t[0]}">${t[1]}</button>`).join('')}</div>
   <div id="lg-pane" class="sec" style="margin-top:18px"><p class="mut">نجيب الترتيب…</p></div>
-  <div class="row" style="margin-top:20px"><a class="btn pri" href="#chal">${ic('bolt')} ${S.lg[w]?'حاول مرة ثانية':'ادخل المسابقة'}</a></div>`;
+  ${S.lg[w]?'':`<div class="row" style="margin-top:20px"><a class="btn pri" href="#chal">${ic('bolt')} ادخل المسابقة</a></div>`}`;
   const pane=$('#lg-pane');
   if(!lgOnline()){pane.innerHTML='<p class="mut">الترتيب يظهر بالنسخة الأونلاين.</p>';return}
   try{
@@ -6305,13 +6320,12 @@ async function vLeague(){
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
-  if(a==='lg-go')lgStart();
+  if(a==='lg-go')lgStart(t);
   else if(a==='lg-a')lgAnswer(+t.dataset.v);
-  else if(a==='cp-in'){if((S.lgName||'').length>2&&lgGov())lgStart();else{t.insertAdjacentHTML('afterend',cpForm());t.remove();$('#cp-f').scrollIntoView({block:'center',behavior:BR.calm()?'auto':'smooth'});if(!$('#lg-name').value)$('#lg-name').focus({preventScroll:true})}}
+  else if(a==='cp-in'){t.insertAdjacentHTML('afterend',cpForm());t.remove();$('#cp-f').scrollIntoView({block:'center',behavior:BR.calm()?'auto':'smooth'})}
   else if(a==='cp-home'){LG=null;vChal();window.scrollTo(0,0)}
   else if(a==='cp-ok'){S.cpw=t.dataset.v;save();t.closest('.cp-win').remove()}
-  else if(a==='lg-quit'){if(t.dataset.sure)lgEnd();else{t.dataset.sure=1;toast('اضغط مرة ثانية حتى تسلّم. اللي ما جاوبته ينحسب غلط')}}
-  else if(a==='lg-again')lgStart();
+  else if(a==='lg-quit'){if(t.dataset.sure)lgEnd();else{t.dataset.sure=1;toast('إذا طلعت تنحسب نتيجتك وما تعيدها. اضغط مرة ثانية حتى تسلّم')}}
   else if(a==='lg-story')lgStory(t);
   else if(a==='lg-tab'){LGT=t.dataset.v;vLeague()}
 });
@@ -7026,7 +7040,7 @@ function vHome(){
   </section>
   <nav class="hf"><a href="#guide">شلون أستعمل المنصة؟</a><a href="#tools">كل الأدوات</a><a href="developer/">المطوّر: مؤمن العبيدي</a></nav>
   <footer class="credit"><span>المادة من كتاب علم الأحياء للصف السادس العلمي</span></footer>`;
-  BR.live(app);cpWin();
+  BR.live(app);cpWin();cpSend().catch(e=>console.error('[cp]',e));
 }
 
 /* ---------- lessons and tools each get a page of their own ---------- */
@@ -7121,7 +7135,7 @@ function vSum(n){setAc(n);app.className='wrap narrow';const C=CHS[n-1];if(!C)ret
 const GUIDE=[['lessons','book','الدروس','الكتاب كله مقسوم دروس قصيرة بنفس تسلسله.','اختار الفصل، اقرا الدرس لجوه، وبنهايته اضغط «أكملت الدرس».','assets/img/ch1-s.webp'],
  ['bank','doc','الوزاري','كل أسئلة الوزاري من 2021 لحد 2026، ومكتوب على كل سؤال شگد تكرر.','ابدأ من «الأكثر تكراراً»، فكّر بالجواب، وبعدها اضغط «اكشف الجواب».','assets/img/ch3-s.webp'],
  ['chal','star','الفعاليات','كل يوم لعبة قصيرة تختلف، واسمك يطلع ويا أبطال اليوم.','تلگاها بالرئيسية وبقسم المسابقات. العبها قبل نص الليل، لأن باچر تتبدل.','assets/img/ch2-s.webp'],
- ['chal','cup','المسابقة','مسابقة كل أسبوع. الأول ياخذ اشتراك 3 أشهر، الثاني شهرين، والثالث شهر.','اضغط «ادخل المسابقة»، وجاوب قبل ما يخلص الوقت. تگدر تعيدها شگد ما تريد.','assets/img/ch5-s.webp'],
+ ['chal','cup','المسابقة','مسابقة كل أسبوع. الأول ياخذ اشتراك 3 أشهر، الثاني شهرين، والثالث شهر.','اضغط «ادخل المسابقة»، وجاوب قبل ما يخلص الوقت. عندك محاولة وحدة بكل مسابقة.','assets/img/ch5-s.webp'],
  ['prep','target','تجهيز الامتحان','خطة بأربع خطوات لأي فصل عندك بيه امتحان بالمدرسة.','اختار الفصل وامشي عليها بالترتيب.','assets/img/ch4-s.webp'],
  ['labs','flask','المختبر','مجهر وتجارب ورسومات تشتغل قدامك بدل ما تحفظها.','اختار تجربة. وإذا ما عرفت شلون، اضغط «شغّل تلقائي» وتفرّج.','assets/labs/cell3d.webp'],
  ['snap','eye','صوّر سؤالك','تصوّر أي سؤال أحياء وتاخذ جوابه وشرحه.','اضغط «صوّر»، وخلي السؤال واضح بالصورة.','assets/labs/mscope.webp'],
@@ -7478,7 +7492,7 @@ document.addEventListener('click',e=>{
   else if(act==='flip'){$('#cf').hidden=false;t.hidden=true}
   else if(act==='saveprof'){S.prof={name:$('#pf-name').value.trim(),school:$('#pf-school').value.trim(),gov:$('#pf-gov').value.trim()};save();toast('انحفظت بياناتك');vMe()}
   else if(act==='theme'){toggleTheme();vMe()}
-  else if(act==='reset'){if(t.dataset.sure){S={xp:0,done:{},qz:{},kn:{},streak:0,last:'',prof:S.prof,theme:S.theme,boss:{},seenCards:{}};save();toast('انمسح تقدمك');route()}else{t.dataset.sure=1;t.textContent='متأكد؟ اضغط مرة ثانية حتى ينمسح'}}
+  else if(act==='reset'){if(t.dataset.sure){const k={};for(const x of ['prof','theme','lg','lgName','lgGov','grp','ob','obCh','scope','tour','tour2','fx','snd','rd'])if(S[x]!==undefined)k[x]=S[x];S=Object.assign({xp:0,done:{},qz:{},kn:{},streak:0,last:'',boss:{},seenCards:{}},k);save();history.replaceState(null,'','#home');location.reload()}else{t.dataset.sure=1;t.textContent='متأكد؟ اضغط مرة ثانية حتى ينمسح'}}
   else if(act==='bossdone'){const ms=$$('#boss .mq'),un=ms.filter(m=>m.dataset.res===undefined).length;if(un){toast('باقي '+un+' سؤال ما قيّمته');return}
     const sc=Math.round(ms.filter(m=>m.dataset.res==='1').length/ms.length*100),ch=+t.dataset.ch,was=S.boss[ch]||0;S.boss[ch]=Math.max(was,sc);save();
     $('#bossres').innerHTML=`<div style="font:800 2.25rem var(--f-d)" class="num">${sc}%</div><div>${sc>=70?'عبرت الوحش، ووسام الفصل صار إلك.':'قريب. راجع الأسئلة اللي ما عرفتها وجرّب مرة ثانية.'}</div>`;if(sc>=70&&was<70)gain(100,'وسام الفصل')}
