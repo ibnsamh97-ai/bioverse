@@ -1763,6 +1763,113 @@ textarea,input,select,button{font-family:inherit}
 .pl-plan.on{border-color:var(--fg);background:var(--solid);box-shadow:none}
 .pl-plan .best{background:var(--s3);color:#062414}
 .back+.phead,.back+.prize{margin-top:16px}
+
+/* ===== activation letter ===== */
+.gf{position:fixed;inset:0;z-index:400;overflow:hidden;background:#07080D;color:#F2F3FA;font-family:var(--f-b);animation:gf-in .35s ease both}
+@keyframes gf-in{from{opacity:0}}
+.gf.out{opacity:0;transition:opacity .24s ease}
+html.gf-on,html.gf-on body{overflow:hidden}
+.gf canvas{position:absolute;inset:0;width:100%;height:100%}
+.gf-p{z-index:4;pointer-events:none}
+.gf [hidden]{display:none!important}
+.gf:focus,.gf h1:focus,.ga h2:focus{outline:0}
+.gf-x{position:absolute;z-index:6;inset:calc(12px + env(safe-area-inset-top,0px)) auto auto 14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer}
+.gf-x svg{width:22px;height:22px}
+.gf-a{position:absolute;inset:0;z-index:2;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:calc(76px + env(safe-area-inset-top,0px)) 22px calc(44px + env(safe-area-inset-bottom,0px));text-align:center;transition:opacity .3s ease}
+.gf-t h2{font:800 clamp(2.125rem,10vw,3.25rem)/1.3 var(--f-d);animation:gf-up .7s .15s var(--out) both}
+.gf-t p{color:#C9CDDF;font-size:1.125rem;margin-top:4px;animation:gf-up .7s .25s var(--out) both}
+@keyframes gf-up{from{opacity:0;transform:translateY(16px)}}
+.gf-cell{position:relative;align-self:stretch;width:min(100%,420px);border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gf-bow{position:absolute;left:50%;top:calc(50% - var(--m)*.45);width:calc(var(--m)*.50);margin:0;transform:translate(-50%,-52%);pointer-events:none;overflow:visible;animation:gf-bow 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.gf-bow path,.gf-bow rect{fill:#F2B544}
+.gf-bow .in{fill:#A86A12}.gf-bow .tl path{fill:#D9942A}.gf-bow .kn{fill:#FFD98A}
+.gf-bow g{transform-box:view-box;transform-origin:110px 70px;transition:transform .5s var(--io),opacity .4s ease}
+@keyframes gf-bow{50%{transform:translate(-50%,-52%) scale(1.03) rotate(1.5deg)}}
+.opening .gf-bow .l1{transform:translate(-150px,60px) rotate(-70deg) scale(.5);opacity:0}
+.opening .gf-bow .l2{transform:translate(150px,60px) rotate(70deg) scale(.5);opacity:0}
+.opening .gf-bow .tl{transform:translateY(170px) scale(1,1.7);opacity:0}
+.opening .gf-bow .kn{opacity:0;transform:scale(1.8);transform-box:fill-box;transform-origin:center;transition:all .3s ease}
+.gf-btn{min-height:56px;padding:0 34px;border:0;border-radius:999px;background:#fff;color:#0B0C12;font:700 1.125rem/1 var(--f-b);cursor:pointer;transition:transform .15s var(--out),opacity .25s;animation:gf-up .7s .4s var(--out) both}
+.gf-btn:active{transform:scale(.97)}
+.opening .gf-a .gf-t,.opening .gf-a .gf-btn{animation:none;opacity:0;transition:opacity .25s ease}
+.gf::after{content:"";position:absolute;inset:0;z-index:3;background:radial-gradient(circle at 50% 50%,#FFF6E4 0,rgba(255,214,190,.72) 22%,rgba(255,150,190,.28) 52%,transparent 78%);mix-blend-mode:screen;opacity:0;pointer-events:none}
+.gf.fl::after{animation:gf-fl .8s ease-out}
+@keyframes gf-fl{0%{opacity:0;transform:scale(.5)}16%{opacity:.95;transform:none}100%{opacity:0;transform:scale(1.6)}}
+/* the letter */
+.gf-b{position:absolute;inset:0;z-index:5;overflow-y:auto;overscroll-behavior:contain;display:grid;align-items:center;justify-items:center;padding:calc(66px + env(safe-area-inset-top,0px)) 18px calc(26px + env(safe-area-inset-bottom,0px))}
+.gf-in{width:min(100%,440px);display:grid;justify-items:center;gap:16px;text-align:center}
+.gf-in>*{opacity:0;transform:translateY(22px)}
+.open .gf-in>*{opacity:1;transform:none;transition:opacity .5s ease,transform .7s var(--out)}
+.open .gf-in>:nth-child(2){transition-delay:.08s}.open .gf-in>:nth-child(3){transition-delay:.18s}.open .gf-in>:nth-child(4){transition-delay:.3s}.open .gf-in>:nth-child(5){transition-delay:.42s}.open .gf-in>:nth-child(6){transition-delay:.5s}
+.gf-mk{width:74px;height:74px;color:#F4F4FB}.gf-mk svg{width:100%;height:100%}
+.gf-mk circle{transform:scale(0)}
+.open .gf-mk circle{animation:gf-dot .6s var(--out) both}
+.open .gf-mk .d1{animation-delay:.35s}.open .gf-mk .d2{animation-delay:.5s}.open .gf-mk .d3{animation-delay:.65s}
+@keyframes gf-dot{0%{transform:scale(0)}55%{transform:scale(1.7)}100%{transform:scale(1)}}
+.gf-in h1{font:800 clamp(1.875rem,8.6vw,2.625rem)/1.4 var(--f-d);text-wrap:balance}
+.gf-pl{width:100%;display:grid;justify-items:center;gap:4px;padding:20px 18px 18px;border-radius:28px;background:#F2F3FA;color:#0B0C12}
+.gf-pl .tg{padding:3px 16px;border-radius:999px;font-weight:700;font-size:.9375rem;background:#4FD694;color:#062414}
+.is-paid::after{background:radial-gradient(circle at 50% 50%,#F0FFF7 0,rgba(170,240,214,.7) 22%,rgba(116,171,255,.28) 52%,transparent 78%)}
+.is-gift .gf-pl .tg{background:#FFD27A;color:#3A2300}
+.gf-pl b{font:800 clamp(1.5rem,7vw,2rem)/1.5 var(--f-d)}
+.gf-pl .un{color:#4A4F63;font-weight:600}
+.gf-in blockquote{width:100%;margin:0;padding:18px 20px;border-radius:28px;background:rgba(18,20,29,.82);text-align:start;font-size:1.0625rem;line-height:1.9;overflow-wrap:anywhere}
+.gf-in blockquote footer{margin-top:8px;font:700 1rem/1.6 var(--f-d);color:#FFD27A}
+.is-paid blockquote footer{color:#7FE0B0}
+.gf-in .gf-btn{width:100%;margin-top:4px;animation:none}
+.gf-ln{display:grid;place-items:center;min-height:44px;color:#E6E8F4;text-shadow:0 1px 8px #07080D;text-decoration:underline;text-underline-offset:5px;font-size:.9688rem}
+.gf-pv{position:absolute;z-index:7;inset:calc(18px + env(safe-area-inset-top,0px)) 0 auto;margin:0 auto;width:max-content;max-width:62vw;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:.8125rem;line-height:1.6;text-align:center}
+/* weak phones and reduced motion: the drawn embryo instead of the live one */
+.gf-flat{display:none}
+.gf.flat .gf-gl{display:none}
+.gf.flat .gf-flat{display:block;position:absolute;left:50%;top:50%;width:calc(var(--m)*.94);aspect-ratio:1;border-radius:50%;overflow:hidden;transform:translate(-50%,-50%);transition:transform .7s var(--io),opacity .6s ease}
+.gf.flat.opening .gf-flat{transform:translate(-50%,-50%) scale(3.4);opacity:.2}
+@media (max-height:700px){.gf-a{padding-top:calc(58px + env(safe-area-inset-top,0px));padding-bottom:26px}.gf-mk{width:52px;height:52px}.gf-in{gap:11px}.gf-pl{padding:14px}.gf-in blockquote{padding:13px 17px;line-height:1.75}}
+@media (prefers-reduced-motion:reduce){.gf *,.gf{animation:none!important;transition:none!important}.gf-mk circle{transform:none}}
+
+@media (max-height:480px){.gf-a{padding-top:12px;padding-bottom:12px}.gf-t h2{font-size:1.5rem}.gf-t p{display:none}.gf-btn{min-height:48px}}
+
+/* ===== admin: the activation sheet ===== */
+.ga-ov{position:fixed;inset:0;z-index:320;display:grid;place-items:end center;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(6,7,12,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:gf-in .2s ease both}
+.ga{width:min(100%,520px);max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;display:grid;gap:18px;padding:22px 20px 20px;border-radius:28px;background:var(--solid);color:var(--fg);animation:ga-up .34s var(--out) both}
+@keyframes ga-up{from{transform:translateY(40px);opacity:0}}
+.ga-h{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:start}
+.ga-h h2{font:800 1.375rem/1.45 var(--f-d)}
+.ga-h small{display:block;color:var(--mut);overflow-wrap:anywhere}
+.ga-x{width:44px;height:44px;border:0;border-radius:50%;background:var(--glass2);color:var(--fg);display:grid;place-items:center;cursor:pointer}
+.ga-x svg{width:20px;height:20px}
+.ga-k{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ga-k button{display:grid;gap:2px;justify-items:start;text-align:start;padding:15px 16px;border:0;border-radius:22px;background:var(--glass);color:var(--fg);cursor:pointer;font:inherit;transition:background .15s,color .15s,transform .15s var(--out)}
+.ga-k button:active{transform:scale(.97)}
+.ga-k svg{width:30px;height:30px;margin-bottom:6px}
+.ga-k b{font:700 1.0938rem/1.5 var(--f-d)}.ga-k small{color:var(--mut);line-height:1.55}
+.ga-k .on[data-k=gift]{background:#FFD27A;color:#2B1A00}.ga-k .on[data-k=paid]{background:#4FD694;color:#062414}.ga-k .on small{color:inherit;opacity:.82}
+.ga-f{display:grid;gap:9px}
+.ga-f>span{font-weight:600}
+.ga-c{display:flex;flex-wrap:wrap;gap:8px}
+.ga-c button{min-height:42px;padding:6px 16px;border:0;border-radius:999px;background:var(--glass2);color:var(--fg);font:600 .9375rem/1.5 var(--f-b);cursor:pointer}
+.ga-c button.on{background:var(--fg);color:var(--bg)}
+.ga textarea{width:100%;min-height:112px;resize:vertical;padding:13px 16px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--fg);font:400 1rem/1.8 var(--f-b)}
+.ga-ft{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.ga-ft .btn{white-space:normal;line-height:1.4;min-height:52px}
+.ga-ok{display:grid;justify-items:center;gap:12px;text-align:center;padding-top:6px}
+.ga-ok .ck{width:72px;height:72px;border-radius:50%;background:#4FD694;color:#062414;display:grid;place-items:center;animation:gf-dot2 .5s var(--out) both}
+@keyframes gf-dot2{0%{transform:scale(.4)}60%{transform:scale(1.12)}}
+.ga-ok .ck svg{width:36px;height:36px}
+.ga-ok h2{font:800 1.375rem/1.5 var(--f-d)}.ga-ok p{color:var(--mut)}
+.ga-ok .btn{width:100%}
+.st.gift{background:color-mix(in srgb,#F2B544 24%,var(--solid));color:var(--gold)}
+.adm-act{color:var(--mut);font-size:.875rem;margin:8px 0 0}
+@media (min-width:700px){.ga-ov{place-items:center}}
+.ga-u{color:var(--mut)}
+.btn.ga-gb{background:#FFD27A;color:#2B1A00;gap:7px}
+.ga-gb svg{width:19px;height:19px}
+/* a letter that arrives while the student is studying */
+.gf-bar{position:fixed;z-index:210;inset:calc(10px + env(safe-area-inset-top,0px)) 0 auto;margin:0 auto;width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:14px;min-height:54px;padding:6px 20px 6px 7px;border:0;border-radius:999px;background:#12141D;color:#F2F3FA;font:600 1rem/1.5 var(--f-b);cursor:pointer;box-shadow:0 14px 34px -10px rgba(0,0,0,.55);animation:gf-bar .5s var(--out) both}
+.gf-bar b{padding:8px 18px;border-radius:999px;background:#4FD694;color:#062414}
+.gf-bar.is-gift b{background:#FFD27A;color:#2B1A00}
+.gf-bar:active{transform:scale(.97)}
+@keyframes gf-bar{from{transform:translateY(-90px)}}
 </style>
 </head>
 <body class="gated">
@@ -6691,6 +6798,103 @@ setTimeout(obMaybe,450);
 };
 </script>
 <script>
+/* ===== activation letter: a wrapped cell that divides 1 > 2 > 4 > 8 and opens into the message ===== */
+window.BVGIFT=(function(){
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PLAN={w:'أسبوع كامل',m:'شهر كامل',y:'السنة الدراسية كاملة'};
+const TG='os_iraq';
+/* "عبد الله علي" keeps both parts of the first name */
+const first=n=>{const a=String(n||'').trim().split(/\s+/);if(!a[0])return'';
+  return a[1]&&(/^(عبد|أبو|ابو|أم|ام|بنت)$/.test(a[0])||/^(الدين|الهدى|الزهراء)$/.test(a[1]))?a[0]+' '+a[1]:a[0]};
+const BOW='<svg class="gf-bow" viewBox="-110 -70 220 130" aria-hidden="true"><g class="tl"><path d="M-6 4C-26 26-44 40-66 52l10-24-26 2C-52 22-30 12-8-4z"/><path d="M6 4C26 26 44 40 66 52L56 28l26 2C52 22 30 12 8-4z"/></g><g class="l1"><path d="M0 0C-26-52-92-66-98-34-103-6-46 18 0 0z"/><path class="in" d="M-8-3C-30-32-72-42-78-28-81-14-40-1-8-3z"/></g><g class="l2"><path d="M0 0C26-52 92-66 98-34 103-6 46 18 0 0z"/><path class="in" d="M8-3C30-32 72-42 78-28 81-14 40-1 8-3z"/></g><rect class="kn" x="-15" y="-15" width="30" height="28" rx="11"/></svg>';
+
+/* ---- the living cell: one folded sphere, so eight cells cost the same as one ---- */
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;uniform vec2 R;uniform float T,S1,S2,S3,X,K,A,B;
+mat3 M;vec3 a;vec3 e;float r;
+float sa(float x,float k){return sqrt(x*x+k*k);}
+vec3 fold(vec3 p){return vec3(sa(p.x,e.x)-a.x,sa(p.y,e.y)-a.y,sa(p.z,e.z)-a.z);}
+float map(vec3 p){float w=.018*sin(p.x*5.+T*1.7)*sin(p.y*4.6-T*1.3)*sin(p.z*5.2+T);return length(fold(p))-r+w;}
+void main(){vec2 u=(gl_FragCoord.xy*2.-R)/min(R.x,R.y*.47);
+ float c1=mix(mix(.70,.58,S2),.50,S3);a=vec3(S1*c1,S2*mix(.58,.50,S3),S3*.50);e=vec3(.13*S1,.13*S2,.12*S3)*(1.-X);
+ vec2 asp=R/min(R.x,R.y*.47);a=mix(a,vec3(asp.x*1.02+.18,asp.y*1.0+.12,.75),X);
+ r=mix(mix(mix(1.,.80,S1),.655,S2),.535,S3);r*=mix(.6,1.,A)*(1.+.012*sin(T*2.2));r=mix(r,.60,X);
+ float q=(1.-X)*(mix(mix(T*.35,.785+.30*sin(T*.55),K),.40+.10*sin(T*.8),S1)),cq=cos(q),sq=sin(q),tl=-.42*(1.-X),ct=cos(tl),st=sin(tl);
+ M=mat3(cq,0.,-sq,0.,1.,0.,sq,0.,cq)*mat3(1.,0.,0.,0.,ct,st,0.,-st,ct);
+ vec3 ro=vec3(0.,0.,4.6+1.25*S1*(1.-X)),rd=normalize(vec3(u*.62,-2.6));vec3 o=M*ro,d=M*rd;
+ vec3 pk=mix(vec3(.30,.56,1.),vec3(1.,.40,.62),K),p2=mix(vec3(.24,.86,.55),vec3(.66,.50,1.),K),nu=mix(vec3(.50,.80,.66),vec3(1.,.80,.42),K);
+ vec3 bg=vec3(.027,.031,.052)+pk*.10*exp(-dot(u,u)*.55)*A;
+ float t=2.2,h=1.,md=9.;for(int i=0;i<54;i++){h=map(o+d*t);md=min(md,h);if(h<.002||t>8.)break;t+=h*.86;}
+ vec3 col=bg+mix(pk,p2,.4)*.42*exp(-md*4.2)*A*(1.-.45*X);
+ if(h<.004){vec3 p=o+d*t;vec2 k=vec2(.0025,-.0025);
+  vec3 n=normalize(k.xyy*map(p+k.xyy)+k.yyx*map(p+k.yyx)+k.yxy*map(p+k.yxy)+k.xxx*map(p+k.xxx));
+  float f=pow(1.-clamp(dot(n,-d),0.,1.),2.1);vec3 L=normalize(M*vec3(-.45,.8,.7)),L2=normalize(M*vec3(.8,-.35,.35));
+  vec3 rr=normalize(refract(d,n,.80));float g=0.,cy=0.;for(int i=1;i<12;i++){vec3 s=p+rr*float(i)*.145*r;vec3 z=fold(s);float dn=length(z)/r;if(dn>1.02)break;g+=exp(-dn*dn*11.);cy+=(.5+.5*sin(s.x*17.+T*.6)*sin(s.y*15.-T*.4)*sin(s.z*16.))*.052;}
+  vec3 rim=mix(pk,p2,clamp(.5-.5*n.y+.25*sin(T*.7),0.,1.));
+  vec3 c=rim*.10+rim*cy*.9+rim*f*1.35+nu*g*.25+nu*pow(min(g*.36,1.),3.)*.55;
+  c+=rim*.26*max(dot(n,L),0.)+vec3(1.)*pow(max(dot(reflect(d,n),L),0.),46.)*.85+p2*pow(max(dot(reflect(d,n),L2),0.),12.)*.35;
+  if(K>.5&&B>0.){float w=.145,m=min(abs(p.x),abs(p.z)),on=smoothstep(w,w-.012,m)*step(p.y,-1.15+2.3*B)*step(S1,.02);
+   vec3 rb=mix(vec3(.96,.66,.22),vec3(1.,.90,.62),pow(max(dot(n,L),0.),1.4)*.9+.12*sin(m*95.));rb*=.62+.5*max(dot(n,L),0.);rb+=vec3(1.,.95,.8)*pow(max(dot(reflect(d,n),L),0.),22.)*.5;rb*=1.-.45*smoothstep(w-.04,w,m);c=mix(c,rb,on);}
+  col=mix(col,c,smoothstep(0.,.25,A)*mix(1.,.62,X));}
+ col*=1.-.20*dot(u,u)*.18;gl_FragColor=vec4(pow(clamp(col,0.,1.),vec3(.94)),1.);}`;
+function stage(host,k){const cv=host.querySelector('.gf-gl');const g=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});if(!g)return null;
+  const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);return x},P=g.createProgram();g.attachShader(P,sh(g.VERTEX_SHADER,VS));g.attachShader(P,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(P);
+  if(!g.getProgramParameter(P,g.LINK_STATUS)){console.error('[gift]',g.getShaderInfoLog(g.getAttachedShaders(P)[1]));return null}
+  g.useProgram(P);const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(P,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+  const U={};['R','T','S1','S2','S3','X','K','A','B'].forEach(n=>U[n]=g.getUniformLocation(P,n));let w=0,h=0,q=Math.min(1.25,window.devicePixelRatio||1);
+  return {slow(){if(q>.6){q*=.75;w=0}},draw(t,s){const W=Math.round(cv.clientWidth*q),H=Math.round(cv.clientHeight*q);if(W!==w||H!==h){w=cv.width=W;h=cv.height=H;g.viewport(0,0,W,H)}
+    g.uniform2f(U.R,w,h);g.uniform1f(U.T,t);g.uniform1f(U.K,k?1:0);for(const n of['S1','S2','S3','X','A','B'])g.uniform1f(U[n],s[n]);g.drawArrays(g.TRIANGLES,0,3)},end(){const x=g.getExtension('WEBGL_lose_context');x&&x.loseContext()}}}
+/* chromosome confetti in the three colours of the logo */
+function burst(cv){const c=cv.getContext('2d'),d=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight,P=[],C=['#74ABFF','#FF7FAB','#4FD694','#FFD27A'];cv.width=W*d;cv.height=H*d;
+  for(let i=0;i<120;i++){const a=Math.random()*6.283,v=220+Math.random()*640;P.push({x:W/2,y:H*.45,vx:Math.cos(a)*v*.8,vy:Math.sin(a)*v-160,r:Math.random()*6.283,w:(Math.random()-.5)*9,z:5+Math.random()*7,c:C[i%4],x2:i%3>0,l:1.7+Math.random()*1.5})}
+  return t=>{c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);let on=false;for(const p of P){if(t>p.l)continue;on=true;const k=1-Math.exp(-2.6*t),x=p.x+p.vx*k/2.6,y=p.y+p.vy*k/2.6+95*t*t;c.save();c.translate(x,y);c.rotate(p.r+p.w*t);c.globalAlpha=Math.min(1,(p.l-t)*1.8);c.strokeStyle=c.fillStyle=p.c;c.lineCap='round';
+    if(p.x2){c.lineWidth=p.z*.42;c.beginPath();c.moveTo(-p.z*.5,-p.z);c.quadraticCurveTo(p.z*.12,0,-p.z*.5,p.z);c.moveTo(p.z*.5,-p.z);c.quadraticCurveTo(-p.z*.12,0,p.z*.5,p.z);c.stroke()}else{c.beginPath();c.arc(0,0,p.z*.42,0,7);c.fill()}c.restore()}return on}}
+
+const fmt=d=>{try{return new Intl.DateTimeFormat('ar-IQ-u-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Baghdad'}).format(d)}catch(e){return d.toLocaleDateString()}};
+const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+
+/* o: {name, k:'gift'|'paid', p:'w'|'m'|'y'|'x', until:Date, msg, preview, done()} */
+function show(o){
+  const old=document.querySelector('.gf');if(old)old.remove();
+  const gift=o.k==='gift',n=first(o.name),calm=BR.calm(),back=document.activeElement,h1=o.p==='x'?`${n?`<bdi>${E(n)}</bdi>، `:''}إلك رسالة`:`${n?`<bdi>${E(n)}</bdi>، `:''}حسابك انفتح`;
+  const r=document.createElement('div');r.className='gf dk '+(gift?'is-gift':'is-paid');r.setAttribute('role','dialog');r.tabIndex=-1;r.setAttribute('aria-modal','true');r.setAttribute('aria-label',gift?'وصلتك هدية':'وصلتك رسالة');
+  r.innerHTML=`<canvas class="gf-gl" aria-hidden="true"></canvas><div class="gf-flat" aria-hidden="true">${BR.img('ch4',{eager:1,sizes:'300px'})}</div>
+   <button class="gf-x" type="button" aria-label="سدّ الرسالة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+   <div class="gf-a"><div class="gf-t"><h2>${gift?'وصلتك هدية':'وصلتك رسالة'}</h2><p>من مؤمن العبيدي</p></div><button class="gf-cell" type="button" aria-label="${gift?'افتح الهدية':'افتح الرسالة'}" tabindex="-1"></button>${gift?BOW:''}<button class="gf-btn" type="button">${gift?'افتح الهدية':'افتح الرسالة'}</button></div>
+   <div class="gf-b" hidden><div class="gf-in"><span class="gf-mk">${BR.SYM}</span><h1 tabindex="-1">${h1}</h1>
+     <div class="gf-pl"><span class="tg">${gift?'هدية مجانية':'تم التفعيل'}</span><b>${o.p==='x'?'كل المنصة مفتوحة إلك':PLAN[o.p]||PLAN.y}</b>${o.until?`<span class="un">لحد ${fmt(o.until)}</span>`:''}</div>
+     ${o.msg?`<blockquote><p>${E(o.msg).replace(/\n/g,'<br>')}</p><footer>مؤمن العبيدي</footer></blockquote>`:''}
+     <button class="gf-btn go" type="button">ابدأ الدراسة</button>
+     <a class="gf-ln" href="https://t.me/${TG}" target="_blank" rel="noopener">${gift?'اشكر مؤمن على تلگرام':'تحتاج شي؟ راسل مؤمن على تلگرام'}</a></div></div>
+   <canvas class="gf-p" aria-hidden="true"></canvas>${o.preview?'<p class="gf-pv">هذي معاينة، الطالب بعده ما وصله شي</p>':''}`;
+  document.body.appendChild(r);document.documentElement.classList.add('gf-on');
+  const q=s=>r.querySelector(s),lite=calm||document.documentElement.classList.contains('lite')||(navigator.deviceMemory&&navigator.deviceMemory<3)||(navigator.connection&&navigator.connection.saveData);let gl=null;try{gl=lite||/[?&]flat/.test(location.search)?null:stage(r,gift)}catch(e){}
+  if(!gl)r.classList.add('flat');
+  /* the bow sits on the pole of the sphere, where the two ribbons cross (same camera numbers as the shader) */
+  const fit=()=>r.style.setProperty('--m',Math.min(r.clientWidth,r.clientHeight*.47)+'px');fit();addEventListener('resize',fit);
+  const st={A:0,S1:0,S2:0,S3:0,X:0,B:1};let t0=performance.now(),op=0,raf=0,bu=null,bt=0,lt=t0,sl=0,dead=false,opened=false;
+  function tick(now){if(dead)return;raf=requestAnimationFrame(tick);if(document.hidden)return;const t=(now-t0)/1000,dt=now-lt;lt=now;
+    st.A=1-Math.pow(1-cl(t,.1,1.1),3);
+    if(op){const u=(now-op)/1000;st.B=1-cl(u,0,.42);st.S1=io(cl(u,.28,.85));st.S2=io(cl(u,.8,1.28));st.S3=io(cl(u,1.22,1.62));st.X=io(cl(u,1.62,2.55));
+      if(!bu&&u>1.62){bu=burst(q('.gf-p'));bt=now;r.classList.add('fl')}if(!opened&&u>1.86)reveal()}
+    if(gl){gl.draw(t+2,st);if(dt>48&&t>.8){if(++sl===8){gl.slow();sl=0}}else if(sl)sl--}
+    if(bu&&bu!==1&&!bu((now-bt)/1000)){q('.gf-p').remove();bu=1}}
+  function reveal(){if(opened)return;opened=true;q('.gf-a').hidden=true;const b=q('.gf-b');b.hidden=false;requestAnimationFrame(()=>r.classList.add('open'));q('.gf-b h1').focus({preventScroll:true});if(!o.preview&&o.seen)o.seen()}
+  function open(){if(op||opened)return;op=performance.now();r.classList.add('opening');try{navigator.vibrate&&navigator.vibrate([18,60,24,60,40])}catch(e){}if(!gl){setTimeout(()=>{if(!dead&&!calm){bu=burst(q('.gf-p'));bt=performance.now()}reveal()},calm?0:520)}}
+  function close(go){if(dead)return;dead=true;cancelAnimationFrame(raf);removeEventListener('resize',fit);r.classList.add('out');document.documentElement.classList.remove('gf-on');document.removeEventListener('keydown',key);setTimeout(()=>{gl&&gl.end();r.remove()},260);if(back&&back.focus)back.focus({preventScroll:true});o.done&&o.done(opened,go)}
+  const key=e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='Tab'){const f=[...r.querySelectorAll('button,a')].filter(x=>x.offsetParent);if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus()}}};
+  document.addEventListener('keydown',key);
+  q('.gf-cell').onclick=open;q('.gf-a .gf-btn').onclick=open;q('.gf-x').onclick=()=>close();q('.go').onclick=()=>close(true);
+  raf=requestAnimationFrame(tick);r.focus({preventScroll:true});
+  return {open,close};
+}
+/* plain text of the same letter, for email and for copying */
+function letter(o){const n=first(o.name),gift=o.k==='gift',plan=o.p==='x'?'كل المنصة':PLAN[o.p]||PLAN.y;
+  return {subject:gift?`${n?n+'، ':''}وصلتك هدية من بايوڤيرس`:`${n?n+'، ':''}حسابك ببايوڤيرس انفتح`,
+    body:`هلا ${n||'بيك'}،\n\n${gift&&o.p!=='x'?`فتحتلك منصة بايوڤيرس هدية مجانية: ${plan}.`:o.p==='x'?'حسابك ببايوڤيرس مفتوح.':`تم تفعيل حسابك ببايوڤيرس: ${plan}.`}${o.until?`\nمفتوح لحد ${fmt(o.until)}.`:''}\n\n${o.msg?o.msg+'\n\n':''}ادخل بنفس هذا الإيميل، ورسالتك تنتظرك جوّا المنصة:\n${window.BVG&&BVG.site||'https://ibnsamh97-ai.github.io/bioverse/'}\n\nمؤمن العبيدي`}}
+return {show,letter,first,fmt,PLAN};
+})();
+
 /* ===== BioVerse access gate: Google sign-in, 7-day trial, admin approval, funnel tracking ===== */
 (function(){
 const CFG={apiKey:"AIzaSyAZoYZ2S4a5TR6C_CLquwn-y8p9v1pmZk4",authDomain:"bioverse-b7968.firebaseapp.com",projectId:"bioverse-b7968",storageBucket:"bioverse-b7968.firebasestorage.app",messagingSenderId:"698625317523",appId:"1:698625317523:web:e37dd5e3d1fe199106cb66"};
@@ -6883,6 +7087,26 @@ async function vReport(t){
 }
 const authMsg=e=>{const c=(e&&e.code)||'';if(/popup-closed|cancelled-popup/.test(c))return '';if(/network/.test(c))return 'الإنترنت ضعيف، جرّب مرة ثانية.';if(/unauthorized-domain/.test(c))return 'هذا الرابط مو مسموح بيه للدخول.';return 'ما تم الدخول، جرّب مرة ثانية'+(c?' ('+c.replace('auth/','')+')':'')+'.'};
 
+/* ---- the activation letter: once per activation and device, live while the student waits on the lock screen ---- */
+const ms=t=>t&&t.toDate?t.toDate().getTime():0;
+const actKey=uid=>'bv-act-'+uid;
+/* the letter waiting for this student, or null */
+function letterOf(u,d){const a=d&&d.act;if(!a||!a.at||ms(d.until)<=Date.now()||d.blocked)return null;
+  return {name:u.displayName||d.name||'',k:a.k==='gift'?'gift':'paid',p:a.p,until:d.until.toDate(),msg:a.msg||'',at:ms(a.at)}}
+function isNew(uid,l){if(!l)return false;try{return +(localStorage.getItem(actKey(uid))||0)<l.at}catch(e){return !isNew.done}}
+function openLetter(u,l,done){const b=document.getElementById('gf-bar');if(b)b.remove();
+  BVGIFT.show(Object.assign({},l,{seen(){isNew.done=1;try{localStorage.setItem(actKey(u.uid),l.at)}catch(e){}},done(op){if(!op&&booted)letterBar(u,l);done&&done()}}))}
+/* inside the app the letter waits on a small bar, so it never covers a running exam */
+function letterBar(u,l){let b=document.getElementById('gf-bar');if(b)b.remove();b=document.createElement('button');b.id='gf-bar';b.type='button';b.className='gf-bar'+(l.k==='gift'?' is-gift':'');
+  b.innerHTML=`<span>${l.k==='gift'?'وصلتك هدية من مؤمن':'وصلتك رسالة من مؤمن'}</span><b>افتحها</b>`;b.onclick=()=>openLetter(u,l);document.body.appendChild(b)}
+let unWatch=null;
+function watch(u,ref){if(unWatch)unWatch();unWatch=null;if(!ref.onSnapshot)return;
+  try{unWatch=ref.onSnapshot(s=>{const d=s.exists?s.data():null;if(!d||document.querySelector('.gf'))return;const l=letterOf(u,d);
+    if(!booted){if(ms(d.until)>Date.now()&&!d.blocked){unWatch&&unWatch();unWatch=null;const go=()=>enter(u);if(isNew(u.uid,l))openLetter(u,l,go);else go()}return}
+    if(!ACC||ACC.admin)return;const un=ms(d.until),live=un>Date.now();
+    ACC.until=un?new Date(un):null;ACC.mode=live?'paid':'trial';ACC.ends=new Date(Math.max(ACC.trialEnd.getTime(),un));ACC.act=l;chip();
+    if(isNew(u.uid,l)&&!document.getElementById('gf-bar'))letterBar(u,l)},()=>{})}catch(e){}}
+
 async function enter(u){
   vLoading('نجهّز حسابك…');
   const ref=db.collection('users').doc(u.uid);const TS=firebase.firestore.FieldValue.serverTimestamp;
@@ -6896,15 +7120,16 @@ async function enter(u){
     if(!admin){fnTrack(u.uid,'s');fnDay(u.uid)}
     if(!k){let adm=false;try{await db.collection('users').limit(1).get();adm=true}catch(e){}
       if(adm){vKeySetup();return}
-      const why=d.blocked?'blocked':until?'ended':'trial';vLocked(u,d,why);return}
+      const why=d.blocked?'blocked':until?'ended':'trial';vLocked(u,d,why);watch(u,ref);return}
     const trialEnd=trialEndOf(created.getTime());
-    ACC={u,admin,mode:admin?'admin':(until&&until>now?'paid':'trial'),ends:admin?null:new Date(Math.max(trialEnd,until?until.getTime():0)),trialEnd:new Date(trialEnd),until};
+    ACC={u,admin,mode:admin?'admin':(until&&until>now?'paid':'trial'),ends:admin?null:new Date(Math.max(trialEnd,until?until.getTime():0)),trialEnd:new Date(trialEnd),until,act:admin?null:letterOf(u,d)};
     vLoading('نفتح الدروس…');
     try{const c=await db.collection('config').doc('app').get();window.BVCFG=c.exists?c.data():{}}catch(e){window.BVCFG={}}
     const T=await unlock(k);
     for(const id in T){const n=document.createElement('script');n.type='text/plain';n.id='src-'+id;n.textContent=T[id];document.body.appendChild(n)}
     booted=true;G.hidden=true;G.innerHTML='';document.body.classList.remove('gated');
     window.__boot();chip();
+    if(!admin){if(isNew(u.uid,ACC.act))openLetter(u,ACC.act);watch(u,ref)}
     if(ACC.mode!=='admin'){clearInterval(timer);timer=setInterval(()=>{if(ACC.ends&&Date.now()>ACC.ends.getTime())location.reload()},60e3)}
   }catch(e){console.error(e);vError()}
 }
@@ -6919,8 +7144,8 @@ function chip(){
 window.BVG={
   get admin(){return ACC&&ACC.admin},
   meHtml(){if(!ACC)return '';const u=ACC.u;
-    const st=ACC.admin?'حساب الإدارة':ACC.mode==='trial'?`تجربة مجانية، باقي ${left(ACC.ends-Date.now())}`:`مفعّل لحد ${fmtD(ACC.ends)}`;
-    return `<section class="sec acc-sec"><div class="acc-row">${u.photoURL?`<img src="${E(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:''}<div><b>${E(u.displayName||'')}</b><small>${E(u.email||'')}</small><span class="st ${ACC.mode}">${st}</span></div></div><div class="row" style="margin-top:12px">${ACC.admin?'<a class="btn pri" href="#admin">لوحة الإدارة</a>':''}<button class="btn" data-g="out">تسجيل خروج</button></div>${ACC.admin?'':`<p class="acc-note">${ACC.mode==='trial'?'بعد التجربة: 5,000 دينار للشهر، أو 10,000 للسنة الدراسية كاملة.':'تريد تمدد اشتراكك؟'} <a class="ac" href="#plans">شوف الاشتراكات</a></p>`}</section>`},
+    const st=ACC.admin?'حساب الإدارة':ACC.mode==='trial'?`تجربة مجانية، باقي ${left(ACC.ends-Date.now())}`:`${ACC.act&&ACC.act.k==='gift'?'هدية من مؤمن، مفتوح':'مفعّل'} لحد ${fmtD(ACC.ends)}`;
+    return `<section class="sec acc-sec"><div class="acc-row">${u.photoURL?`<img src="${E(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:''}<div><b>${E(u.displayName||'')}</b><small>${E(u.email||'')}</small><span class="st ${ACC.mode}">${st}</span></div></div><div class="row" style="margin-top:12px">${ACC.admin?'<a class="btn pri" href="#admin">لوحة الإدارة</a>':''}${ACC.act?`<button class="btn" data-g="letter">${ACC.act.k==='gift'?'شوف هديتك':'شوف رسالة التفعيل'}</button>`:''}<button class="btn" data-g="out">تسجيل خروج</button></div>${ACC.admin?'':`<p class="acc-note">${ACC.mode==='trial'?'بعد التجربة: 5,000 دينار للشهر، أو 10,000 للسنة الدراسية كاملة.':'تريد تمدد اشتراكك؟'} <a class="ac" href="#plans">شوف الاشتراكات</a></p>`}</section>`},
   route(h,app){if(h!=='admin'||!ACC||!ACC.admin)return false;adminView(app);return true},
   track(ev){if(ACC&&!ACC.admin)fnTrack(ACC.u.uid,ev)},
   get mode(){return ACC?ACC.mode:''},
@@ -6991,24 +7216,26 @@ function cfgBox(){
     <button class="btn pri sm" data-g="cfg-save">احفظ الإعدادات</button></div></details>`;
 }
 const AD={f:'wait',q:'',list:null};
+const isGift=d=>!!(d.act&&d.act.k==='gift');
 function stOf(d){const now=Date.now(),c=d.created?d.created.toDate().getTime():now,te=trialEndOf(c),u=d.until?d.until.toDate().getTime():0;
-  if(d.blocked)return['blocked','موقوف'];if(u>now)return['paid','مفعّل لحد '+fmtD(new Date(u))];if(te>now)return['trial','تجربة · باقي '+left(te-now)];return['wait',u?'انتهى الاشتراك':'انتهت التجربة']}
+  if(d.blocked)return['blocked','موقوف'];if(u>now){const g=isGift(d);return['paid',(g?'هدية لحد ':'مفعّل لحد ')+fmtD(new Date(u)),g?'gift':'paid']}if(te>now)return['trial','تجربة · باقي '+left(te-now)];return['wait',u?'انتهى الاشتراك':'انتهت التجربة']}
 async function adminView(app){
   app.className='wrap narrow';
   if(!AD.list){app.innerHTML='<div class="phead"><h1>لوحة الإدارة</h1><p>نجيب الطلاب…</p></div>';
     try{const s=await db.collection('users').orderBy('created','desc').limit(1000).get();AD.list=s.docs.map(x=>({id:x.id,...x.data()}))}catch(e){app.innerHTML='<div class="phead"><h1>لوحة الإدارة</h1><p>ما گدرنا نجيب القائمة. حدّث الصفحة.</p></div>';return}}
   const L=AD.list,dev={};L.forEach(x=>{if(x.dev)(dev[x.dev]=dev[x.dev]||[]).push(x)});
   const cnt=k=>L.filter(x=>stOf(x)[0]===k).length;
-  const F=[['wait','بانتظار التفعيل',cnt('wait')],['trial','بالتجربة',cnt('trial')],['paid','مفعّلين',cnt('paid')],['blocked','موقوفين',cnt('blocked')],['all','الكل',L.length]];
+  const gifted=x=>isGift(x)&&stOf(x)[0]==='paid';
+  const F=[['wait','بانتظار التفعيل',cnt('wait')],['trial','بالتجربة',cnt('trial')],['paid','مفعّلين',cnt('paid')],...(L.some(gifted)?[['gift','هدايا',L.filter(gifted).length]]:[]),['blocked','موقوفين',cnt('blocked')],['all','الكل',L.length]];
   if(!AD.fSet&&AD.f==='wait'&&!cnt('wait')&&L.length)AD.f=cnt('trial')?'trial':'all';
   const q=AD.q.trim().toLowerCase();
-  const rows=L.filter(x=>(AD.f==='all'||stOf(x)[0]===AD.f)&&(!q||(x.name+' '+x.email+' '+x.id).toLowerCase().includes(q)));
-  app.innerHTML=`<div class="phead"><h1>لوحة الإدارة</h1><p>${L.length===0?'ماكو طلاب سجّلوا بعد':L.length===1?'طالب واحد سجّل':L.length===2?'طالبين سجّلوا':L.length+(L.length>2&&L.length<11?' طلاب':' طالب')+' سجّلوا'}. التفعيل يمدّد من تاريخ اليوم أو من نهاية تفعيله الحالي.</p></div>${cfgBox()}<details class="adm-cfg" id="adm-fn"><summary>المسار: وين يوقفون الطلاب</summary><div class="adm-cfgb" id="adm-fnb"><p class="mut">افتحها حتى نجيب الأرقام.</p></div></details><details class="adm-cfg" id="adm-st"><summary>إحصائيات الطلاب: منو يدرس وشكد</summary><div class="adm-cfgb" id="adm-stb"><p class="mut">افتحها حتى نجيب الأرقام.</p></div></details>
+  const rows=L.filter(x=>(AD.f==='all'||(AD.f==='gift'?gifted(x):stOf(x)[0]===AD.f))&&(!q||(x.name+' '+x.email+' '+x.id).toLowerCase().includes(q)));
+  app.innerHTML=`<div class="phead"><h1>لوحة الإدارة</h1><p>${L.length===0?'ماكو طلاب سجّلوا بعد':L.length===1?'طالب واحد سجّل':L.length===2?'طالبين سجّلوا':L.length+(L.length>2&&L.length<11?' طلاب':' طالب')+' سجّلوا'}. كل تفعيل توصل وياه رسالة منك للطالب.</p></div>${cfgBox()}<details class="adm-cfg" id="adm-fn"><summary>المسار: وين يوقفون الطلاب</summary><div class="adm-cfgb" id="adm-fnb"><p class="mut">افتحها حتى نجيب الأرقام.</p></div></details><details class="adm-cfg" id="adm-st"><summary>إحصائيات الطلاب: منو يدرس وشكد</summary><div class="adm-cfgb" id="adm-stb"><p class="mut">افتحها حتى نجيب الأرقام.</p></div></details>
   <div class="adm-bar"><input class="inp" id="adm-q" placeholder="ابحث بالاسم، الإيميل، أو رمز الحساب" value="${E(AD.q)}"><div class="chips">${F.map(f=>`<button class="chipb ${AD.f===f[0]?'on':''}" data-g="f" data-v="${f[0]}">${f[1]} <span class="num">${f[2]}</span></button>`).join('')}</div></div>
   <div class="adm-list">${rows.length?rows.map(x=>{const s=stOf(x),same=x.dev&&dev[x.dev].length>1?dev[x.dev].length-1:0;return `<div class="adm-u" data-uid="${x.id}">
-    <div class="adm-h">${x.photo?`<img src="${E(x.photo)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph"></span>'}<div class="adm-id"><b>${E(x.name||'بدون اسم')}</b><small>${E(x.email)}</small><small>الرمز <span class="num">${x.id.slice(0,6).toUpperCase()}</span> · سجّل ${fmtD(x.created&&x.created.toDate())}${x.last?' · آخر دخول '+fmtD(x.last.toDate()):''}</small></div><span class="st ${s[0]}">${s[1]}</span></div>
+    <div class="adm-h">${x.photo?`<img src="${E(x.photo)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph"></span>'}<div class="adm-id"><b>${E(x.name||'بدون اسم')}</b><small>${E(x.email)}</small><small>الرمز <span class="num">${x.id.slice(0,6).toUpperCase()}</span> · سجّل ${fmtD(x.created&&x.created.toDate())}${x.last?' · آخر دخول '+fmtD(x.last.toDate()):''}</small></div><span class="st ${s[2]||s[0]}">${s[1]}</span></div>
     ${same?`<p class="adm-warn">نفس الجهاز مسجّل بـ${same===1?'حساب ثاني':same+' حسابات ثانية'}: ${dev[x.dev].filter(y=>y.id!==x.id).map(y=>E(y.email)).join('، ')}</p>`:''}
-    <div class="adm-a"><button class="btn sm pri" data-g="add" data-v="30">فعّل شهر · 5,000</button><button class="btn sm pri" data-g="year">السنة الدراسية · 10,000</button>${x.until?'<button class="btn sm" data-g="unpay">ألغِ التفعيل</button>':''}<button class="btn sm ${x.blocked?'':'warn'}" data-g="${x.blocked?'unblock':'block'}">${x.blocked?'رجّع الحساب':'أوقف'}</button></div></div>`}).join(''):'<p class="mut" style="padding:20px 0">ماكو أحد بهالقائمة.</p>'}</div>`;
+    <div class="adm-a"><button class="btn sm pri" data-g="act" data-v="paid">فعّل، دافع</button><button class="btn sm ga-gb" data-g="act" data-v="gift">${GIFTI}هدية مجانية</button>${x.until?'<button class="btn sm" data-g="unpay">ألغِ التفعيل</button>':''}<button class="btn sm ${x.blocked?'':'warn'}" data-g="${x.blocked?'unblock':'block'}">${x.blocked?'رجّع الحساب':'أوقف'}</button></div></div>`}).join(''):'<p class="mut" style="padding:20px 0">ماكو أحد بهالقائمة.</p>'}</div>`;
   const fnD=document.getElementById('adm-fn');if(fnD)fnD.addEventListener('toggle',async()=>{if(!fnD.open||fnD.dataset.ld)return;fnD.dataset.ld=1;const b=document.getElementById('adm-fnb');
     try{const s=await db.collection('funnel').limit(1000).get(),F=s.docs.map(d=>d.data()),n=k=>F.filter(x=>x[k]).length,now=Date.now();
       const paid=AD.list.filter(x=>x.until&&x.until.toDate().getTime()>now).length,base=Math.max(1,n('s'));
@@ -7024,12 +7251,51 @@ async function adminView(app){
     catch(e){console.error(e);b.innerHTML='<p class="mut">ما گدرنا نجيب الإحصائيات.</p>'}});
   const qi=document.getElementById('adm-q');qi.oninput=()=>{AD.q=qi.value;clearTimeout(qi.t);qi.t=setTimeout(()=>{const p=qi.selectionStart;adminView(app).then(()=>{const n=document.getElementById('adm-q');n.focus();n.setSelectionRange(p,p)})},250)};
 }
+const GIFTI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v8.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19.500zM3 7.500h18V11H3zM12 7.500V21M12 7.500C9 7.500 7 6.400 7 4.800 7 3.600 7.900 3 8.900 3 10.800 3 12 5 12 7.500zm0 0c3 0 5-1.100 5-2.700C17 3.600 16.100 3 15.100 3 13.200 3 12 5 12 7.500z" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round"/></svg>';
+const PAIDI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.500A2.500 2.500 0 0 1 5.500 6H18v3M3 8.500V17a3 3 0 0 0 3 3h13.500a1.500 1.500 0 0 0 1.500-1.500v-8A1.500 1.500 0 0 0 19.500 9H5.500A2.500 2.500 0 0 1 3 8.500zM5.500 6 15 3v3M16.500 14.500h.01" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* ready texts, signed by the owner. He can edit any of them before sending */
+const LETTERS={gift:[['هدية','هاي هدية مني إلك. كل الدروس والتجارب والأسئلة الوزارية صارت مفتوحة، ادرس بيها براحتك. وإذا وگفت بأي موضوع راسلني.'],
+    ['الأول بالتحدي','طلعت الأول بتحدي الأسبوع، وهاي جائزتك مثل ما وعدت. تستاهلها، وأريد أشوف اسمك فوق الأسبوع الجاي هم.'],
+    ['تشجيع','شفت تعبك، وحبّيت أوگف وياك. خذ هالوقت كله للدراسة، درس ورا درس، والدرجة اللي تريدها توصلها.']],
+  paid:[['شكر','شكراً لثقتك ببايوڤيرس. كل الدروس والتجارب والأسئلة الوزارية صارت مفتوحة إلك. وإذا احتاجيت أي شي راسلني، أنا موجود.'],
+    ['بداية قوية','وصل اشتراكك، وهسه يبدي الشغل. ابدأ بدرس واحد اليوم وخلي خطتك تمشي وياك لحد الوزاري. وإذا وگفت بشي راسلني.']]};
+const SPAN={gift:[['w','أسبوع'],['m','شهر'],['y','السنة الدراسية']],paid:[['m','شهر، 5,000'],['y','السنة الدراسية، 10,000']]};
+/* a month and a week extend whatever is left; the school year always ends on the same day */
+function untilOf(x,p){const base=Math.max(Date.now(),ms(x.until));return p==='y'?YEAR_END:p==='x'?x.until.toDate():new Date(base+(p==='w'?7:30)*864e5)}
+let GA=null;
+function sheetClose(){const o=document.querySelector('.ga-ov');if(o)o.remove();GA=null;document.removeEventListener('keydown',sheetKey)}
+function sheetKey(e){if(e.key==='Escape'&&!document.querySelector('.gf'))sheetClose()}
+function sheetOpen(x,k){sheetClose();GA={x,k,p:'m',t:0,msg:LETTERS[k][0][1]};const o=document.createElement('div');o.className='ga-ov';o.innerHTML='<div class="ga" role="dialog" aria-modal="true" aria-label="تفعيل الحساب"></div>';
+  o.addEventListener('pointerdown',e=>{if(e.target===o)sheetClose()});document.body.appendChild(o);document.addEventListener('keydown',sheetKey);sheetDraw();o.querySelector('.ga-k .on').focus({preventScroll:true})}
+const sheetLetter=()=>({name:GA.x.name,k:GA.k,p:GA.p,until:untilOf(GA.x,GA.p),msg:GA.msg.trim()});
+function sheetDraw(){const g=GA,x=g.x,on=ms(x.until)>Date.now(),sp=SPAN[g.k].concat(on?[['x','بدون تمديد، بس رسالة']]:[]),L=LETTERS[g.k];if(!sp.some(s=>s[0]===g.p))g.p='m';
+  const top=document.querySelector('.ga'),y=top.scrollTop;
+  top.innerHTML=`<div class="ga-h"><div><h2>${E(x.name||'بدون اسم')}</h2><small dir="ltr" style="text-align:right">${E(x.email)}</small></div><button class="ga-x" data-ga="x" aria-label="سدّ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button></div>
+   <div class="ga-k" role="radiogroup" aria-label="نوع التفعيل"><button role="radio" aria-checked="${g.k==='paid'}" class="${g.k==='paid'?'on':''}" data-ga="k" data-k="paid">${PAIDI}<b>دافع</b><small>وصلك المبلغ</small></button><button role="radio" aria-checked="${g.k==='gift'}" class="${g.k==='gift'?'on':''}" data-ga="k" data-k="gift">${GIFTI}<b>هدية مني</b><small>مجاناً بدون دفع</small></button></div>
+   <div class="ga-f"><span>المدة</span><div class="ga-c">${sp.map(s=>`<button class="${s[0]===g.p?'on':''}" aria-pressed="${s[0]===g.p}" data-ga="p" data-v="${s[0]}">${s[1]}</button>`).join('')}</div><small class="ga-u">يبقى مفتوح لحد ${BVGIFT.fmt(untilOf(x,g.p))}${on&&(g.p==='m'||g.p==='w')?'، تنضاف على الباقي إله':''}</small></div>
+   <div class="ga-f"><span id="ga-ml">رسالتك للطالب</span><div class="ga-c">${L.map((l,i)=>`<button class="${g.msg===l[1]?'on':''}" data-ga="t" data-v="${i}">${l[0]}</button>`).join('')}</div><textarea id="ga-m" maxlength="400" aria-labelledby="ga-ml">${E(g.msg)}</textarea></div>
+   <div class="ga-ft"><button class="btn" data-ga="v">معاينة</button><button class="btn pri" data-ga="go">${g.p==='x'?'أرسل الرسالة':g.k==='gift'?'فعّل وأرسل الهدية':'فعّل وأرسل الرسالة'}</button></div>`;
+  top.scrollTop=y;top.querySelector('#ga-m').oninput=e=>{g.msg=e.target.value;top.querySelectorAll('[data-ga=t]').forEach((b,i)=>b.classList.toggle('on',g.msg===L[i][1]))}}
+async function sheetGo(b){const g=GA,x=g.x,TSf=firebase.firestore.Timestamp.fromDate,l=sheetLetter(),patch={act:{k:l.k,p:l.p,msg:l.msg,at:TSf(new Date())}};
+  if(l.p!=='x')Object.assign(patch,{until:TSf(l.until),blocked:false});b.disabled=true;b.textContent='نفعّل…';
+  try{await db.collection('users').doc(x.id).update(patch)}catch(e){console.error('[act]',e&&e.code);b.disabled=false;b.textContent='جرّب مرة ثانية';alertBar('ما انحفظ التفعيل، جرّب مرة ثانية.');return}
+  Object.assign(x,patch);if(location.hash==='#admin')adminView(document.getElementById('app'));if(GA!==g)return;
+  const t=BVGIFT.letter(l),q=encodeURIComponent,touch=matchMedia('(pointer:coarse)').matches;
+  const mail=touch?`mailto:${x.email}?subject=${q(t.subject)}&body=${q(t.body)}`:`https://mail.google.com/mail/?view=cm&fs=1&to=${q(x.email)}&su=${q(t.subject)}&body=${q(t.body)}`;
+  document.querySelector('.ga').innerHTML=`<div class="ga-ok"><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 tabindex="-1">${l.p==='x'?'انحفظت الرسالة':`انفتح حساب ${E(BVGIFT.first(x.name)||'الطالب')} لحد ${BVGIFT.fmt(l.until)}`}</h2><p>الرسالة تطلعله أول ما يفتح المنصة. وإذا تريدها توصل لإيميله هم، النص جاهز:</p>
+    ${x.email?`<a class="btn pri" href="${E(mail)}" target="_blank" rel="noopener">أرسلها بالإيميل</a>`:''}<button class="btn" data-g="copy" data-v="${E(t.body)}">انسخ الرسالة</button><button class="btn" data-ga="x">تم</button></div>`;
+  document.querySelector('.ga h2').focus({preventScroll:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ga]');if(!b||!GA)return;const a=b.dataset.ga,g=GA;
+  if(a==='x')sheetClose();
+  else if(a==='k'){if(g.k===b.dataset.k)return;const own=!LETTERS[g.k].some(l=>l[1]===g.msg)&&g.msg.trim();g.k=b.dataset.k;if(!own)g.msg=LETTERS[g.k][0][1];sheetDraw();document.querySelector('.ga-k .on').focus({preventScroll:true})}
+  else if(a==='p'){g.p=b.dataset.v;sheetDraw()}
+  else if(a==='t'){g.msg=LETTERS[g.k][+b.dataset.v][1];sheetDraw()}
+  else if(a==='v')BVGIFT.show(Object.assign(sheetLetter(),{preview:true}));
+  else if(a==='go')sheetGo(b)});
 async function adminAct(b){
-  const card=b.closest('[data-uid]'),id=card.dataset.uid,x=AD.list.find(y=>y.id===id),act=b.dataset.g,TSf=firebase.firestore.Timestamp.fromDate;let patch;
-  const base=Math.max(Date.now(),x.until?x.until.toDate().getTime():0);
-  if(act==='add')patch={until:TSf(new Date(base+ +b.dataset.v*864e5)),blocked:false};
-  else if(act==='year')patch={until:TSf(YEAR_END),blocked:false};
-  else if(act==='unpay')patch={until:null};
+  const card=b.closest('[data-uid]'),id=card.dataset.uid,x=AD.list.find(y=>y.id===id),act=b.dataset.g;let patch;
+  if(act==='act'){sheetOpen(x,b.dataset.v);return}
+  if(act==='unpay')patch={until:null,act:null};
   else if(act==='block')patch={blocked:true};
   else if(act==='unblock')patch={blocked:false};
   b.disabled=true;
@@ -7052,7 +7318,8 @@ document.addEventListener('click',async e=>{
   else if(g==='cfg-ch'){const n=+b.dataset.v;CFGD.lgch=CFGD.lgch.includes(n)?CFGD.lgch.filter(x=>x!==n):[...CFGD.lgch,n].sort();b.classList.toggle('on')}
   else if(g==='cfg-save'){CFGD.text=document.getElementById('cfg-text').value.trim();CFGD.examDate=document.getElementById('cfg-exam').value;b.disabled=true;
     try{await BVG.setCfg({lgch:CFGD.lgch,text:CFGD.text,examDate:CFGD.examDate});alertBar('انحفظت الإعدادات. الطلاب يشوفونها من يفتحون المنصة.')}catch(e){console.error(e);alertBar('ما انحفظت، جرّب مرة ثانية.')}finally{b.disabled=false}}
-  else if(['add','year','unpay','block','unblock'].includes(g))adminAct(b);
+  else if(g==='letter'){if(ACC&&ACC.act)BVGIFT.show(ACC.act)}
+  else if(['act','unpay','block','unblock'].includes(g))adminAct(b);
 });
 init();
 })();
