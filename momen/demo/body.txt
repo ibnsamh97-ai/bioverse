@@ -1,0 +1,40 @@
+
+<div id="bg" style="position:absolute;inset:0;background:var(--paper)"></div>
+<div id="dk" style="position:absolute;inset:0;background:var(--ink)"></div>
+<svg id="grid" width="1080" height="1920" style="position:absolute;opacity:.07"></svg>
+
+<div class="s" id="s1"><div class="c" id="hi" style="top:760px;font-size:200px;color:var(--paper)"></div>
+ <svg id="cr" width="1080" height="1920" style="position:absolute;left:0;top:0" fill="none" stroke="#A8432C" stroke-width="3"></svg></div>
+
+<div class="s" id="s2">
+ <img id="man" src="sil.png" style="position:absolute;left:-295px;top:669px;transform-origin:835px 530px">
+ <div class="c" id="ana" style="top:760px;font-size:210px;color:var(--paper)"></div>
+ <div class="c" id="nm" style="top:605px;font-size:112px;gap:.24em"></div>
+ <div class="c" id="mk" style="top:570px;font-size:160px"></div>
+</div>
+<svg id="orb" width="1080" height="1920" style="position:absolute;visibility:hidden"><g id="orbg"><circle r="26" fill="#1E1712"/><circle r="66" fill="none" stroke="#A8432C" stroke-width="3"/><g id="orbd"><circle cx="66" r="8" fill="#A8432C"/></g></g></svg>
+
+<div class="s" id="s3" style="background:var(--ink)">
+ <div id="line" style="position:absolute;left:0;right:0;top:958px;height:2px;background:#4a3a2e"></div>
+ <div id="pill" style="position:absolute;background:var(--paper);overflow:hidden"></div>
+ <canvas id="cell" width="1080" height="1920"></canvas>
+ <div class="c" id="sa1" style="top:852px;font-size:104px"></div>
+ <div class="c" id="sa2" style="top:0;height:1920px;padding-top:852px;font-size:104px;color:var(--paper)"></div>
+</div>
+
+<div class="s" id="s4"><div class="c" id="rl" style="top:852px;font-size:104px"></div></div>
+
+<div class="s" id="s5"><div class="c" id="n5" style="top:850px;font-size:96px;gap:.24em;font-weight:800"></div>
+ <svg width="1080" height="1920" style="position:absolute;left:0;top:0"><circle id="dot5" cx="540" cy="800" r="15" fill="#A8432C"/></svg></div>
+
+<div class="s" id="s6" style="background:#1E1712">
+ <canvas id="dna" width="1080" height="1920"></canvas>
+ <img id="m6" src="me.png" style="position:absolute;left:-270px;top:110px;transform-origin:835px 530px;filter:drop-shadow(0 0 3px rgba(255,227,180,.55)) drop-shadow(0 20px 40px rgba(30,23,18,.55))">
+ <div style="position:absolute;left:0;right:0;bottom:0;height:960px;background:linear-gradient(transparent,rgba(30,23,18,.82) 30%,#1E1712 56%)"></div>
+ <div class="c" id="n6" style="top:1255px;font-size:114px;gap:.24em;color:var(--paper)"></div>
+ <div class="c" id="tg" style="top:1475px;font-size:42px;gap:26px;color:#DCC6A6;font-weight:600"></div>
+</div>
+
+<div class="s" id="s7" style="background:#1E1712"><div class="c" id="n7" style="top:820px;font-size:112px;gap:.24em;color:var(--paper)"></div>
+<svg width="1080" height="1920" style="position:absolute;left:0;top:0"><g id="mk7" transform="translate(540 1130)"><circle r="17" fill="#EFE6D6"/><circle id="r7" r="44" fill="none" stroke="#D9AE6F" stroke-width="3" transform="rotate(-90)"/><g id="d7"><circle cx="44" r="7" fill="#A8432C"/></g></g></svg></div>
+<div id="fade" style="position:absolute;inset:0;background:#120d0a;opacity:0"></div>
