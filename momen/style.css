@@ -103,3 +103,5 @@ body{font-size:17px}nav{display:none}#top{padding:10px 18px}
 html:not(.js) .shot img{opacity:1}
 @media(max-width:860px){.ts .btn.wa{padding-inline-end:18px;gap:10px}}@media(max-width:375px){.ts strong.en{font-size:42px}.ts .btn{font-size:16px}}
 .price{display:grid;place-items:center}.price b{font:800 min(38vw,34vh)/1 CL;color:var(--gold)}
+#ask{grid-template-columns:minmax(0,1fr)}.askw,.head,.htx,.join{min-width:0;max-width:100vw}.prompt{width:100%}
+@media(max-width:860px){.soc{flex-direction:column;align-items:center;gap:14px}.askw p{text-wrap:balance}}

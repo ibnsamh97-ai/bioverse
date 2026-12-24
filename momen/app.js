@@ -4,7 +4,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 $$('.kw').forEach(e=>{const w=e.dataset.w||e.textContent,[a,b]=w.split('|'),v=e.textContent;e.style.setProperty('--k',+e.dataset.k||0);if(b==null)return;e.innerHTML=`<span class="vh">${v}</span><span aria-hidden="true">${a}ـ<i class="k"></i>ـ${b}</span>`});
 $$('.drag').forEach(e=>e.insertAdjacentHTML('beforeend','<i class="hd"></i>'));
 /* headings fill their row */
-function fit(){$$('.fit').forEach(f=>{f.style.fontSize='';const box=f.parentElement,cs=getComputedStyle(box),W=Math.min(box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),mob()?600:f.tagName=='H2'?innerWidth*.74:9e9),m=Math.max(...$$('.mk',f).map(x=>x.offsetWidth)),fs=parseFloat(getComputedStyle(f).fontSize);const max=f.tagName=='H2'?(mob()?innerWidth*.2:innerHeight*.27):(mob()?innerHeight*.115:innerHeight*.215);f.style.fontSize=Math.min(fs*W/m*.985,max)+'px'})}
+function fit(){$$('.fit').forEach(f=>{f.style.fontSize='';const box=f.parentElement,cs=getComputedStyle(box),W=Math.min(Math.min(box.clientWidth,document.documentElement.clientWidth)-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),mob()?600:f.tagName=='H2'?innerWidth*.74:9e9),m=Math.max(...$$('.mk',f).map(x=>x.offsetWidth)),fs=parseFloat(getComputedStyle(f).fontSize);const max=f.tagName=='H2'?(mob()?innerWidth*.2:innerHeight*.27):(mob()?innerHeight*.115:innerHeight*.215);f.style.fontSize=Math.min(fs*W/m*.985,max)+'px'})}
 /* whatsapp links carry the message */
 const wa=t=>'https://wa.me/9647824313633?text='+encodeURIComponent(t);$$('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
 /* backgrounds: each section wipes in as a circle from below */
@@ -38,7 +38,7 @@ function build(img){const cv=(w,h)=>{const c=document.createElement('canvas');c.
  Dust.add({sz:Dust.mob?2.6:4,f:t20,at:t=>{const r=rect(price),w=Math.min(r.width*.92,r.height*1.86,980);return[r.left+r.width/2,r.top+r.height/2,w,Math.sin(t*.8)*.32,1]}});
  Dust.add({sz:2.4,f:i=>({p:[(R()-.5)*3.2,(R()-.5)*3.2,(R()-.5)*2],c:cy[i%3]}),at:t=>[...mid(),Math.max(innerWidth,innerHeight)*.6,t*.05,.12]});
  Dust.add({sz:2.4,f:()=>({p:[(R()-.5)*3,(R()-.5)*3,(R()-.5)*2]}),at:t=>[...mid(),Math.max(innerWidth,innerHeight)*.6,-t*.05,.3]});
- Dust.add({sz:3.2,f:()=>{const g=R()*6.283,q=.82+(R()-.5)*(R()<.7?.05:.6);return{p:[Math.cos(g)*q,Math.sin(g)*q,(R()-.5)*.5]}},at:t=>[...mid(),Math.min(innerWidth*.62,innerHeight*.56),Math.sin(t*.3)*.5,Dust.mob?.42:.7]});
+ Dust.add({sz:3.2,f:()=>{const g=R()*6.283,q=.82+(R()-.5)*(R()<.7?.05:.6);return{p:[Math.cos(g)*q,Math.sin(g)*q,(R()-.5)*.5]}},at:t=>[...mid(),Math.min(innerWidth*.62,innerHeight*.56),Math.sin(t*.3)*.5,Dust.mob?0:.7]});
  shapes=true}
 /* floating button: says what it does for the section on screen, hides when a chat button is already visible */
 const DK={guide:['اسألني','هلو مؤمن، عندي سؤال: '],say:['اسألني','هلو مؤمن، عندي سؤال: '],work:['أريد منصة مثلها','هلو مؤمن، شفت المنصات وأريد وحدة مثلها. فكرتي: '],skill:['ساعدني بالمهارة','هلو مؤمن، أحتاج مساعدة بمهارة الموشن: '],reel:['أريد إعلان مثله','هلو مؤمن، أريد إعلان موشن مثل اللي بالصفحة. الموضوع: '],course:['احجز الدورة، 20$','هلو مؤمن، أريد أحجز بدورة الـ 20 دولار.'],services:['اطلب خدمتك','هلو مؤمن، أريد أطلب خدمة: ']},seenWa=new Set(),dkt=$('#dkt');let dkS='';
