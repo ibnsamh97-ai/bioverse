@@ -12,7 +12,7 @@ const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),PAL=['#F7DCA9','#D9A
 function init(){gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});if(!gl)return false;const mk=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.log(gl.getShaderInfoLog(x));return x};pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,VS));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
  for(const n of['m','t','d','R','al','sz','o0','o1','ms'])U[n]=gl.getUniformLocation(pr,n);for(const n of['a0','a1','c0','c1','r']){A[n]=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(A[n])}
  const r=new Float32Array(N*2);for(let i=0;i<N*2;i++)r[i]=Math.random();const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,r,gl.STATIC_DRAW);gl.vertexAttribPointer(A.r,2,gl.FLOAT,false,0,0);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);size();ok=true;return true}
-function size(){D=Math.min(devicePixelRatio||1,mob?1.75:2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;gl&&gl.viewport(0,0,cv.width,cv.height)}
+function size(){D=Math.min(devicePixelRatio||1,mob?1.75:2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;gl&&gl.viewport(0,0,cv.width,cv.height)}
 const buf=a=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);return b};
 function add(o){const p=new Float32Array(N*3),c=new Float32Array(N*3);for(let i=0;i<N;i++){const q=o.f(i,N),k=q.c||PAL[i%5];p.set(q.p,i*3);c.set(k,i*3)}S.push({p:buf(p),c:buf(c),...o});return S.length-1}
 // sample opaque pixels of a canvas
