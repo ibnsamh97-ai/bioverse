@@ -4557,7 +4557,7 @@ async function storyCanvas(c){
   if(c.line)T(g,c.line,w/2,1090,fitFont(g,c.line,w-200,44,500,B),'#B6BACD');
   if(c.name)T(g,c.name,w/2,1230,fitFont(g,c.name,w-200,60,700,D),'#EEF0FA');
   const qs=300,qx=w/2-qs/2,qy=1340;drawQR(g,c.url||BVG.site,qx,qy,qs);
-  T(g,c.foot||'أول أسبوع مجاني',w/2,qy+qs+76,`600 40px ${B}`,'#EEF0FA');T(g,'إعداد مؤمن العبيدي',w/2,h-120,`500 34px ${B}`,'#B6BACD');
+  T(g,c.foot||'أول 3 أيام مجاناً',w/2,qy+qs+76,`600 40px ${B}`,'#EEF0FA');T(g,'إعداد مؤمن العبيدي',w/2,h-120,`500 34px ${B}`,'#B6BACD');
   return cv;
 }
 function pdfFromJpeg(jpg,pw,ph,link){
@@ -4609,7 +4609,7 @@ async function certAct(act,btn){
   try{const r=m._r,fn='bioverse-'+(r.id||'cert');
     if(act==='cm-pdf'){const b=await certPdf(m);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn+'.pdf';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
     else if(act==='cm-share')await shareFile(await certPdf(m),fn+'.pdf','شهادتي من بايوڤيرس');
-    else if(act==='cm-story'){const cv=await storyCanvas({kicker:r.kind==='exam'?'عبرت امتحان بنمط الوزاري':'خلّصت',big:r.score!=null?`${r.score}/${r.max}`:'✓',sub:r.grade,line:r.line,name:r.name,url:r.id?BVG.site+'#cert-'+r.id:BVG.site,foot:r.id?'امسح وشوف الشهادة':'أول أسبوع مجاني'});await shareFile(await toBlob(cv,'image/png'),fn+'-story.png','شهادتي من بايوڤيرس')}
+    else if(act==='cm-story'){const cv=await storyCanvas({kicker:r.kind==='exam'?'عبرت امتحان بنمط الوزاري':'خلّصت',big:r.score!=null?`${r.score}/${r.max}`:'✓',sub:r.grade,line:r.line,name:r.name,url:r.id?BVG.site+'#cert-'+r.id:BVG.site,foot:r.id?'امسح وشوف الشهادة':'أول 3 أيام مجاناً'});await shareFile(await toBlob(cv,'image/png'),fn+'-story.png','شهادتي من بايوڤيرس')}
   }catch(e){console.error(e);toast('ما گدرنا نجهّز الملف')}finally{btn.disabled=false}
 }
 function examCertData(id){const h=AXS.hist.find(x=>x.id===id);if(!h)return null;
@@ -4639,7 +4639,7 @@ document.addEventListener('click',e=>{
 });
 /* بطاقة ستوري للمعدل المتوقع */
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-act="story-score"]');if(!t)return;t.disabled=true;
-  try{const sc=predicted(),lv=level();const cv=await storyCanvas({kicker:'معدلي المتوقع بالأحياء',big:sc+'/100',sub:lv.name,line:Object.keys(S.done).length+' درس خلّصته',name:S.prof.name||'',foot:'أول أسبوع مجاني'});
+  try{const sc=predicted(),lv=level();const cv=await storyCanvas({kicker:'معدلي المتوقع بالأحياء',big:sc+'/100',sub:lv.name,line:Object.keys(S.done).length+' درس خلّصته',name:S.prof.name||'',foot:'أول 3 أيام مجاناً'});
     await shareFile(await toBlob(cv,'image/png'),'bioverse-story.png','معدلي المتوقع من بايوڤيرس')}catch(err){console.error(err);toast('ما گدرنا نجهّز الصورة')}finally{t.disabled=false}});
 
 /* ===== الدراسة اليومية: مراجعة اليوم، بنك الأخطاء، الخطة، خريطة الضعف، المؤقت، الشارات ===== */
@@ -4846,7 +4846,7 @@ document.addEventListener('click',async e=>{
   else if(a==='fo-pause'){S.fo.left=foLeft();S.fo.run=false;save();vFocus()}
   else if(a==='fo-reset'){S.fo={mode:'f',left:FO.len*60,run:false,end:0};save();vFocus()}
   else if(a==='bd'){const b=BADGES.find(x=>x[0]===t.dataset.id);if(!b)return;if(!S.badges[b[0]]){toast('مقفولة: '+b[2]);return}
-    t.disabled=true;try{const cv=await storyCanvas({kicker:'شارة جديدة ببايوڤيرس',big:'★',sub:b[1],line:b[2],name:S.prof.name||'',foot:'أول أسبوع مجاني'});await shareFile(await toBlob(cv,'image/png'),'bioverse-badge.png','شارتي من بايوڤيرس')}catch(err){toast('ما گدرنا نجهّز الصورة')}finally{t.disabled=false}}
+    t.disabled=true;try{const cv=await storyCanvas({kicker:'شارة جديدة ببايوڤيرس',big:'★',sub:b[1],line:b[2],name:S.prof.name||'',foot:'أول 3 أيام مجاناً'});await shareFile(await toBlob(cv,'image/png'),'bioverse-badge.png','شارتي من بايوڤيرس')}catch(err){toast('ما گدرنا نجهّز الصورة')}finally{t.disabled=false}}
 });
 
 'use strict';
@@ -6911,9 +6911,10 @@ return {show,letter,first,fmt,PLAN};
 /* ===== BioVerse access gate: Google sign-in, 7-day trial, admin approval, funnel tracking ===== */
 (function(){
 const CFG={apiKey:"AIzaSyAZoYZ2S4a5TR6C_CLquwn-y8p9v1pmZk4",authDomain:"bioverse-b7968.firebaseapp.com",projectId:"bioverse-b7968",storageBucket:"bioverse-b7968.firebasestorage.app",messagingSenderId:"698625317523",appId:"1:698625317523:web:e37dd5e3d1fe199106cb66"};
-const TRIAL_MS=7*864e5;
+/* free trial: 3 days. Accounts opened before NEW3 were promised a week and keep it (same dates in firestore.rules) */
+const TRIAL_MS=3*864e5,WEEK_MS=7*864e5,NEW3=Date.UTC(2026,11,24,12,45);
 const REOPEN=Date.UTC(2026,10,25);   // everyone who signed up before gets a fresh free week until 25 Nov 2026 (same date in firestore.rules)
-const trialEndOf=c=>Math.max(c+TRIAL_MS,REOPEN);
+const trialEndOf=c=>Math.max(c+(c<NEW3?WEEK_MS:TRIAL_MS),REOPEN);
 const CONTACT={tg:'os_iraq',ig:'os_iraq0'};
 const PLANS=[{id:'m',name:'شهر',price:'5,000',per:'دينار للشهر'},{id:'y',name:'السنة الدراسية كاملة',price:'10,000',per:'دينار لحد الوزاري',best:1}];
 const PRICE='5,000 دينار للشهر، أو 10,000 للسنة الدراسية كاملة';
@@ -6967,7 +6968,7 @@ function vLogin(err){
     <div class="ld-tx"><h1>شوف الأحياء قبل ما تحفظها</h1>
       <p class="ld-lead">أحياء السادس العلمي: الكتاب كله درس درس، تجارب تشتغل بإيدك، وأسئلة الوزاري من 2021 لحد 2026 مع أجوبتها.</p>
       ${ctaIn('')}${err?`<p class="g-err" role="alert">${E(err)}</p>`:''}
-      <p class="ld-free">أول أسبوع مفتوح بالكامل ومجاناً.</p></div></header>
+      <p class="ld-free">أول ثلاث أيام مفتوحة بالكامل ومجاناً.</p></div></header>
 
   <section class="ld-s"><div class="ld-h"><h2>خمسة فصول، وكل فصل تشوفه قبل ما تقراه</h2><p>${NUM.les} درس قصير بنفس تسلسل الكتاب. كل درس من 4 إلى 12 دقيقة، وبنهايته الأسئلة اللي إجت منه بالوزاري.</p></div>
     <div class="ld-chs" tabindex="0" role="group" aria-label="فصول الكتاب">${LCH.map((c,i)=>`<figure class="cov">${BR.img('ch'+(i+1),{sizes:'(min-width:900px) 420px, 80vw'})}<figcaption class="tx"><small>الفصل ${i+1}</small><b>${c[0]}</b><span class="q">${c[1]}</span><small class="cnt">${c[2]} درس</small></figcaption></figure>`).join('')}</div></section>
@@ -6982,7 +6983,7 @@ function vLogin(err){
     <figure class="g-q" aria-live="polite"><figcaption><span class="tg" id="g-qk">${E(q[0])}</span><span id="g-qn">إجا بالوزاري ${q[2]} مرات</span></figcaption><blockquote id="g-qt">${E(q[1])}</blockquote><div class="g-dots">${TEASE.map((_,i)=>`<i class="${i===qi%TEASE.length?'on':''}"></i>`).join('')}</div></figure>
     <p class="ld-sub">جوابه داخل المنصة. بيها ${NUM.q} سؤال من ${NUM.ex} نموذج وزاري، كلها بأجوبتها، ومرتبة حسب التكرار والسنة والفصل.</p></section>
 
-  <section class="ld-s ld-price"><div class="ld-h"><h2>جرّبها أسبوع كامل، وبعدها قرّر</h2><p>تدخل بحساب Google وكل شي مفتوح إلك سبعة أيام، بدون دفع وبدون بطاقة.</p></div>
+  <section class="ld-s ld-price"><div class="ld-h"><h2>جرّبها ثلاث أيام، وبعدها قرّر</h2><p>تدخل بحساب Google وكل شي مفتوح إلك ثلاث أيام، بدون دفع وبدون بطاقة.</p></div>
     <div class="ld-pl">${PLANS.map(p=>`<div class="${p.best?'on':''}"><span>${p.name}</span><b class="num">${p.price}</b><small>${p.per}</small></div>`).join('')}</div>
     <p class="ld-sub">الدفع بزين كاش أو سوبر كي.</p>${ctaIn('2')}</section>
 
@@ -7079,7 +7080,7 @@ function startAuth(){
 async function vVerify(id){
   vLoading('نتحقق من الشهادة…');
   let d=null;try{const s=await db.collection('certs').doc(id).get();d=s.exists?s.data():null}catch(e){}
-  const go='<button class="g-btn pri" data-g="enter">جرّب بايوڤيرس، أول أسبوع مجاني</button>';
+  const go='<button class="g-btn pri" data-g="enter">جرّب بايوڤيرس، أول 3 أيام مجاناً</button>';
   if(!d){shell(`<div class="g-card">${MARK}<h1>ما لگينا هذي الشهادة</h1><p class="g-sub">تأكد من رمز الشهادة <b class="num" dir="ltr">${E(id)}</b> وجرّب مرة ثانية.</p>${go}</div>`,'solo');return}
   const dt=d.at&&d.at.toDate?d.at.toDate():null;
   shell(`<div class="g-card vf"><svg class="vf-ok" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 25l7 7 13-15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -7130,15 +7131,18 @@ async function enter(u){
     let s=await ref.get();
     if(!s.exists){await ref.set({name:u.displayName||'',email:u.email||'',photo:u.photoURL||'',created:TS(),until:null,blocked:false,last:TS(),dev:devId()});s=await ref.get()}
     else ref.update({last:TS(),name:u.displayName||'',photo:u.photoURL||''}).catch(()=>{});
-    const d=s.data();const created=d.created?d.created.toDate():new Date(),until=d.until?d.until.toDate():null,now=Date.now();
+    const d=s.data();const created=d.created?d.created.toDate():new Date(),until=d.until?d.until.toDate():null;let now=Date.now(),off=0;
     let k=null;try{const ks=await db.collection('keys').doc('main').get();k=ks.exists?ks.data().k:null}catch(e){if(e.code!=='permission-denied')throw e}
     let admin=false;if(k){try{await db.collection('users').limit(1).get();admin=true}catch(e){}}
     if(!admin){fnTrack(u.uid,'s');fnDay(u.uid)}
     if(!k){let adm=false;try{await db.collection('users').limit(1).get();adm=true}catch(e){}
       if(adm){vKeySetup();return}
       const why=d.blocked?'blocked':until?'ended':'trial';vLocked(u,d,why);watch(u,ref);return}
-    const trialEnd=trialEndOf(created.getTime());
-    ACC={u,admin,mode:admin?'admin':(until&&until>now?'paid':'trial'),ends:admin?null:new Date(Math.max(trialEnd,until?until.getTime():0)),trialEnd:new Date(trialEnd),until,act:admin?null:letterOf(u,d)};
+    const trialEnd=trialEndOf(created.getTime()),end=Math.max(trialEnd,until?until.getTime():0);
+    /* the page locks by itself when the time is over, even while the published rules still allow a week. Before locking it asks the server for the time, so a phone with a wrong clock is not shut out */
+    if(!admin&&end<=now){try{await ref.update({last:TS()});const t=(await ref.get({source:'server'})).data().last;if(t&&t.toDate){off=t.toDate().getTime()-Date.now();now+=off}}catch(e){}
+      if(end<=now){vLocked(u,d,until?'ended':'trial');watch(u,ref);return}}
+    ACC={u,admin,mode:admin?'admin':(until&&until>now?'paid':'trial'),ends:admin?null:new Date(end),trialEnd:new Date(trialEnd),until,act:admin?null:letterOf(u,d)};
     vLoading('نفتح الدروس…');
     try{const c=await db.collection('config').doc('app').get();window.BVCFG=c.exists?c.data():{}}catch(e){window.BVCFG={}}
     const T=await unlock(k);
@@ -7146,7 +7150,7 @@ async function enter(u){
     booted=true;G.hidden=true;G.innerHTML='';document.body.classList.remove('gated');
     window.__boot();chip();
     if(!admin){if(isNew(u.uid,ACC.act))openLetter(u,ACC.act);watch(u,ref);beat(ref)}
-    if(ACC.mode!=='admin'){clearInterval(timer);timer=setInterval(()=>{if(ACC.ends&&Date.now()>ACC.ends.getTime())location.reload()},60e3)}
+    if(ACC.mode!=='admin'){clearInterval(timer);timer=setInterval(()=>{if(ACC.ends&&Date.now()+off>ACC.ends.getTime())location.reload()},60e3)}
   }catch(e){console.error(e);vError()}
 }
 function chip(){
@@ -7165,7 +7169,7 @@ window.BVG={
   route(h,app){if(h!=='admin'||!ACC||!ACC.admin)return false;adminView(app);return true},
   track(ev){if(ACC&&!ACC.admin)fnTrack(ACC.u.uid,ev)},
   get mode(){return ACC?ACC.mode:''},
-  nudge(){if(!ACC||ACC.mode!=='trial')return '';const ms=ACC.ends-Date.now();if(ms>2.5*864e5)return '';
+  nudge(){if(!ACC||ACC.mode!=='trial')return '';const ms=ACC.ends-Date.now();if(ms>1.5*864e5)return '';
     return `<a class="nudge" href="#plans"><b>تجربتك المجانية تخلص بعد ${left(ms)}</b><span>حتى ما تنقطع عن دراستك: 5,000 دينار للشهر، أو 10,000 للسنة الدراسية كاملة</span></a>`},
   plans(app){if(!ACC)return false;PLANAPP=app;if(!ACC.admin)fnTrack(ACC.u.uid,'pl');const u=ACC.u,code=u.uid.slice(0,6).toUpperCase();
     const st=ACC.admin?'حساب الإدارة':ACC.mode==='trial'?`تجربتك المجانية باقيلها ${left(ACC.ends-Date.now())}.`:`حسابك مفعّل لحد ${fmtD(ACC.ends)}.`;
