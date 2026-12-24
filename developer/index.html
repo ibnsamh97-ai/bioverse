@@ -304,7 +304,10 @@ function live(root=document){if(calm()||(navigator.connection&&navigator.connect
 
 /* ---- the three dots of the letter light up with the three tasks of the day ---- */
 function dots(root,st){if(!root)return;root.querySelectorAll('.wmk,.sym').forEach(s=>{s.classList.add('plan');[0,1,2].forEach(i=>{const c=s.querySelector('.d'+(i+1));if(c)c.classList.toggle('lit',!!st[i])})})}
-return {WM,SYM,img,live,dots,calm};
+/* the winners' steps: prizes always written on them, and whoever holds the place right now stands on top */
+const PRZ=[['3 أشهر','m3'],['شهرين','m2'],['شهر','m']];
+const pod=(r=[])=>`<ol class="pod">${PRZ.map((p,i)=>`<li class="p${i+1}"><span class="pod-n">${r[i]||''}</span><span class="pod-s"><b class="num">${i+1}</b><small>اشتراك</small><i>${p[0]}</i></span></li>`).join('')}</ol>`;
+return {WM,SYM,img,live,dots,calm,pod,PRZ};
 })();
 
 </script>
