@@ -307,7 +307,18 @@ function dots(root,st){if(!root)return;root.querySelectorAll('.wmk,.sym').forEac
 /* the winners' steps: prizes always written on them, and whoever holds the place right now stands on top */
 const PRZ=[['3 أشهر','m3'],['شهرين','m2'],['شهر','m']];
 const pod=(r=[])=>`<ol class="pod">${PRZ.map((p,i)=>`<li class="p${i+1}"><span class="pod-n">${r[i]||''}</span><span class="pod-s"><b class="num">${i+1}</b><small>اشتراك</small><i>${p[0]}</i></span></li>`).join('')}</ol>`;
-return {WM,SYM,img,live,dots,calm,pod,PRZ};
+/* the competition: one round a calendar month, biology only (owner, 25 Dec 2026). `on` is false in the physics build.
+   Round 0 keeps the board that opened on 25 Dec 2026 (c2974) and runs to the end of January 2027, so whoever entered before the change stays in.
+   From February 2027 the board is c<year*12+month>. Before round 0 are the old weekly boards w<week>, without prizes. */
+const CPM=2027*12,cpMn=n=>['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'][n%12];
+const cp={on:true,
+  r:(d=new Date())=>Math.max(0,d.getFullYear()*12+d.getMonth()-CPM),
+  key(off=0){const r=cp.r()+off;return r<0?'w'+(2974+r):'c'+(r?CPM+r:2974)},
+  end(){const n=CPM+cp.r()+1;return new Date(Math.floor(n/12),n%12,1)},                      // the first moment after this round
+  last(){const d=new Date(cp.end().getTime()-864e5/2);return d.getDate()+' '+cpMn(d.getMonth())}, // its last day
+  next(){return '1 '+cpMn(cp.end().getMonth())},
+  name:k=>{const n=+k.slice(1);return cpMn(n===2974?0:n)}};
+return {WM,SYM,img,live,dots,calm,pod,PRZ,cp};
 })();
 
 </script>
