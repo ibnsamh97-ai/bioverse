@@ -2235,6 +2235,14 @@ html.gf-on,html.gf-on body{overflow:hidden}
 .acc-sec .acc-row small{margin-top:6px;text-align:right}
 .cp-1{padding:16px 18px;border-radius:22px;background:rgba(255,255,255,.1);line-height:1.8;text-align:start}
 .cp-1 b{display:block;font:700 1.1875rem/1.5 var(--f-d);color:#FFC94A}
+/* the switch between the two subjects */
+.sbj{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:min(100%,280px);padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--line);margin:0 0 14px}
+.sbj a{display:grid;place-items:center;min-height:44px;border-radius:999px;color:var(--mut);font:700 1rem/1.4 var(--f-d);text-decoration:none;transition:transform .14s var(--out)}
+.sbj a:active{transform:scale(.97)}
+.sbj a.on{background:var(--solid);color:var(--fg);box-shadow:0 1px 2px rgba(23,18,42,.1),0 4px 12px -6px rgba(23,18,42,.35)}
+.ld-tx .sbj{margin:0;background:rgba(9,10,16,.55);border-color:rgba(255,255,255,.2)}
+.ld-tx .sbj a{color:#D5D9E8}.ld-tx .sbj a.on{background:#fff;color:#14172A}
+.sbj a{grid-auto-flow:column;justify-content:center;gap:8px}.sbj i{padding:1px 8px;border-radius:999px;background:#FFC94A;color:#2B1E00;font:700 .8125rem/1.6 var(--f-b)}
 
 /* ===== قراءة الدرس ===== */
 .rd [data-c]{--cd:#1F5FE0}.rd [data-c="2"]{--cd:#B81F54}.rd [data-c="3"]{--cd:#117A48}.rd [data-c="4"]{--cd:#A4480A}.rd [data-c="5"]{--cd:#5E3BD0}
@@ -6966,6 +6974,10 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-act=tour]'))loc
 
 /* ===== الرئيسية: ثلاث أشياء كل يوم، هدف واحد، وفعالية تتبدل يومياً =====
    Why this shape: new students met ten pop-ups, a page of 18 to 31 choices and no reason to open the site tomorrow. */
+const SUBJ='bio';
+/* two subjects, one account and one subscription */
+const subjNew=(()=>{try{if(SUBJ==='phys')localStorage.setItem('bv-ph-seen',1);return !localStorage.getItem('bv-ph-seen')}catch(e){return false}})();
+const subjTabs=()=>`<nav class="sbj" aria-label="المادة">${[['bio','الأحياء',SUBJ==='bio'?'#home':'../'],['phys','الفيزياء',SUBJ==='bio'?'physics/':'#home']].map(([k,n,h])=>`<a href="${h}"${k===SUBJ?' class="on" aria-current="true"':''}>${n}${k==='phys'&&subjNew?'<i>جديد</i>':''}</a>`).join('')}</nav>`;
 const hmTxt=h=>{const d=document.createElement('div');d.innerHTML=fmt(String(h));return d.textContent.replace(/\s+/g,' ').trim()};
 const REPG=[...GROUPS.values()].filter(g=>g.occ.length>1&&ANS.has(g.k)).sort((a,b)=>b.occ.length-a.occ.length);
 const repKnown=()=>REPG.reduce((n,g)=>n+(S.kn[g.k]===1?1:0),0);
@@ -7026,7 +7038,7 @@ function vHome(){
   const T=dpState(),n=T.filter(x=>x[0]).length,nx=dpState.nx,e=evT(),m=evMine(),first=(S.prof.name||(window.BVG&&BVG.user&&BVG.user.name)||'').trim().split(/\s+/)[0]||'',kn=repKnown();
   const dots=BR.SYM.replace('class="sym"','class="sym plan"').replace(/class="d(\d)"/g,(x,i)=>`class="d${i}${T[i-1][0]?' lit':''}"`);
   const L=nx||LESSONS.get(LORDER[0]);
-  app.innerHTML=`<header class="hm-top"><div><h1>${n===3?`عاشت إيدك${first?' '+esc(first):''}`:first?`هلا ${esc(first)}`:'هلا بيك'}</h1><p>${n===3?`خلصت شغل اليوم. باچر فعاليتك «${evT(1).name}».`:n===2?'باقيلك وحدة بس، وتخلص اليوم.':n?'باقيلك ثنتين، وتخلص اليوم.':'ثلاث أشياء اليوم، بحدود ربع ساعة.'}</p>${n===3?`<button class="btn sm" data-act="remind">${ic('clock')} ذكّرني كل يوم</button>`:''}</div>${dots}</header>
+  app.innerHTML=`${subjTabs()}<header class="hm-top"><div><h1>${n===3?`عاشت إيدك${first?' '+esc(first):''}`:first?`هلا ${esc(first)}`:'هلا بيك'}</h1><p>${n===3?`خلصت شغل اليوم. باچر فعاليتك «${evT(1).name}».`:n===2?'باقيلك وحدة بس، وتخلص اليوم.':n?'باقيلك ثنتين، وتخلص اليوم.':'ثلاث أشياء اليوم، بحدود ربع ساعة.'}</p>${n===3?`<button class="btn sm" data-act="remind">${ic('clock')} ذكّرني كل يوم</button>`:''}</div>${dots}</header>
   <div id="cp-w"></div>${window.BVG&&BVG.nudge?BVG.nudge():''}${window.BVCFG&&BVCFG.text?`<p class="ann">${ic('chat')} ${esc(BVCFG.text)}</p>`:''}
   <section class="hpn" aria-label="شغل اليوم">
     <a class="hm-1 dk" href="#${L.id}" data-c="${L.C.n}">${BR.img('ch'+L.C.n,{live:1,eager:1,sizes:'(min-width:900px) 620px, 100vw'})}<span class="tx"><small>${T[0][0]?'خلصت درس اليوم. إذا تريد تزيد:':(S.rdp||{})[L.id]?'كمّل من وين وگفت':'درس اليوم'}</small><b>${esc(L.title)}</b><span class="btn">${ic('play')} ${T[0][0]?'الدرس الجاي':(S.rdp||{})[L.id]?'كمّل الدرس':'ابدأ الدرس'}</span></span></a>
@@ -7045,7 +7057,7 @@ function vHome(){
 
 /* ---------- lessons and tools each get a page of their own ---------- */
 function vLessons(){setAc(0);app.className='wrap';const nx=dpState.nx;
-  app.innerHTML=`<div class="phead"><h1>الدروس</h1><p>الكتاب كله، درس درس، بنفس تسلسله. اختار الفصل وادخل.</p></div>
+  app.innerHTML=`${subjTabs()}<div class="phead"><h1>الدروس</h1><p>الكتاب كله، درس درس، بنفس تسلسله. اختار الفصل وادخل.</p></div>
   ${nx?`<a class="hm-ex" href="#${nx.id}">${ic('play')}<span><b>كمّل من: ${esc(nx.title)}</b><small>${nx.C.name}، الدرس ${nx.i+1}</small></span>${ic('left')}</a>`:''}
   <div class="covs lsv">${CHS.map(C=>{const d=C.lessons.filter(L=>S.done[L.id]).length;return `<a class="cov" data-c="${C.n}" href="#${C.key}">${BR.img('ch'+C.n,{sizes:'(min-width:900px) 560px, 100vw'})}<span class="tx"><small>الفصل ${C.n}</small><b>${C.name}</b><span class="q">${C.q}</span>${segs(C)}<small class="cnt">${d?`${d} من ${C.lessons.length} درس`:`${C.lessons.length} درس`}</small></span></a>`}).join('')}</div>`}
 function vTools(){setAc(0);app.className='wrap narrow';
@@ -7758,7 +7770,7 @@ function vLogin(err){
   shell(`<div class="ld">
   <header class="ld-hero${inApp&&!isAndroid?' tall':''}">${BR.img('gate',{live:1,eager:1,sizes:'100vw'})}
     <div class="ld-bar"><span role="img" aria-label="بايوڤيرس">${BR.WM}</span><a href="developer/">المطوّر</a></div>
-    <div class="ld-tx"><h1>أحياء السادس بربع ساعة باليوم</h1>
+    <div class="ld-tx"><nav class="sbj" aria-label="المادة"><a class="on" aria-current="true" href="./">الأحياء</a><a href="physics/">الفيزياء</a></nav><h1>أحياء السادس بربع ساعة باليوم</h1>
       <p class="ld-lead">كل يوم ثلاث أشياء: درس قصير، 5 أسئلة وزاري، وفعالية تتبدل. لحد ما تعرف كل سؤال يتكرر.</p>
       ${ctaIn('')}${err?`<p class="g-err" role="alert">${E(err)}</p>`:''}
       <p class="ld-free">أول ثلاث أيام مفتوحة بالكامل ومجاناً. <button class="g-link ld-try" data-g="fq-go">أو جرّب 3 أسئلة بدون تسجيل</button></p></div></header>
@@ -7780,7 +7792,7 @@ function vLogin(err){
     <figure class="g-q" aria-live="polite"><figcaption><span class="tg" id="g-qk">${E(q[0])}</span><span id="g-qn">إجا بالوزاري ${q[2]} مرات</span></figcaption><blockquote id="g-qt">${E(q[1])}</blockquote><div class="g-dots">${TEASE.map((_,i)=>`<i class="${i===qi%TEASE.length?'on':''}"></i>`).join('')}</div></figure>
     <p class="ld-sub">جوابه داخل المنصة. بيها ${NUM.q} سؤال من ${NUM.ex} نموذج وزاري، كلها بأجوبتها، ومرتبة حسب التكرار والسنة والفصل.</p></section>
 
-  <section class="ld-s ld-price"><div class="ld-h"><h2>جرّبها ثلاث أيام، وبعدها قرّر</h2><p>تدخل بحساب Google وكل شي مفتوح إلك ثلاث أيام، بدون دفع وبدون بطاقة.</p></div>
+  <section class="ld-s ld-price"><div class="ld-h"><h2>جرّبها ثلاث أيام، وبعدها قرّر</h2><p>تدخل بحساب Google وكل شي مفتوح إلك ثلاث أيام، بدون دفع وبدون بطاقة. والاشتراك واحد، يفتحلك الأحياء والفيزياء سوة.</p></div>
     <div class="ld-pl">${PLANS.map(p=>`<div class="${p.best?'on':''}"><span>${p.name}</span><b class="num">${p.price}</b><small>${p.per}</small></div>`).join('')}</div>
     <p class="ld-sub">الدفع بزين كاش أو سوبر كي.</p>${ctaIn('2')}</section>
 
