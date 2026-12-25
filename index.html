@@ -2239,13 +2239,13 @@ html.gf-on,html.gf-on body{overflow:hidden}
 .cp-1{padding:16px 18px;border-radius:22px;background:rgba(255,255,255,.1);line-height:1.8;text-align:start}
 .cp-1 b{display:block;font:700 1.1875rem/1.5 var(--f-d);color:#FFC94A}
 /* the switch between the two subjects */
-.sbj{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:min(100%,280px);padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--line);margin:0 0 14px}
+.sbj{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(100%,400px);padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--line);margin:0 0 14px}
 .sbj a{display:grid;place-items:center;min-height:44px;border-radius:999px;color:var(--mut);font:700 1rem/1.4 var(--f-d);text-decoration:none;transition:transform .14s var(--out)}
 .sbj a:active{transform:scale(.97)}
 .sbj a.on{background:var(--solid);color:var(--fg);box-shadow:0 1px 2px rgba(23,18,42,.1),0 4px 12px -6px rgba(23,18,42,.35)}
 .ld-tx .sbj{margin:0;background:rgba(9,10,16,.55);border-color:rgba(255,255,255,.2)}
 .ld-tx .sbj a{color:#D5D9E8}.ld-tx .sbj a.on{background:#fff;color:#14172A}
-.sbj a{grid-auto-flow:column;justify-content:center;gap:8px}.sbj i{padding:1px 8px;border-radius:999px;background:#FFC94A;color:#2B1E00;font:700 .8125rem/1.6 var(--f-b)}
+.sbj a{position:relative}.sbj i{position:absolute;top:-9px;inset-inline-end:8px;padding:1px 8px;font-style:normal;border-radius:999px;background:#FFC94A;color:#2B1E00;font:700 .8125rem/1.6 var(--f-b)}
 
 /* ---- mid-year: countdown strip, first minute, plan ---- */
 .md-s{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:12px;padding:14px 18px;border-radius:28px;background:#FFC94A;color:#2A1B00;transition:transform .15s var(--out)}
@@ -2527,7 +2527,7 @@ body:has(.mn-bg) #dock{z-index:75}#dock a[aria-expanded="true"] .ic{background:v
 .rx-t path{fill:none;stroke:#1C46C2;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .3s ease}.ok>.rx-t path{stroke-dashoffset:0}.ok>.rx-t svg{border-color:transparent}
 .rx-b+.rx-b{margin-top:8px}.rx-p p{margin:0;max-width:none}.rx-i em{font-style:normal;font-weight:700;white-space:nowrap;margin-inline-start:6px}.rx-l,.rx-c{padding-inline-start:20px}
 .rx-b ol{list-style:none;margin:0;padding:0 14px 0 0}.rx-b li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px}.rx-op{display:inline-block}
-.rx-p .mx,.rx-p .nl,.rx-p .lt,.rx-p .num{font-family:'Times New Roman',Times,'Noto Serif',serif;color:inherit;font-size:1em}.rx-p .xb-q{padding-inline-start:1.4em;text-indent:-1.4em}.rx-p svg text{font-family:var(--f-b)}
+.rx-p .mx,.rx-p .nl,.rx-p .lt,.rx-p .num{font-family:'Times New Roman',Times,'Noto Serif',serif;color:inherit;font-size:1em}.rx-p .xb-q{padding-inline-start:1.4em;text-indent:-1.4em}.rx-p .xb-q>*{text-indent:0}.rx-p svg text{font-family:var(--f-b)}
 .rx-p footer{margin-top:16px;text-align:center;font-weight:700}.rx-p footer small{display:block;font-weight:400;font-size:.875rem;color:#56554F}
 @media (min-width:700px){.rx-p{padding:40px 48px;margin:0}.rx-p header{font-size:1.0625rem}}
 .rx-h{margin:18px 0 12px;text-align:center;color:var(--mut)}.rx-run>.btn.pri{min-height:58px;width:100%;margin-bottom:30px}
@@ -7120,9 +7120,10 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-act=tour]'))loc
 /* ===== الرئيسية: ثلاث أشياء كل يوم، هدف واحد، وفعالية تتبدل يومياً =====
    Why this shape: new students met ten pop-ups, a page of 18 to 31 choices and no reason to open the site tomorrow. */
 const SUBJ='bio';
-/* two subjects, one account and one subscription */
-const subjNew=(()=>{try{if(SUBJ==='phys')localStorage.setItem('bv-ph-seen',1);return !localStorage.getItem('bv-ph-seen')}catch(e){return false}})();
-const subjTabs=()=>`<nav class="sbj" aria-label="المادة">${[['bio','الأحياء',SUBJ==='bio'?'#home':'../'],['phys','الفيزياء',SUBJ==='bio'?'physics/':'#home']].map(([k,n,h])=>`<a href="${h}"${k===SUBJ?' class="on" aria-current="true"':''}>${n}${k==='phys'&&subjNew?'<i>جديد</i>':''}</a>`).join('')}</nav>`;
+/* three subjects, one account and one subscription. SUBJS: code, name, folder */
+const SUBJS=[['bio','الأحياء',''],['phys','الفيزياء','physics/'],['chem','الكيمياء','chemistry/']],SNAME=SUBJS.find(x=>x[0]===SUBJ)[1];
+const subjNew=(()=>{try{if(SUBJ==='chem')localStorage.setItem('bv-ch-seen',1);return !localStorage.getItem('bv-ch-seen')}catch(e){return false}})();
+const subjTabs=()=>`<nav class="sbj" aria-label="المادة">${SUBJS.map(([k,n,d])=>`<a href="${k===SUBJ?'#home':(SUBJ==='bio'?'':'../')+d||'./'}"${k===SUBJ?' class="on" aria-current="true"':''}>${n}${k==='chem'&&subjNew?'<i>جديد</i>':''}</a>`).join('')}</nav>`;
 const hmTxt=h=>{const d=document.createElement('div');d.innerHTML=fmt(String(h));return d.textContent.replace(/\s+/g,' ').trim()};
 const REPG=[...GROUPS.values()].filter(g=>g.occ.length>1&&ANS.has(g.k)).sort((a,b)=>b.occ.length-a.occ.length);
 const repKnown=()=>REPG.reduce((n,g)=>n+(S.kn[g.k]===1?1:0),0);
@@ -7361,7 +7362,7 @@ function firstEnd(){const y=FV.r.filter(Boolean).length,m=midState();S.fm=1;midL
 /* ---------- a reminder at a time the student picks ---------- */
 const RMD=[['16:00','4 العصر'],['20:00','8 المسا'],['22:00','10 الليل']];
 function midRemind(){return `<section class="md-r"><b>${S.rmd?'تذكيرك الساعة '+(RMD.find(x=>x[0]===S.rmd)||['',S.rmd])[1]:'شوكت نذكّرك كل يوم؟'}</b><div class="md-rc" role="group" aria-label="وقت التذكير">${RMD.map(([v,t])=>`<button data-act="rmd" data-v="${v}" aria-pressed="${S.rmd===v}">${t}</button>`).join('')}</div>${window.BVI?`<button class="md-i" data-act="inst">${ic('plus')} خلي أيقونة المنصة على شاشة موبايلك</button>`:''}</section>`}
-function remindAt(t){const u=((window.BVG&&BVG.site)||location.href).split(/[?#]/)[0]+'?go=five',sub=SUBJ==='phys'?'فيزياء':'أحياء',[h,mi]=t.split(':').map(Number),d=new Date(),p=x=>String(x).padStart(2,'0');
+function remindAt(t){const u=((window.BVG&&BVG.site)||location.href).split(/[?#]/)[0]+'?go=five',sub=SNAME.slice(2),[h,mi]=t.split(':').map(Number),d=new Date(),p=x=>String(x).padStart(2,'0');
   if(d.getHours()*60+d.getMinutes()>=h*60+mi)d.setDate(d.getDate()+1);const k=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate()),a=k+'T'+p(h)+p(mi)+'00',z=k+'T'+p(h)+p(mi+10)+'00',rule='FREQ=DAILY'+(midOn()?';UNTIL='+MIDD().replace(/-/g,'')+'T000000Z':''),name=`${sub}: أسئلة الوزاري مال اليوم`,desc='خمس دقايق وتخلصهن:';
   if(/iPhone|iPad|Macintosh/.test(navigator.userAgent)){const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BioVerse//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:bioverse-'+SUBJ+'-'+Date.now()+'@bioverse','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+a,'DTEND:'+z,'RRULE:'+rule,'SUMMARY:'+name,'DESCRIPTION:'+desc+'\\n'+u,'URL:'+u,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+name,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
     const l=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),x=document.createElement('a');x.href=l;x.download='bioverse.ics';document.body.appendChild(x);x.click();setTimeout(()=>{URL.revokeObjectURL(l);x.remove()},2000);toast('افتح الملف واضغط «إضافة»، والتقويم يذكّرك كل يوم')}
@@ -7396,7 +7397,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
    (two header columns, the note, «س١: أ)», the marks on the left, short terms on one line). It carries the platform's name and says it is for training: no state emblem.
    The student answers in his own notebook, hands it in, leaves one question out, then marks himself item by item (or lets the AI read a photo).
    S.rx = the running exam, S.rxh = past results. A paper is [[{l,i,m,k:[group keys]}]] so a past paper and a new one are the same thing. */
-const RXPH=SUBJ==='phys',RXS=RXPH?'الفيزياء':'الأحياء',RXK={full:{n:6,a:5,min:180,t:'ورقة كاملة',d:'تحل 5 أسئلة من 6',w:'ثلاث ساعات'},half:{n:3,a:2,min:70,t:'نص ورقة',d:'تحل سؤالين من 3',w:'ساعة وعشر دقايق'}};
+const RXPH=SUBJ!=='bio',RXS=SNAME,RXK={full:{n:6,a:5,min:180,t:'ورقة كاملة',d:'تحل 5 أسئلة من 6',w:'ثلاث ساعات'},half:{n:3,a:2,min:70,t:'نص ورقة',d:'تحل سؤالين من 3',w:'ساعة وعشر دقايق'}};
 const rxAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),rxM=m=>`( ${rxAr(m)} ${m>=3&&m<=10?'درجات':'درجة'} )`,RXN=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
 /* how many of the listed items the student has to answer: read from the ministry's own words */
 function rxNeed(ins,n){const N={'واحد':1,'اثن':2,'ثلاث':3,'أربع':4,'خمس':5};let v=n;
@@ -7416,14 +7417,14 @@ function rxNew(n){const used=new Set(),pool={};GROUPS.forEach(g=>{if(ANS.has(g.k
 const rxCode=()=>{const u=window.BVG&&BVG.user;return u&&u.uid?u.uid.slice(0,6).toUpperCase():''};
 const rxTy=k=>GROUPS.get(k).ty,rxG=k=>GROUPS.get(k);
 /* one item as the ministry prints it */
-function rxItem(g,pre){const p=pre&&RXV[g.ty]||'';if(g.ty==='mcq'){const o=typeof mcOpts==='function'?mcOpts(g).map(x=>x[0]):(g.x.split('::')[1]||'').split(';').map(s=>s.trim());return p+fmt(g.x.split('::')[0].trim())+` <span class="rx-op">( ${o.map(fmt).join(' ، ')} )</span>`}
+function rxItem(g,pre){const p=pre&&!/^(?:قارن|ما الفرق)/.test(g.x)&&RXV[g.ty]||'';if(g.ty==='mcq'){const o=typeof mcOpts==='function'?mcOpts(g).map(x=>x[0]):(g.x.split('::')[1]||'').split(';').map(s=>s.trim());return p+fmt(g.x.split('::')[0].trim())+` <span class="rx-op">( ${o.map(fmt).join(' ، ')} )</span>`}
   if(g.ty==='calc'&&typeof XB==='object')return XB.ask(g.x);return p+fmt(g.x.replace('↔','و'))}
 const rxPre=b=>!b.i&&new Set(b.k.map(rxTy)).size>1; // mixed kinds in one branch: every item says its own verb
 function rxBranch(b,qi,bi){const G=b.k.map(rxG),T=new Set(G.map(g=>g.ty)),one=T.size===1,ins=b.i||(one&&RXI[G[0].ty])||(G.length>1?'أجب عمّا يأتي':''),pre=rxPre(b),solo=G.length===1&&(!ins||G[0].ty==='calc'||/^(أجب|مسألة وراثية|احسب)$/.test(ins)),
     line=!solo&&G.length>1&&!['mcq','calc','fill'].includes(G[0].ty)&&G.every(g=>txt(rxItem(g,pre)).length<30);
   return `<div class="rx-b"><p class="rx-i"><b>${bi?'':`س${rxAr(qi+1)}: `}${b.l?b.l+') ':''}</b><span>${solo?'':`<b>${esc(ins.replace(/[:：]\s*$/,''))}${/[؟?]$/.test(ins)?'':':'}</b> `}${solo&&G[0].ty!=='calc'||!solo&&G.length===1?rxItem(G[0],pre):''}</span><em>${rxM(b.m)}</em></p>${solo&&G[0].ty==='calc'?`<div class="rx-c">${rxItem(G[0])}</div>`:G.length===1?'':line?`<p class="rx-l">${G.map(g=>rxItem(g,pre)).join(' ، ')} .</p>`:`<ol>${G.map((g,j)=>`<li><span>${rxAr(j+1)})</span><div>${rxItem(g,pre)}</div></li>`).join('')}</ol>`}</div>`}
 function rxPaper(X){const K=RXK[X.len],nm=nameOf(),c=rxCode();
-  return `<article class="rx-p" aria-label="ورقة الأسئلة"><header><div>منصة ${RXPH?'الفيزياء':'بايوڤيرس'}<br>الدراسة: الإعدادية / العلمي<br><b>المادة: ${RXS}</b><br>اسم الطالب: ${nm?esc(nm):'................'}</div><span class="rx-lg" aria-hidden="true">${BR.SYM}</span><div>${esc(X.t)}<br><b>الوقت: ${K.w}</b><br>الرقم الامتحاني:<br><b class="num">${c||'................'}</b></div></header>
+  return `<article class="rx-p" aria-label="ورقة الأسئلة"><header><div>منصة ${RXPH?RXS:'بايوڤيرس'}<br>الدراسة: الإعدادية / العلمي<br><b>المادة: ${RXS}</b><br>اسم الطالب: ${nm?esc(nm):'................'}</div><span class="rx-lg" aria-hidden="true">${BR.SYM}</span><div>${esc(X.t)}<br><b>الوقت: ${K.w}</b><br>الرقم الامتحاني:<br><b class="num">${c||'................'}</b></div></header>
   <p class="rx-n"><b>ملاحظة:</b> أجب عن ${K.a===5?'خمسة أسئلة':'سؤالين'} فقط، ولكل سؤال ${rxAr(20)} درجة.</p>
   ${X.p.map((q,i)=>`<section class="rx-q${X.dn[i]?' ok':''}" id="rx-${i}"><button class="rx-t" data-act="rx-dn" data-v="${i}" aria-pressed="${!!X.dn[i]}" aria-label="جاوبت السؤال ${RXN[i+1]}"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 18c4 3 7 7 9 11C18 18 26 8 37 3" pathLength="1"/></svg></button>${q.map((b,j)=>rxBranch(b,i,j)).join('')}</section>`).join('')}
   <footer>انتهت الأسئلة، نتمنى إلك التوفيق<small>ورقة تدريب من بايوڤيرس، مو ورقة رسمية</small></footer></article>`}
@@ -7499,7 +7500,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act^="rx-"
 /* ===== القائمة: كل شي بالمنصة، بنفس أسلوب منصة Bandly =====
    Owner, 25 Dec 2026: "like Bandly's, and divided". The last button of the bottom bar slides a sheet up: a small heading for each group, then squares with an icon and a name.
    On a wide screen the same groups stand in a side panel. #menu / #tools show them as a page (old links). A new page gets a square in MENU(). */
-const MNP=SUBJ==='phys';
+const MNP=SUBJ!=='bio';
 const MENU=()=>{const U=window.BVG;return [
  ['تعلّم',[['lessons','book','الدروس'],MNP?['laws','link','كل القوانين']:['draw','pen','الرسومات'],['labs','flask','المختبر'],['bq','book','أسئلة الكتاب'],['album','cards','البطاقات'],['snap','cam','صوّر سؤالك']]],
  ['الوزاري والامتحانات',[['real','test','قاعة الامتحان'],['bank','doc','بنك الوزاريات'],['exam','bolt','الامتحان الذكي'],['prep','pen','امتحان المدرسة'],['gen','link',MNP?'مسائل ما تخلص':'مسائل الوراثة'],['night','moon','ليلة الامتحان']]],
@@ -8141,7 +8142,7 @@ function vLogin(err){
   shell(`<div class="ld">
   <header class="ld-hero${inApp&&!isAndroid?' tall':''}">${BR.img('gate',{live:1,eager:1,sizes:'100vw'})}
     <div class="ld-bar"><span role="img" aria-label="بايوڤيرس">${BR.WM}</span><a href="developer/">المطوّر</a></div>
-    <div class="ld-tx"><nav class="sbj" aria-label="المادة"><a class="on" aria-current="true" href="./">الأحياء</a><a href="physics/">الفيزياء</a></nav><h1>أحياء السادس بربع ساعة باليوم</h1>
+    <div class="ld-tx"><nav class="sbj" aria-label="المادة"><a class="on" aria-current="true" href="./">الأحياء</a><a href="physics/">الفيزياء</a><a href="chemistry/">الكيمياء</a></nav><h1>أحياء السادس بربع ساعة باليوم</h1>
       <p class="ld-lead">كل يوم ثلاث أشياء: درس قصير، 5 أسئلة وزاري، وفعالية تتبدل. لحد ما تعرف كل سؤال يتكرر.</p>
       ${ctaIn('')}${err?`<p class="g-err" role="alert">${E(err)}</p>`:''}
       <p class="ld-free">أول ثلاث أيام مفتوحة بالكامل ومجاناً. <button class="g-link ld-try" data-g="fq-go">أو جرّب 3 أسئلة بدون تسجيل</button></p></div></header>
@@ -8163,7 +8164,7 @@ function vLogin(err){
     <figure class="g-q" aria-live="polite"><figcaption><span class="tg" id="g-qk">${E(q[0])}</span><span id="g-qn">إجا بالوزاري ${q[2]} مرات</span></figcaption><blockquote id="g-qt">${E(q[1])}</blockquote><div class="g-dots">${TEASE.map((_,i)=>`<i class="${i===qi%TEASE.length?'on':''}"></i>`).join('')}</div></figure>
     <p class="ld-sub">جوابه داخل المنصة. بيها ${NUM.q} سؤال من ${NUM.ex} نموذج وزاري، كلها بأجوبتها، ومرتبة حسب التكرار والسنة والفصل.</p></section>
 
-  <section class="ld-s ld-price"><div class="ld-h"><h2>جرّبها ثلاث أيام، وبعدها قرّر</h2><p>تدخل بحساب Google وكل شي مفتوح إلك ثلاث أيام، بدون دفع وبدون بطاقة. والاشتراك واحد، يفتحلك الأحياء والفيزياء سوة.</p></div>
+  <section class="ld-s ld-price"><div class="ld-h"><h2>جرّبها ثلاث أيام، وبعدها قرّر</h2><p>تدخل بحساب Google وكل شي مفتوح إلك ثلاث أيام، بدون دفع وبدون بطاقة. والاشتراك واحد، يفتحلك الأحياء والفيزياء والكيمياء سوة.</p></div>
     <div class="ld-pl">${PLANS.map(p=>`<div class="${p.best?'on':''}"><span>${p.name}</span><b class="num">${p.price}</b><small>${p.per}</small></div>`).join('')}</div>
     <p class="ld-sub">الدفع بزين كاش أو سوبر كي.</p>${ctaIn('2')}</section>
 
