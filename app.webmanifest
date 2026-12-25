@@ -1,0 +1,1 @@
+{"name": "بايوڤيرس", "short_name": "بايوڤيرس", "lang": "ar", "dir": "rtl", "start_url": "./", "scope": "./", "display": "minimal-ui", "background_color": "#F4F2F7", "theme_color": "#F4F2F7", "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png"}]}

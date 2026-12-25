@@ -18,6 +18,7 @@
 <meta name="theme-color" content="#090A10" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="manifest" href="app.webmanifest">
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
 <link rel="preload" href="assets/fonts/alexandria-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -2246,6 +2247,58 @@ html.gf-on,html.gf-on body{overflow:hidden}
 .ld-tx .sbj a{color:#D5D9E8}.ld-tx .sbj a.on{background:#fff;color:#14172A}
 .sbj a{grid-auto-flow:column;justify-content:center;gap:8px}.sbj i{padding:1px 8px;border-radius:999px;background:#FFC94A;color:#2B1E00;font:700 .8125rem/1.6 var(--f-b)}
 
+/* ---- mid-year: countdown strip, first minute, plan ---- */
+.md-s{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:12px;padding:14px 18px;border-radius:28px;background:#FFC94A;color:#2A1B00;transition:transform .15s var(--out)}
+.md-s:active{transform:scale(.985)}
+.md-s>.num{font:800 2.5rem/1 var(--f-d);min-width:1.6em;text-align:center}
+.md-s span>b{display:block;font:700 1.125rem/1.5 var(--f-d)}
+.md-s small{display:block;margin-top:6px;font-size:.9688rem;line-height:1.55;color:#4A3300}
+.md-s>svg{width:20px;height:20px}
+.md-s .hr-b{background:rgba(42,27,0,.16)}.md-s .hr-b i{background:#2A1B00}
+.md-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:8px;padding:22px;border-radius:34px;background:#FFC94A;color:#2A1B00}
+.md-h>.num{font:800 clamp(3.75rem,19vw,5.5rem)/1 var(--f-d)}
+.md-h h1{font:800 1.5rem/1.4 var(--f-d)}
+.md-h p{margin-top:4px;color:#4A3300;line-height:1.6}
+.md-t{display:grid;gap:12px;margin-top:12px;padding:22px;border-radius:34px;background:var(--solid);box-shadow:var(--sh)}
+.md-t h2{font:800 1.375rem/1.4 var(--f-d)}
+.md-t p{color:var(--mut)}
+.md-t .btn{min-height:56px;font-size:1.0625rem}
+.md-t small{color:var(--mut);font-size:.9375rem}
+.md-w{display:grid;grid-template-columns:repeat(auto-fill,minmax(24px,1fr));gap:6px;margin-top:6px}
+.md-w i{aspect-ratio:1;border-radius:8px;background:var(--glass2)}
+.md-w .off{background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
+.md-w .y{background:#1FA864}
+.md-w .now{background:none;box-shadow:inset 0 0 0 3px #FFC94A}
+.md-n{background:var(--ac);color:var(--ink)}.md-n .num{font:800 1.375rem/1 var(--f-d)}
+.md-c{margin-top:12px;border-radius:26px;background:var(--glass)}
+.md-c summary{padding:16px 18px;cursor:pointer;font-weight:600;line-height:1.7}
+.md-cc,.md-rc{display:flex;flex-wrap:wrap;gap:8px}
+.md-cc{padding:0 16px 18px}
+.md-cc button,.md-rc button{min-height:48px;padding:8px 18px;border:0;border-radius:99px;background:var(--glass2);color:var(--fg);font:600 1rem/1.5 var(--f-b);cursor:pointer;transition:transform .14s var(--out)}
+.md-cc button:active,.md-rc button:active{transform:scale(.97)}
+.md-cc [aria-pressed=true],.md-rc [aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.md-r{display:grid;gap:14px;margin-top:20px;padding:20px 22px;border-radius:30px;background:var(--glass)}
+.md-r>b{font:700 1.1875rem/1.5 var(--f-d)}
+.md-rc button{flex:1 1 0;padding:8px 6px;white-space:nowrap}
+.md-r .md-rc button{background:var(--solid)}.md-r .md-rc [aria-pressed=true]{background:var(--fg)}
+.md-i{display:flex;gap:10px;align-items:center;min-height:48px;padding:0;border:0;background:none;color:var(--fg);font:600 1rem/1.6 var(--f-b);text-align:start;cursor:pointer}
+.md-i svg{width:22px;height:22px}
+.fst-k{margin:4px 2px 14px;font:700 1.25rem/1.6 var(--f-d);text-wrap:balance}
+.fst{display:grid;gap:14px;padding-top:8px}
+.fst h1{font:800 clamp(1.875rem,9vw,2.5rem)/1.35 var(--f-d);text-wrap:balance}
+.fst p{line-height:1.85;font-size:1.0625rem}
+.fst-p{font-weight:600}
+.md-d{display:flex;flex-wrap:wrap;gap:6px}
+.md-d i{width:14px;height:14px;border-radius:50%;background:var(--glass2);box-shadow:inset 0 0 0 1px var(--line)}
+.md-d .y{background:#1FA864;box-shadow:none}.md-d .n{background:#E5476A;box-shadow:none}
+.fst-go{width:100%;min-height:60px;margin-top:16px;font-size:1.125rem}
+.fst-n{margin-top:36px}
+.fst-n h2{font:700 1.1875rem/1.5 var(--f-d)}
+.fst-n ul{list-style:none;margin:12px 0 0;padding:0}
+.fst-n li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);line-height:1.6}
+.fst-n li>b{font:800 1.75rem/1 var(--f-d)}
+.fst-n li svg{width:28px;height:28px}
+
 /* ===== قراءة الدرس ===== */
 .rd [data-c]{--cd:#1F5FE0}.rd [data-c="2"]{--cd:#B81F54}.rd [data-c="3"]{--cd:#117A48}.rd [data-c="4"]{--cd:#A4480A}.rd [data-c="5"]{--cd:#5E3BD0}
 .rdm .top,.rdm .dock{display:none}
@@ -2572,6 +2625,7 @@ const el=(html)=>{const t=document.createElement('template');t.innerHTML=html.tr
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const IC={
+  plus:'<path d="M12 5v14M5 12h14"/>',
  home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',cup:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5.500H3.500C3.500 9 5 10.500 7.500 11M17 5.500h3.500c0 3.500-1.500 5-4 5.500M12 14v4M8 21h8M9.500 18h5"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
  flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 15h9"/>',doc:'<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/>',
  cards:'<rect x="4" y="6" width="12" height="15" rx="2"/><path d="M8 3h10a2 2 0 012 2v13"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
@@ -6950,15 +7004,15 @@ function obStep1(){obClose();
     <button class="btn" data-act="ob-ch" data-v="0">بعدنا ما بدينا</button></div></div>`);
   document.body.appendChild(m)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act="ob-ch"]');if(!t)return;const n=+t.dataset.v;
-  S.obCh=n||1;S.scope=n?{mode:'upto',upto:CHS[n-1].lessons[CHS[n-1].lessons.length-1].id}:{mode:'upto',upto:CHS[0].lessons[CHS[0].lessons.length-1].id};scopeApply();S.ob=1;save();if(window.BVG&&BVG.track)BVG.track('ob');obClose();route(true);setTimeout(()=>{if(!$('.gf'))coach()},250)});
-addEventListener('hashchange',()=>obClose());
+  S.obCh=n||1;S.scope=n?{mode:'upto',upto:CHS[n-1].lessons[CHS[n-1].lessons.length-1].id}:{mode:'upto',upto:CHS[0].lessons[CHS[0].lessons.length-1].id};scopeApply();S.ob=1;save();if(window.BVG&&BVG.track)BVG.track('ob');obClose();if(S.fm)route(true);else if(location.hash==='#start')route();else location.hash='#start'});
+addEventListener('hashchange',()=>{obClose();if(!S.ob)setTimeout(obMaybe,350)}); // a shared link may open another page first
 
 /* ===== خطة اليوم (ثلاث نقاط الڤ) + جولة قصيرة على الشاشة نفسها ===== */
 const dKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function dpState(){const k=dKey();if(!S.dp||S.dp.d!==k){S.dp={d:k,t:{}};save()}
   const nx=dpState.nx=(Object.keys(S.done).length?nextLesson:startLesson)(),t0=new Date();t0.setHours(0,0,0,0);
   return [[Object.values(S.done).some(v=>v>=t0.getTime()),nx?'#'+nx.id:'#lessons','درس اليوم',nx?esc(nx.title):'خلصت الدروس'],
-   [!!S.dp.t.five,'#five','5 أسئلة وزاري','من الأسئلة اللي تتكرر'],
+   [!!S.dp.t.five,'#five',midN()+' أسئلة وزاري','من الأسئلة اللي تتكرر'],
    [!!(S.ev&&S.ev[dn()]),'#event','فعالية اليوم','«'+evT().name+'»، دقيقتين بس']]}
 /* the tour points at the real things on the page instead of describing them on ten slides */
 const COACH=[['.hm-1','هنا درسك','كل يوم درس قصير، من المكان اللي وصلتله.'],['.hm-2','هنا أسئلة الوزاري','خمسة بس كل يوم، من اللي يتكررون. تفكر، وبعدها تشوف الجواب.'],['.hm-3','هنا فعالية اليوم','لعبة قصيرة تتبدل كل يوم.'],['dock','وهنا باقي المنصة','الدروس، الوزاري، المختبر، والمسابقات اللي الأول بيها ياخذ اشتراك 3 أشهر.']];
@@ -7041,15 +7095,15 @@ function vHome(){
   const dots=BR.SYM.replace('class="sym"','class="sym plan"').replace(/class="d(\d)"/g,(x,i)=>`class="d${i}${T[i-1][0]?' lit':''}"`);
   const L=nx||LESSONS.get(LORDER[0]);
   app.innerHTML=`${subjTabs()}<header class="hm-top"><div><h1>${n===3?`عاشت إيدك${first?' '+esc(first):''}`:first?`هلا ${esc(first)}`:'هلا بيك'}</h1><p>${n===3?`خلصت شغل اليوم. باچر فعاليتك «${evT(1).name}».`:n===2?'باقيلك وحدة بس، وتخلص اليوم.':n?'باقيلك ثنتين، وتخلص اليوم.':'ثلاث أشياء اليوم، بحدود ربع ساعة.'}</p>${n===3?`<button class="btn sm" data-act="remind">${ic('clock')} ذكّرني كل يوم</button>`:''}</div>${dots}</header>
-  <div id="cp-w"></div>${window.BVG&&BVG.nudge?BVG.nudge():''}${window.BVCFG&&BVCFG.text?`<p class="ann">${ic('chat')} ${esc(BVCFG.text)}</p>`:''}
+  ${midStrip()}<div id="cp-w"></div>${window.BVG&&BVG.nudge?BVG.nudge():''}${window.BVCFG&&BVCFG.text?`<p class="ann">${ic('chat')} ${esc(BVCFG.text)}</p>`:''}
   <section class="hpn" aria-label="شغل اليوم">
     <a class="hm-1 dk" href="#${L.id}" data-c="${L.C.n}">${BR.img('ch'+L.C.n,{live:1,eager:1,sizes:'(min-width:900px) 620px, 100vw'})}<span class="tx"><small>${T[0][0]?'خلصت درس اليوم. إذا تريد تزيد:':(S.rdp||{})[L.id]?'كمّل من وين وگفت':'درس اليوم'}</small><b>${esc(L.title)}</b><span class="btn">${ic('play')} ${T[0][0]?'الدرس الجاي':(S.rdp||{})[L.id]?'كمّل الدرس':'ابدأ الدرس'}</span></span></a>
-    <a class="hr hm-2" href="#five"><span class="hr-t t2">${ic('doc')}</span><span><b>5 أسئلة وزاري</b><small>${T[1][0]?'خلصتهن. تگدر تزيد خمسة':'من الأسئلة اللي تتكرر'}</small></span>${T[1][0]?okTick:ic('left')}</a>
+    <a class="hr hm-2" href="#five"><span class="hr-t t2">${ic('doc')}</span><span><b>${midN()} أسئلة وزاري</b><small>${T[1][0]?'خلصتهن. تگدر تزيد':'من الأسئلة اللي تتكرر'}</small></span>${T[1][0]?okTick:ic('left')}</a>
     <a class="hr hm-3" href="#event"><span class="hr-t e-${e.c}">${e.a}</span><span><b>${e.name}</b><small>${m?`نتيجتك ${m.s} من ${m.n}`:'فعالية اليوم، تنتهي بعد '+evLeft()}</small></span>${m?okTick:ic('left')}</a>
   </section>
   ${cpBanner()}
-  <section class="hpn">
-    <a class="hr" href="#bank"><span class="hr-t t3">${ic('target')}</span><span><b>${kn?`تعرف ${kn} من ${REPG.length} سؤال يتكرر`:`${REPG.length} سؤال يتكرر بالوزاري`}</b><i class="hr-b" role="img" aria-label="${kn} من ${REPG.length}"><i style="width:${Math.max(kn?3:0,kn/REPG.length*100)}%"></i></i><small>${kn?'هدفك تعرفهن كلهن قبل الامتحان':'هدفك تعرف أجوبتهن كلهن'}</small></span>${ic('left')}</a>
+  <section class="hpn">${midOn()?'':`
+    <a class="hr" href="#bank"><span class="hr-t t3">${ic('target')}</span><span><b>${kn?`تعرف ${kn} من ${REPG.length} سؤال يتكرر`:`${REPG.length} سؤال يتكرر بالوزاري`}</b><i class="hr-b" role="img" aria-label="${kn} من ${REPG.length}"><i style="width:${Math.max(kn?3:0,kn/REPG.length*100)}%"></i></i><small>${kn?'هدفك تعرفهن كلهن قبل الامتحان':'هدفك تعرف أجوبتهن كلهن'}</small></span>${ic('left')}</a>`}
     <a class="hr" href="#prep"><span class="hr-t t4">${ic('pen')}</span><span><b>عندك امتحان بالمدرسة؟</b><small>اختار الفصل وأجهّزك إله</small></span>${ic('left')}</a>
   </section>
   <nav class="hf"><a href="#guide">شلون أستعمل المنصة؟</a><a href="#tools">كل الأدوات</a><a href="developer/">المطوّر: مؤمن العبيدي</a></nav>
@@ -7108,24 +7162,24 @@ function remind(){const u=(window.BVG&&BVG.site)||location.href.split('#')[0];
 /* ---------- five repeated questions, one at a time ---------- */
 let FV=null;
 const fvOk=g=>g&&ANS.has(g.k)&&g.ty!=='draw'&&g.ty!=='mcq';
-function fvPick(n,ch){const due=srsDue().map(k=>GROUPS.get(k)).filter(g=>fvOk(g)&&(!ch||g.ch===ch)).slice(0,ch?n:Math.ceil(n*.6)),
-    rest=REPG.filter(g=>fvOk(g)&&!due.includes(g)&&S.kn[g.k]!==1&&!S.srs[g.k]&&(ch?g.ch===ch:gInScope(g)&&evChs().includes(g.ch))),
-    more=REPG.filter(g=>fvOk(g)&&!due.includes(g)&&!rest.includes(g)&&(ch?g.ch===ch:evChs().includes(g.ch)));
+function fvPick(n,ch){const due=srsDue().map(k=>GROUPS.get(k)).filter(g=>fvOk(g)&&(!ch||g.ch===ch)).slice(0,ch?n:n-midNew(n)),
+    rest=REPG.filter(g=>fvOk(g)&&!due.includes(g)&&S.kn[g.k]!==1&&!S.srs[g.k]&&(ch?g.ch===ch:midIn(g))),
+    more=REPG.filter(g=>fvOk(g)&&!due.includes(g)&&!rest.includes(g)&&(ch?g.ch===ch:midIn(g)));
   return [...due,...rest,...shuffle(more)].slice(0,n).map(g=>g.k)}
 function vFive(ch){setAc(ch||0);app.className='wrap narrow';
-  if(!FV||FV.ch!==(ch||0)||FV.end)FV={ch:ch||0,q:fvPick(ch?10:5,ch),i:0,r:[]};
+  if(!FV||FV.ch!==(ch||0)||FV.end)FV={ch:ch||0,q:fvPick(ch?10:midN(),ch),i:0,r:[]};
   if(!FV.q.length){app.innerHTML=`<div class="fin"><b>ماكو أسئلة متكررة بهذا الفصل</b><a class="btn" href="#bank">بنك الوزاريات</a></div>`;return}
   fvStep()}
 function fvStep(){const g=GROUPS.get(FV.q[FV.i]),yrs=[...new Set(g.occ.map(o=>o.e.short))];
-  app.innerHTML=`<div class="fv-b"><a class="evp-x" href="${FV.ch?'#prep-'+FV.ch:'#home'}" aria-label="اطلع">${ic('x')}</a><span class="evp-s">${FV.q.map((_,i)=>`<i class="${i<FV.i?(FV.r[i]?'y':'n'):i===FV.i?'c':''}"></i>`).join('')}</span></div>
+  app.innerHTML=`${FV.first?`<p class="fst-k">${FV.i?`السؤال ${['','الثاني','الثالث'][FV.i]}`:'3 أسئلة إجت بالوزاري. شوف شگد تعرف منها'}</p>`:''}<div class="fv-b"><a class="evp-x" href="${FV.ch?'#prep-'+FV.ch:'#home'}" aria-label="اطلع">${ic('x')}</a><span class="evp-s">${FV.q.map((_,i)=>`<i class="${i<FV.i?(FV.r[i]?'y':'n'):i===FV.i?'c':''}"></i>`).join('')}</span></div>
   <section class="fv" data-k="${esc(g.k)}"><div class="fv-x"><b>تكرر <span class="num">${g.occ.length}</span> ${g.occ.length<11?'مرات':'مرة'}</b><small>${yrs.join('، ')}</small></div><p class="fv-t">${TYPES[g.ty]}</p><h1>${fmt(g.x.replace('↔','و'))}</h1>
     <div class="fv-w"><p>جاوب بقلبك أول، وبعدها شوف الجواب.</p><button class="btn pri" data-act="fv-show">${ic('eye')} شوف الجواب</button></div>
     <div class="fv-a" hidden><div class="fv-h">${ANS.get(g.k).html}</div><p>چنت تعرفه؟</p><div class="fv-yn"><button class="y" data-act="fv-r" data-v="1">${ic('check')} إي، أعرفه</button><button class="n" data-act="fv-r" data-v="0">${ic('x')} لا، ما أعرفه</button></div></div></section>`}
-function fvRate(v){const k=FV.q[FV.i],first=S.kn[k]===undefined;S.kn[k]=v;srsMark(k,v);if(v&&first)gain(3,'سؤال وزاري');sfx(v?'ok':'no');FV.r[FV.i]=v;FV.i++;save();window.scrollTo(0,0);
+function fvRate(v){const k=FV.q[FV.i],first=S.kn[k]===undefined;S.kn[k]=v;srsMark(k,v);if(v&&first&&!FV.first)gain(3,'سؤال وزاري');sfx(v?'ok':'no');FV.r[FV.i]=v;FV.i++;save();window.scrollTo(0,0);
   if(FV.i<FV.q.length){fvStep();return}
-  FV.end=1;if(!S.dp||S.dp.d!==dKey())S.dp={d:dKey(),t:{}};S.dp.t.five=1;if(FV.ch)prepTick(FV.ch,'rep');save();paintTop();const y=FV.r.filter(Boolean).length,T=dpState(),todo=T.find(x=>!x[0]);
-  app.innerHTML=`<section class="fin fv-e"><b>تعرف <span class="num">${y}</span> من <span class="num">${FV.q.length}</span></b><span class="mut">${y<FV.q.length?'اللي ما عرفته يرجعلك باچر لحد ما يثبت ببالك.':'كلهن تعرفهن. نرجعلك بيهن بعد 3 أيام حتى نتأكد.'}</span><p class="fv-g">صرت تعرف <b class="num">${repKnown()}</b> من <b class="num">${REPG.length}</b> سؤال يتكرر</p>
-    <div class="row">${FV.ch?`<a class="btn pri" href="#prep-${FV.ch}">ارجع لخطة الامتحان</a>`:todo?`<a class="btn pri" href="${todo[1]}">${ic('play')} ${todo[2]}</a>`:'<a class="btn pri" href="#home">الرئيسية</a>'}<button class="btn" data-act="fv-more">${FV.ch?'عشرة':'خمسة'} غيرهن</button></div></section>`;sfx('done')}
+  FV.end=1;if(!S.dp||S.dp.d!==dKey())S.dp={d:dKey(),t:{}};S.dp.t.five=1;if(FV.ch)prepTick(FV.ch,'rep');if(FV.first){paintTop();return firstEnd()}midLog();save();paintTop();const y=FV.r.filter(Boolean).length,T=dpState(),todo=T.find(x=>!x[0]);
+  app.innerHTML=`<section class="fin fv-e"><b>تعرف <span class="num">${y}</span> من <span class="num">${FV.q.length}</span></b><span class="mut">${y<FV.q.length?'اللي ما عرفته يرجعلك باچر لحد ما يثبت ببالك.':'كلهن تعرفهن. نرجعلك بيهن بعد 3 أيام حتى نتأكد.'}</span><p class="fv-g">صرت تعرف <b class="num">${repKnown()}</b> من <b class="num">${REPG.length}</b> سؤال يتكرر${midOn()?`، وباقي <b class="num">${midDays(midLeft())}</b> على نصف السنة`:''}</p>
+    <div class="row">${FV.ch?`<a class="btn pri" href="#prep-${FV.ch}">ارجع لخطة الامتحان</a>`:todo?`<a class="btn pri" href="${todo[1]}">${ic('play')} ${todo[2]}</a>`:'<a class="btn pri" href="#home">الرئيسية</a>'}<button class="btn" data-act="fv-more">${FV.ch?'عشرة':midN()} غيرهن</button></div></section>`;sfx('done')}
 
 /* ---------- school exam: four steps for one chapter ---------- */
 const prepS=n=>{if(!S.prep||S.prep.ch!==n)S.prep={ch:n,t:{}};return S.prep.t};
@@ -7169,6 +7223,83 @@ document.addEventListener('click',e=>{const x=e.target.closest('[data-xp]');if(x
   else if(a==='remind')remind();else if(a==='fv-show'){const s=t.closest('.fv');$('.fv-w',s).hidden=true;$('.fv-a',s).hidden=false}else if(a==='fv-r')fvRate(+t.dataset.v);else if(a==='fv-more'){FV=null;route()}
   else if(a==='hn'){S.hn=S.hn||{};S.hn[t.dataset.v]=1;save();t.closest('.hn-b').remove()}
   else if(a==='coach'){location.hash='#home';setTimeout(()=>coach(),500)}});
+
+/* ===== نصف السنة: أول دقيقة، خطة لحد الامتحان، وتذكير =====
+   Why (admin funnel, 25 Dec 2026): 138 came in, 83 opened a lesson, 17 finished one, 17 came back on another day.
+   So the first visit is now three repeated ministry questions (one minute), then the size of what is left, then a date. */
+const MIDD=()=>(window.BVCFG&&BVCFG.midDate)||'2027-01-27'; // the ministry's start of the secondary mid-year exams
+const midLeft=()=>{const n=new Date();n.setHours(0,0,0,0);return Math.round((new Date(MIDD()+'T00:00:00')-n)/864e5)};
+const midOn=()=>midLeft()>0;
+const midDay=(x,w)=>new Intl.DateTimeFormat('ar-IQ-u-nu-latn',Object.assign({day:'numeric',month:'long'},w||{})).format(x);
+const midDays=n=>n===1?'يوم واحد':n===2?'يومين':n<11?n+' أيام':n+' يوم';
+const midQs=n=>n===1?'سؤال واحد':n===2?'سؤالين':n<11?n+' أسئلة':n+' سؤال';
+const midChs=()=>S.mid&&S.mid.ch&&S.mid.ch.length?S.mid.ch:evChs();
+/* a list chosen in the plan wins over «وين واصل» */
+const midIn=g=>S.mid&&S.mid.ch&&S.mid.ch.length?S.mid.ch.includes(g.ch):gInScope(g)&&evChs().includes(g.ch);
+const midAll=()=>REPG.filter(g=>fvOk(g)&&midIn(g));
+const midNew=n=>n-Math.floor(n*.4);             // how many of the day's questions are new; the rest are ones he missed before
+function midState(){const Q=midAll(),known=Q.filter(g=>S.kn[g.k]===1).length,left=Q.filter(g=>S.kn[g.k]===undefined).length,use=Math.max(1,midLeft()-2);let n=5;if(midOn())while(n<7&&midNew(n)*use<left)n++; // seven at most: a short day that gets finished beats a long one that does not
+  const need=Math.ceil(left/midNew(n)),end=new Date();end.setDate(end.getDate()+Math.max(0,need-(midDone()?0:1)));
+  return {Q,known,left,n,need,end,fits:need<=use}}
+const midDone=()=>!!(S.dp&&S.dp.d===dKey()&&S.dp.t.five);
+const midN=()=>midState().n;
+function midLog(){if(!midOn())return;S.mid=S.mid||{d0:dn(),log:{}};S.mid.log=S.mid.log||{};S.mid.log[dn()]=1}
+const midDots=Q=>`<span class="md-d" aria-hidden="true">${Q.map(g=>`<i class="${S.kn[g.k]===1?'y':S.kn[g.k]===0?'n':''}"></i>`).join('')}</span>`;
+function midSay(m){if(!m.Q.length)return '';if(!m.left)return 'مريت عليهن كلهن. هسه نرجعلك باللي ما عرفته، لحد ما يثبت.';
+  if(!midOn())return `${m.n} باليوم، وتمر عليهن كلهن بـ${midDays(m.need)}.`;
+  return m.fits?`${m.n} باليوم، وتمر عليهن كلهن لحد ${midDay(m.end)}، قبل الامتحان بـ${midDays(Math.max(1,midLeft()-Math.round((new Date(m.end).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5)))}.`:`${m.n} باليوم، ونبدي وياك بالأكثر تكراراً.`}
+
+/* ---------- home: one line that says how long is left ---------- */
+function midStrip(){if(!midOn())return '';const m=midState(),d=midLeft();
+  return `<a class="md-s" href="#mid"><b class="num">${d}</b><span><b>${d===1?'باچر نصف السنة':d===2?'يومين على نصف السنة':(d<11?'أيام':'يوم')+' على نصف السنة'}</b><i class="hr-b" role="img" aria-label="${m.known} من ${m.Q.length}"><i style="width:${m.Q.length?Math.max(m.known?3:0,m.known/m.Q.length*100):0}%"></i></i><small>${m.known?`تعرف ${m.known} من ${m.Q.length} سؤال يتكرر بفصولك`:`${midQs(m.Q.length)} يتكرر بفصولك. شوف خطتك`}</small></span>${ic('left')}</a>`}
+
+/* ---------- the first minute ---------- */
+function firstPick(){const len=g=>hmTxt(g.x).length,al=g=>stripTags(ANS.get(g.k).html).replace(/\s+/g,' ').trim().length,A=midAll().filter(g=>!/^(calc|prove|act|cmp|draw|mcq|fill)$/.test(g.ty)&&!/<table|<svg|<img/.test(ANS.get(g.k).html)),
+    by=(a,b)=>((a.ch===S.obCh?0:1)-(b.ch===S.obCh?0:1))||b.occ.length-a.occ.length;
+  for(const [q,a] of [[80,170],[110,260],[400,2e3]]){const P=A.filter(g=>len(g)<=q&&al(g)<=a).sort(by);if(P.length>=3)return P.slice(0,3).map(g=>g.k)}
+  return midAll().slice(0,3).map(g=>g.k)}
+function vStart(){setAc(0);app.className='wrap narrow';
+  if(S.fm){location.replace('#mid');return}
+  if(!S.ob&&!scopeOn()){app.innerHTML='';obStep1();return}
+  if(!FV||!FV.first||FV.end)FV={first:1,ch:0,q:firstPick(),i:0,r:[]};
+  if(FV.q.length<3){S.fm=1;save();location.replace('#home');return}
+  fvStep()}
+function firstEnd(){const y=FV.r.filter(Boolean).length,m=midState();S.fm=1;S.tour2=1;midLog();save();
+  const P=[[LESSONS.size,'درس قصير من الكتاب'],[GROUPS.size,'سؤال وزاري ويا جوابه'],[Object.keys(LABS).length,'تجربة تشتغل بإيدك']];
+  app.innerHTML=`<section class="fst"><h1>${y===3?'تعرفهن الثلاثة، عاشت إيدك':y?`تعرف <span class="num">${y}</span> من <span class="num">3</span>`:'ولا يهمك، هسه عرفت شنو يجي'}</h1>
+    <p>بالفصول اللي وصلتلها أكو <b>${midQs(m.Q.length)}</b> تكرر بالوزاري. كل نقطة سؤال:</p>${midDots(m.Q)}
+    <p class="fst-p">${midSay(m)}</p></section>
+  ${midRemind()}
+  <a class="btn pri fst-go" href="#${midOn()?'mid':'home'}">${ic('play')} ${midOn()?'شوف خطتي لنصف السنة':'ادخل المنصة'}</a>
+  <section class="fst-n"><h2>وهاي المنصة، كلها مفتوحة إلك</h2><ul>${P.map(([n,t])=>`<li><b class="num">${n}</b><span>${t}</span></li>`).join('')}<li><b>${ic('cup')}</b><span>مسابقة كل أسبوع، والأول ياخذ 3 أشهر</span></li></ul></section>`;sfx('done');if(y===3)confettiFx(90)}
+
+/* ---------- a reminder at a time the student picks ---------- */
+const RMD=[['16:00','4 العصر'],['20:00','8 المسا'],['22:00','10 الليل']];
+function midRemind(){return `<section class="md-r"><b>${S.rmd?'تذكيرك الساعة '+(RMD.find(x=>x[0]===S.rmd)||['',S.rmd])[1]:'شوكت نذكّرك كل يوم؟'}</b><div class="md-rc" role="group" aria-label="وقت التذكير">${RMD.map(([v,t])=>`<button data-act="rmd" data-v="${v}" aria-pressed="${S.rmd===v}">${t}</button>`).join('')}</div>${window.BVI?`<button class="md-i" data-act="inst">${ic('plus')} خلي أيقونة المنصة على شاشة موبايلك</button>`:''}</section>`}
+function remindAt(t){const u=((window.BVG&&BVG.site)||location.href).split(/[?#]/)[0]+'?go=five',sub=SUBJ==='phys'?'فيزياء':'أحياء',[h,mi]=t.split(':').map(Number),d=new Date(),p=x=>String(x).padStart(2,'0');
+  if(d.getHours()*60+d.getMinutes()>=h*60+mi)d.setDate(d.getDate()+1);const k=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate()),a=k+'T'+p(h)+p(mi)+'00',z=k+'T'+p(h)+p(mi+10)+'00',rule='FREQ=DAILY'+(midOn()?';UNTIL='+MIDD().replace(/-/g,'')+'T000000Z':''),name=`${sub}: أسئلة الوزاري مال اليوم`,desc='خمس دقايق وتخلصهن:';
+  if(/iPhone|iPad|Macintosh/.test(navigator.userAgent)){const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BioVerse//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:bioverse-'+SUBJ+'-'+Date.now()+'@bioverse','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+a,'DTEND:'+z,'RRULE:'+rule,'SUMMARY:'+name,'DESCRIPTION:'+desc+'\\n'+u,'URL:'+u,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+name,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const l=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),x=document.createElement('a');x.href=l;x.download='bioverse.ics';document.body.appendChild(x);x.click();setTimeout(()=>{URL.revokeObjectURL(l);x.remove()},2000);toast('افتح الملف واضغط «إضافة»، والتقويم يذكّرك كل يوم')}
+  else{window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(name)+'&dates='+a+'/'+z+'&ctz=Asia/Baghdad&recur='+encodeURIComponent('RRULE:'+rule)+'&details='+encodeURIComponent(desc+'\n'+u),'_blank','noopener');toast('اضغط «حفظ» بالتقويم، ويذكّرك كل يوم')}
+  S.rmd=t;save();const o=$('.md-r');if(o)o.outerHTML=midRemind()}
+
+/* ---------- the plan ---------- */
+function vMid(){setAc(0);app.className='wrap narrow';if(!midOn()){location.replace('#home');return}
+  if(!S.mid){S.mid={d0:dn(),log:{}};save()}
+  const m=midState(),d=midLeft(),log=S.mid.log||{},t=dn(),d0=Math.max(S.mid.d0||t,t+d-45),done=midDone(),chs=midChs(),cnt=Object.keys(log).filter(k=>+k>=d0&&+k<=t).length;
+  const cells=[];for(let i=d0;i<t+d;i++)cells.push(`<i class="${log[i]?'y':i===t?'now':i<t?'off':''}"></i>`);
+  app.innerHTML=`<a class="back" href="#home">${ic('right')} الرئيسية</a>
+  <header class="md-h"><b class="num">${d}</b><div><h1>${d<11&&d>2?'أيام':'يوم'} على نصف السنة</h1><p>تبدي ${midDay(new Date(MIDD()+'T12:00:00'),{weekday:'long'})}</p></div></header>
+  <section class="md-t"><h2>شغل اليوم</h2><p>${done?'خلصته. باچر نكمل.':`${m.n} أسئلة وزارية، بحدود ${m.n} دقايق.`}</p><a class="btn ${done?'':'pri'}" href="#five">${done?`${ic('plus')} ${m.n} غيرهن`:`${ic('play')} يلا نبدي`}</a>
+    <span class="md-w" role="img" aria-label="درست ${midDays(cnt)}">${cells.join('')}</span><small>كل مربع يوم. ${cnt?`درست ${midDays(cnt)} لحد هسه.`:'خلص شغل اليوم ويتلون أول مربع.'}</small></section>
+  <section class="sec"><h2>الأسئلة اللي تتكرر</h2><p class="mut">تعرف <b class="num">${m.known}</b> من <b class="num">${m.Q.length}</b>. ${midSay(m)}</p>
+    <div class="hpn">${chs.map(n=>{const q=REPG.filter(g=>g.ch===n&&fvOk(g)),k=q.filter(g=>S.kn[g.k]===1).length;return `<a class="hr" href="#prep-${n}"><span class="hr-t md-n" data-c="${n}"><b class="num">${n}</b></span><span><b>${CHS[n-1].name}</b><i class="hr-b"><i style="width:${q.length?Math.max(k?3:0,k/q.length*100):0}%"></i></i><small>${q.length?`تعرف ${k} من ${q.length}`:'ماكو أسئلة متكررة'}</small></span>${ic('left')}</a>`}).join('')}</div>
+    <details class="md-c"><summary>شنو داخل بنصف السنة عدكم؟ غيّر الفصول</summary><div class="md-cc" role="group" aria-label="الفصول الداخلة">${CHS.map(C=>`<button data-act="mid-ch" data-v="${C.n}" aria-pressed="${chs.includes(C.n)}">${C.name}</button>`).join('')}</div></details></section>
+  ${midRemind()}`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
+  if(a==='rmd')remindAt(t.dataset.v);
+  else if(a==='inst'){const q=window.BVI;if(!q)return;window.BVI=null;q.prompt();const o=$('.md-r');if(o)o.outerHTML=midRemind()}
+  else if(a==='mid-ch'){const n=+t.dataset.v,c=new Set(midChs());c.has(n)?c.delete(n):c.add(n);if(!c.size){toast('خلي فصل واحد على الأقل');return}S.mid=S.mid||{d0:dn(),log:{}};S.mid.ch=[...c].sort((x,y)=>x-y);save();const y=scrollY;vMid();const o=$('.md-c');if(o)o.open=true;scrollTo(0,y)}});
 
 /* ===== القراءة: الدرس صفحات، كل صفحة فكرة وحدة =====
    The book's own words, unchanged. Only the setting changes: one idea on the screen, each kind of idea with its own look,
@@ -7548,6 +7679,8 @@ function route(keep){
   else if(/^prep-[1-5]$/.test(h))vPrep(+h.slice(5));
   else if(/^sum-[1-5]$/.test(h))vSum(+h.slice(4));
   else if(h==='guide')vGuide();
+  else if(h==='mid')vMid();
+  else if(h==='start')vStart();
   else if(h==='labs')vLabs();
   else if(h.startsWith('lab-'))vLab(h.slice(4));
   else if(h==='bank')vBank();
@@ -7743,12 +7876,16 @@ function vLoading(t){shell(`<div class="g-load">${WAIT}<p class="g-wait" role="s
 function vError(t){shell(`<div class="g-card">${MARK}<h1>ما گدرنا نوصل</h1><p class="g-sub">${E(t||'تأكد من الإنترنت وجرّب مرة ثانية.')}</p><button class="g-btn pri" data-g="retry">جرّب مرة ثانية</button></div>`,'solo')}
 
 let qi=0,qt=0;
+/* a link may name a page as ?go=bank: apps drop everything after # when they hand a link to Chrome */
+{const m=/[?&]go=([\w-]{1,40})(?:&|$)/.exec(location.search);if(m)history.replaceState(null,'',location.pathname+(location.hash||'#'+m[1]))}
+/* Android offers a home-screen icon once; the page asks for it at a better moment (mid.js) */
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.BVI=e});
 /* ---- the landing page every signed-out visitor sees ---- */
 const LCH=[["الخلية", "من شنو مصنوع جسمك؟ وشلون الخلية تاكل وتتنفس وتنقسم؟", 13], ["الأنسجة", "شلون الخلايا تتجمع وتصير خشب ولحاء وعضلة وعظم ودم؟", 11], ["التكاثر", "من الفايروس إلى الإنسان: شلون كل كائن يسوي نسخة منه؟", 20], ["التكوين الجنيني", "خلية وحدة شلون تصير جنين كامل بيه قلب ودماغ؟", 10], ["الوراثة", "ليش تشبه أهلك؟ وشلون تحل أي مسألة وراثية بخمس خطوات؟", 22]];
 const LLAB=[["mscope", "المجهر الضوئي"], ["cell3d", "الخلية المجسمة"], ["helix", "لولب DNA"], ["dfert", "الإخصاب المزدوج"], ["punnett", "مربع بونيت"], ["p-frog", "تكاثر الضفدع"], ["blood", "مختبر الدم"]];
 const NUM={"les": 76, "lab": 46, "sk": 45, "card": 327, "q": 810, "item": 1141, "ex": 23};
 function ctaIn(k){
-  if(inApp){const url=location.href.split('#')[0],ap=/Instagram/i.test(navigator.userAgent)?'إنستغرام':'التواصل';
+  if(inApp){const at=location.hash.slice(1),url=location.href.split(/[?#]/)[0]+(at?'?go='+at:''),ap=/Instagram/i.test(navigator.userAgent)?'إنستغرام':'التواصل';
     return `<div class="ld-cta">${isAndroid?`<a class="g-btn pri" href="intent://${url.replace(/^https?:\/\//,'')}#Intent;scheme=https;package=com.android.chrome;end">افتح بكروم وابدأ</a>`
       :`<div class="ld-open"><b>تطبيق ${ap} ما يسمح بالدخول من داخله. افتح الرابط بالمتصفح:</b><ol class="g-steps"><li>اضغط <b>⋯</b> بالزاوية فوق</li><li>اختار <b>فتح في المتصفح الخارجي</b></li></ol></div>`}
       <button class="g-btn" data-g="copy" data-v="${E(url)}">انسخ الرابط</button>
@@ -7832,10 +7969,11 @@ const PAYS=['زين كاش','سوبر كي'];
 const PAYL=c=>`<p class="${c}-pay">الدفع عن طريق ${PAYS.map(x=>`<b>${x}</b>`).join(' أو ')}</p>`;
 const HOWTO='<ol class="g-how"><li>اختار الاشتراك ودزّلنا الرسالة الجاهزة</li><li>نرسلك رقم زين كاش أو سوبر كي، وتحوّل المبلغ</li><li>نفعّل حسابك وتكمل من نفس المكان، كل تقدمك محفوظ</li></ol>';
 function vLocked(u,d,why){
-  LOCK=[u,d,why];const code=u.uid.slice(0,6).toUpperCase();if(why!=='blocked')fnTrack(u.uid,'lk');
+  LOCK=[u,d,why];const code=u.uid.slice(0,6).toUpperCase(),left=Math.round((new Date('2027-01-27T00:00:00')-new Date().setHours(0,0,0,0))/864e5); // mid-year exams, same date as mid.js
+  if(why!=='blocked')fnTrack(u.uid,'lk');
   shell(`<div class="g-card"><svg class="g-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
     <h1>${why==='blocked'?'حسابك موقوف حالياً':why==='ended'?'خلص اشتراكك':'خلصت تجربتك المجانية'}</h1>
-    <p class="g-sub">${why==='blocked'?'تواصل ويانا حتى نرجّع حسابك.':'كل تقدمك محفوظ. اختار الاشتراك اللي يناسبك ودزّلنا الرسالة، ونفعّل حسابك.'}</p>
+    <p class="g-sub">${why==='blocked'?'تواصل ويانا حتى نرجّع حسابك.':(left>2?`باقي ${left<11?left+' أيام':left+' يوم'} على نصف السنة، و`:'')+'كل تقدمك محفوظ. اختار الاشتراك اللي يناسبك ودزّلنا الرسالة، ونفعّل حسابك.'}</p>
     ${why==='blocked'?'':planCards(PICK,'g')+PAYL('g')}
     ${why==='blocked'?planLinks(u,PICK,'g-btn','pri').replace(/اشترك عن طريق تلگرام/,'راسلنا على تلگرام'):planLinks(u,PICK,'g-btn','pri')}
     ${why==='blocked'?'':HOWTO+fqBox(1)}
@@ -8069,7 +8207,8 @@ async function cpAdmOne(box,sj){const wk=Math.floor((Math.floor((Date.now()-new 
   catch(e){console.error('[cp]',e);box.innerHTML='<p class="mut">ما گدرنا نجيب النتائج. حدّث الصفحة.</p>'}}
 function prizeOpen(v){const [k,i,id,p]=v.split('|'),x=AD.list.find(u=>u.id===id);if(!x)return;sheetOpen(x,'gift');GA.p=p;GA.msg=k[0]==='c'?(k[1]==='f'?CPM[i].replace('بمسابقة الأسبوع','بمسابقة الفيزياء'):CPM[i]):LETTERS.gift[1][1];GA.prz=[k,i];sheetDraw()}
 const wbCan=x=>!x.blocked&&!x.until&&stOf(x)[0]==='wait';
-const WBMSG='فتحتلك المنصة ثلاث أيام من جديد، هدية مني. تغيّرت هواية: كل يوم درس قصير، 5 أسئلة وزاري، وفعالية جديدة.';
+const FNEW=Date.UTC(2026,11,25,10); // first-minute + mid-year plan went live
+const WBMSG='فتحتلك المنصة ثلاث أيام من جديد، هدية مني. صارت بيها خطة لحد نصف السنة: كم سؤال وزاري باليوم، وتوصل الامتحان وانت مار عليهن. والفيزياء انضافت هم.';
 let WBL=[];
 function wbOpen(){sheetClose();const W=AD.list.filter(wbCan),o=document.createElement('div');o.className='ga-ov';GA={wb:W};
   o.innerHTML=`<div class="ga" role="dialog" aria-modal="true" aria-label="رجّع الطلاب"><div class="ga-ok"><h2 tabindex="-1">ترجّع ${cnt3(W.length,'طالب واحد','طالبين','طلاب','طالب')}؟</h2><p>كل واحد خلصت تجربته وما اشترك، تنفتحله المنصة ثلاث أيام من هسه، وتطلعله رسالة منك أول ما يدخل. وبعدها أجهّزلك إيميل ترسله إلهم.</p><p>الثلاث أيام تبدي من هسه، فاضغطها لما تكون فاضي ترسل الإيميل.</p><button class="btn pri" data-g="wb-go">افتحلهم ثلاث أيام</button><button class="btn" data-ga="x">مو هسه</button></div></div>`;
@@ -8077,7 +8216,7 @@ function wbOpen(){sheetClose();const W=AD.list.filter(wbCan),o=document.createEl
 async function wbGo(b){const W=GA.wb,g=GA,T=firebase.firestore.Timestamp.fromDate,at=T(new Date()),until=T(new Date(Date.now()+3*864e5));b.disabled=true;let n=0,bad=0;const done=[];
   for(let i=0;i<W.length;i+=8){await Promise.all(W.slice(i,i+8).map(async x=>{const patch={act:{k:'gift',p:'d',msg:WBMSG,at},until};try{await db.collection('users').doc(x.id).update(patch);Object.assign(x,patch);done.push(x);n++}catch(e){console.error('[wb]',e&&e.code);bad++}}));b.textContent=`انفتح ${n} من ${W.length}`}
   if(location.hash==='#admin')adminView(document.getElementById('app'));if(GA!==g)return;
-  const M=done.map(x=>x.email).filter(Boolean),q=encodeURIComponent,touch=matchMedia('(pointer:coarse)').matches,sub='فتحتلك بايوڤيرس ثلاث أيام من جديد',body=`هلا بيك،\n\n${WBMSG}\n\nادخل بنفس حسابك من هنا:\n${BVG.site}\n\nمفتوحة إلك لحد ${BVGIFT.fmt(new Date(Date.now()+3*864e5))}.\n\nمؤمن العبيدي`;
+  const M=done.map(x=>x.email).filter(Boolean),q=encodeURIComponent,touch=matchMedia('(pointer:coarse)').matches,sub='فتحتلك بايوڤيرس ثلاث أيام من جديد',body=`هلا بيك،\n\n${WBMSG}\n\nادخل بنفس حسابك من هنا:\n${BVG.site}?go=start\n\nمفتوحة إلك لحد ${BVGIFT.fmt(new Date(Date.now()+3*864e5))}.\n\nمؤمن العبيدي`;
   WBL=[];for(let i=0;i<M.length;i+=40)WBL.push(M.slice(i,i+40));
   document.querySelector('.ga').innerHTML=`<div class="ga-ok"><h2 tabindex="-1">انفتحت المنصة إلى ${cnt3(n,'طالب واحد','طالبين','طلاب','طالب')}</h2><p>${bad?bad+' ما انفتحلهم، جرّبها عليهم بعد شوية. ':''}هسه گلّهم. كل زر يفتح إيميل جاهز، وانت تضغط إرسال. العناوين مخفية، ومحد يشوف إيميل الثاني.</p>${WBL.map((m,i)=>`<a class="btn pri" target="_blank" rel="noopener" href="${E(touch?`mailto:?bcc=${m.map(q).join(',')}&subject=${q(sub)}&body=${q(body)}`:`https://mail.google.com/mail/?view=cm&fs=1&bcc=${m.map(q).join(',')}&su=${q(sub)}&body=${q(body)}`)}">${WBL.length>1?`الإيميل ${i+1}: `:'أرسل الإيميل إلى '}${cnt3(m.length,'طالب واحد','طالبين','طلاب','طالب')}</a>`).join('')}<button class="btn" data-g="copy" data-v="${E(body)}">انسخ النص</button><button class="btn" data-ga="x">تم</button></div>`;
   document.querySelector('.ga h2').focus({preventScroll:true})}
@@ -8111,9 +8250,10 @@ async function adminView(app){
   const lsD=document.getElementById('adm-ls');if(lsD)lsD.addEventListener('toggle',()=>{AD.ls=lsD.open});
   const fnD=document.getElementById('adm-fn');if(fnD)fnD.addEventListener('toggle',async()=>{if(!fnD.open||fnD.dataset.ld)return;fnD.dataset.ld=1;const b=document.getElementById('adm-fnb');
     try{const s=await db.collection('funnel').limit(1000).get(),F=s.docs.map(d=>d.data()),n=k=>F.filter(x=>x[k]).length,now=Date.now();
-      const paid=AD.list.filter(x=>x.until&&x.until.toDate().getTime()>now).length,base=Math.max(1,n('s'));
+      const paid=AD.list.filter(x=>x.until&&x.until.toDate().getTime()>now).length,base=Math.max(1,n('s')),N=F.filter(x=>x.s&&x.s.toDate&&x.s.toDate().getTime()>=FNEW),nn=k=>N.filter(x=>x[k]).length;
       const R=[['دخلوا المنصة',n('s')],['جاوبوا «وين واصل»',n('ob')],['فتحوا أول درس',n('lo')],['كمّلوا درس',n('ld')],['رجعوا بيوم ثاني',F.filter(x=>(x.dd||0)>=2).length],['فتحوا صفحة الاشتراك',n('pl')],['خلصت تجربتهم وشافوا القفل',n('lk')],['ضغطوا «اشترك» أو نسخوا الرسالة',n('ct')],['مفعّلين هسه',paid]];
-      b.innerHTML=`<div class="fn-list">${R.map(([t,v])=>`<div class="fn-r"><span>${t}</span><i><b style="width:${Math.min(100,Math.round(v/base*100))}%"></b></i><b class="num">${v}</b></div>`).join('')}</div><p class="mut" style="margin:8px 0 0">الأرقام تنحسب من يوم تحديث المسار (17 تشرين الثاني)، فالطلاب القدامى ينحسبون من يرجعون يدخلون.</p>`}
+      const RN=[['دخلوا',N.length],['جاوبوا «وين واصل»',nn('ob')],['فتحوا درس',nn('lo')],['كمّلوا درس',nn('ld')],['رجعوا بيوم ثاني',N.filter(x=>(x.dd||0)>=2).length]],bn=Math.max(1,N.length);
+      b.innerHTML=`<p style="margin:0 0 8px"><b>الجدد: دخلوا بعد تحديث 25 كانون الأول</b></p>${N.length?`<div class="fn-list">${RN.map(([t,v])=>`<div class="fn-r"><span>${t}</span><i><b style="width:${Math.min(100,Math.round(v/bn*100))}%"></b></i><b class="num">${v}</b></div>`).join('')}</div>`:'<p class="mut" style="margin:0">بعد ماكو أحد جديد. ارجعلها باچر.</p>'}<p style="margin:22px 0 8px"><b>الكل، من 17 تشرين الثاني</b></p><div class="fn-list">${R.map(([t,v])=>`<div class="fn-r"><span>${t}</span><i><b style="width:${Math.min(100,Math.round(v/base*100))}%"></b></i><b class="num">${v}</b></div>`).join('')}</div><p class="mut" style="margin:8px 0 0">الأرقام تنحسب من يوم تحديث المسار (17 تشرين الثاني)، فالطلاب القدامى ينحسبون من يرجعون يدخلون.</p>`}
     catch(e){console.error(e);b.innerHTML='<p class="mut">ما گدرنا نجيب الأرقام. تأكد إن قواعد Firestore الجديدة منشورة.</p>'}});
   const stD=document.getElementById('adm-st');if(stD)stD.addEventListener('toggle',async()=>{if(!stD.open||stD.dataset.ld)return;stD.dataset.ld=1;const b=document.getElementById('adm-stb');
     try{const st=await BVG.stats.all(),now=Date.now(),day=864e5,nm=id=>{const u=AD.list.find(x=>x.id===id);return u?(u.name||u.email):id.slice(0,6)};
