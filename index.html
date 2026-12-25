@@ -7296,6 +7296,11 @@ function vMid(){setAc(0);app.className='wrap narrow';if(!midOn()){location.repla
     <div class="hpn">${chs.map(n=>{const q=REPG.filter(g=>g.ch===n&&fvOk(g)),k=q.filter(g=>S.kn[g.k]===1).length;return `<a class="hr" href="#prep-${n}"><span class="hr-t md-n" data-c="${n}"><b class="num">${n}</b></span><span><b>${CHS[n-1].name}</b><i class="hr-b"><i style="width:${q.length?Math.max(k?3:0,k/q.length*100):0}%"></i></i><small>${q.length?`تعرف ${k} من ${q.length}`:'ماكو أسئلة متكررة'}</small></span>${ic('left')}</a>`}).join('')}</div>
     <details class="md-c"><summary>شنو داخل بنصف السنة عدكم؟ غيّر الفصول</summary><div class="md-cc" role="group" aria-label="الفصول الداخلة">${CHS.map(C=>`<button data-act="mid-ch" data-v="${C.n}" aria-pressed="${chs.includes(C.n)}">${C.name}</button>`).join('')}</div></details></section>
   ${midRemind()}`}
+/* one question on a page of its own, so a post on Telegram can point at its answer: ?go=q-xxxxx */
+const qId=k=>{let h=5381;for(const c of k)h=(Math.imul(h,33)^c.codePointAt(0))>>>0;return h.toString(36)};
+function vQ(id){setAc(0);app.className='wrap narrow';const g=[...GROUPS.values()].find(x=>qId(x.k)===id);if(!g){location.replace('#bank');return}
+  app.innerHTML=`<div class="phead"><h1>سؤال اليوم</h1><p>${g.occ.length>1?`إجا بالوزاري ${g.occ.length===2?'مرتين':g.occ.length+' مرات'}. `:''}جاوب بقلبك أول، وبعدها اكشف الجواب.</p></div><div class="list">${mq(g)}</div>
+  <a class="btn pri fst-go" href="#${S.ob||scopeOn()?'five':'start'}">${ic('play')} ${S.ob||scopeOn()?'كمّل أسئلة اليوم':'شوف شگد تعرف من الوزاري'}</a>`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
   if(a==='rmd')remindAt(t.dataset.v);
   else if(a==='inst'){const q=window.BVI;if(!q)return;window.BVI=null;q.prompt();const o=$('.md-r');if(o)o.outerHTML=midRemind()}
@@ -7681,6 +7686,7 @@ function route(keep){
   else if(h==='guide')vGuide();
   else if(h==='mid')vMid();
   else if(h==='start')vStart();
+  else if(/^q-[a-z0-9]+$/.test(h))vQ(h.slice(2));
   else if(h==='labs')vLabs();
   else if(h.startsWith('lab-'))vLab(h.slice(4));
   else if(h==='bank')vBank();
