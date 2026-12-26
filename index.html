@@ -7404,7 +7404,7 @@ function rxNeed(ins,n){const N={'واحد':1,'اثن':2,'ثلاث':3,'أربع':
   String(ins||'').replace(/[\u064B-\u0652]/g,'').replace(/(?:^|[\s(])[لب]?(واحد|اثن|ثلاث|أربع|خمس)[ء-ي]*(?=([\s)]*)([ء-ي]*))/g,(m,w,a,nx,at,all)=>{if(!/^(نقاط|فروق|فروقات)/.test(nx)&&!/مثال[اً]*\s*$/.test(all.slice(0,at)))v=N[w];return m});
   return Math.max(1,Math.min(n,v))}
 const RXI={why:'علّل ما يأتي',def:'عرّف ما يأتي',tf:'ضع كلمة (صح) أو (خطأ) مع تصحيح الخطأ إن وجد',mcq:'اختر الإجابة الصحيحة',cmp:'قارن بين'},RXV={why:'علّل: ',def:'عرّف: ',tf:'صح أو خطأ: ',cmp:'قارن بين: '};
-const RXP=EXAMS.map(e=>{const Q=new Map();e.items.forEach(it=>{const qn=it.q.split(' ')[0];if(!Q.has(qn))Q.set(qn,[]);const B=Q.get(qn),id=it.q+'|'+(it.ins||'');let b=B.find(x=>x.id===id);if(!b)B.push(b={id,l:it.q.split(' ')[1]||'',i:it.ins||'',m:+it.m||0,k:[]});b.k.push(it.k)});
+const RXP=EXAMS.map(e=>{const Q=new Map();e.items.forEach(it=>{if(it.q[0]!=='س')return;/* «فقرات أخرى»: its place in the paper isn't known */const qn=it.q.split(' ')[0];if(!Q.has(qn))Q.set(qn,[]);const B=Q.get(qn),id=it.q+'|'+(it.ins||'');let b=B.find(x=>x.id===id);if(!b)B.push(b={id,l:it.q.split(' ')[1]||'',i:it.ins||'',m:+it.m||0,k:[]});b.k.push(it.k)});
     const q=[...Q.values()].map(B=>{if(!B[0].m){const w=B.length===1?[20]:B.length===2?[10,10]:B.length===3?[10,6,4]:B.map(()=>20/B.length);B.forEach((b,j)=>b.m=w[j])}return B.map(({l,i,m,k})=>({l,i,m,k}))});return {id:e.id,t:e.t,y:e.y,q}})
   .filter(p=>p.q.length===6&&p.q.reduce((s,q)=>s+q.length,0)>=(RXPH?11:9));
 /* a new paper: the shape of real questions, filled with other ministry questions of the same kind. Half of them are ones that came more than once */
