@@ -8442,24 +8442,39 @@ async function cpAdmOne(box){const kN=BR.cp.key(),kL=BR.cp.key(-1),old=kL[0]==='
     box.innerHTML=`<h3>${old?'آخر أسبوع قبل الجوائز':'مسابقة '+BR.cp.name(kL)}</h3>${old?'<p class="mut">هذا الترتيب بالنظام القديم: الأول بس، وجائزته شهر إذا چان بأول أسبوع إله بالمنصة.</p>':''}${B.slice(0,5).map((r,i)=>row(r,i,1)).join('')||'<p class="mut">ماكو نتائج.</p>'}<h3>هسه، لحد ${BR.cp.last()} بالليل</h3>${A.map((r,i)=>row(r,i,0)).join('')||'<p class="mut">محد دخل بعد.</p>'}`}
   catch(e){console.error('[cp]',e);box.innerHTML='<p class="mut">ما گدرنا نجيب النتائج. حدّث الصفحة.</p>'}}
 function prizeOpen(v){const [k,i,id,p]=v.split('|'),x=AD.list.find(u=>u.id===id);if(!x)return;sheetOpen(x,'gift');GA.p=p;GA.msg=k[0]==='c'?(k[1]==='f'?`مبروك! طلعت ${['الأول','الثاني','الثالث'][i]} بمسابقة الفيزياء، وهاي جائزتك: اشتراك ${BR.PRZ[i][0]}. تستاهلها.`:CPM[i]):LETTERS.gift[1][1];GA.prz=[k,i];sheetDraw()}
-const wbCan=x=>!x.blocked&&!x.until&&stOf(x)[0]==='wait';
+/* everyone whose access has ended: trial, gift or plan. The day given here isn't offered again for a week */
+const wbCan=x=>!x.blocked&&stOf(x)[0]==='wait'&&!(x.act&&x.act.w&&Date.now()-ms(x.act.at)<7*864e5);
+const wbOn=x=>!x.blocked&&!!(x.act&&x.act.w)&&ms(x.until)>Date.now();
+const wbTry=x=>!x.blocked&&stOf(x)[0]==='trial';
 const FNEW=Date.UTC(2026,11,25,10); // first-minute + mid-year plan went live
-const WBMSG='فتحتلك المنصة ثلاث أيام من جديد، هدية مني. صارت بيها خطة لحد نصف السنة: كم سؤال وزاري باليوم، وتوصل الامتحان وانت مار عليهن. والفيزياء انضافت هم.';
-let WBL=[];
-function wbOpen(){sheetClose();const W=AD.list.filter(wbCan),o=document.createElement('div');o.className='ga-ov';GA={wb:W};
-  o.innerHTML=`<div class="ga" role="dialog" aria-modal="true" aria-label="رجّع الطلاب"><div class="ga-ok"><h2 tabindex="-1">ترجّع ${cnt3(W.length,'طالب واحد','طالبين','طلاب','طالب')}؟</h2><p>كل واحد خلصت تجربته وما اشترك، تنفتحله المنصة ثلاث أيام من هسه، وتطلعله رسالة منك أول ما يدخل. وبعدها أجهّزلك إيميل ترسله إلهم.</p><p>الثلاث أيام تبدي من هسه، فاضغطها لما تكون فاضي ترسل الإيميل.</p><button class="btn pri" data-g="wb-go">افتحلهم ثلاث أيام</button><button class="btn" data-ga="x">مو هسه</button></div></div>`;
+const WBNEW='الأحياء والفيزياء والكيمياء سوة: الدروس، والتجارب، والأسئلة الوزارية ويه أجوبتها، وقاعة امتحان تجرب بيها نفسك.';
+const WBMSG='فتحتلك المنصة يوم كامل من جديد، هدية مني. من آخر مرة دخلت صارت بيها '+WBNEW;
+const WBEND=()=>`ادخل بنفس حسابك من هنا:\n${BVG.site}?go=start`,WBBYE='\n\nمؤمن العبيدي\n\nإذا ما تريد رسائل مني، رد بكلمة «توقف».';
+/* ready emails, 40 hidden addresses each; the owner presses send */
+function wbMails(L,sub,body){const q=encodeURIComponent,touch=matchMedia('(pointer:coarse)').matches,M=L.map(x=>x.email).filter(Boolean),B=[];for(let i=0;i<M.length;i+=40)B.push(M.slice(i,i+40));
+  return B.map((m,i)=>`<a class="btn pri" data-g="wb-s" target="_blank" rel="noopener" href="${E(touch?`mailto:?bcc=${m.map(q).join(',')}&subject=${q(sub)}&body=${q(body)}`:`https://mail.google.com/mail/?view=cm&fs=1&bcc=${m.map(q).join(',')}&su=${q(sub)}&body=${q(body)}`)}">${B.length>1?`الإيميل ${i+1}: `:'أرسل الإيميل إلى '}${cnt3(m.length,'طالب واحد','طالبين','طلاب','طالب')}</a>`).join('')+`<button class="btn" data-g="copy" data-v="${E(body)}">انسخ النص</button>`}
+const wbHead='كل زر يفتح إيميل جاهز، وانت تضغط إرسال. العناوين مخفية، ومحد يشوف إيميل الثاني.';
+function wbBack(L){const end=Math.min(...L.map(x=>ms(x.until)));return wbMails(L,'فتحتلك بايوڤيرس يوم كامل من جديد',`هلا بيك،\n\n${WBMSG}\n\n${WBEND()}\n\nمفتوحة إلك لحد ${clock(end)}.${WBBYE}`)}
+const wbStudy=L=>wbMails(L,'تجربتك ببايوڤيرس بعدها مفتوحة',`هلا بيك،\n\nتجربتك المجانية بعدها شغالة، فلا تخليها تخلص وانت ما مستفاد منها.\n\nافتح المنصة اليوم وخلّص درس واحد، وحل وراه كم سؤال وزاري. تلگى بيها ${WBNEW}\n\n${WBEND()}${WBBYE}`);
+function wbSheet(h,g){sheetClose();const o=document.createElement('div');o.className='ga-ov';GA=g;o.innerHTML=`<div class="ga" role="dialog" aria-modal="true" aria-label="رجّع الطلاب"><div class="ga-ok">${h}</div></div>`;
   document.body.appendChild(o);document.addEventListener('keydown',sheetKey);o.querySelector('h2').focus({preventScroll:true})}
-async function wbGo(b){const W=GA.wb,g=GA,T=firebase.firestore.Timestamp.fromDate,at=T(new Date()),until=T(new Date(Date.now()+3*864e5));b.disabled=true;let n=0,bad=0;const done=[];
-  for(let i=0;i<W.length;i+=8){await Promise.all(W.slice(i,i+8).map(async x=>{const patch={act:{k:'gift',p:'d',msg:WBMSG,at},until};try{await db.collection('users').doc(x.id).update(patch);Object.assign(x,patch);done.push(x);n++}catch(e){console.error('[wb]',e&&e.code);bad++}}));b.textContent=`انفتح ${n} من ${W.length}`}
+const wbN=n=>cnt3(n,'طالب واحد','طالبين','طلاب','طالب');
+function wbOpen(){const W=AD.list.filter(wbCan);
+  wbSheet(`<h2 tabindex="-1">ترجّع ${wbN(W.length)}؟</h2><p>كل واحد خلصت مدته، تنفتحله المنصة يوم كامل من هسه، وتطلعله رسالة منك أول ما يدخل. وبعدها يطلعلك الإيميل جاهز.</p><p>اليوم يبدي من هسه، فاضغطها لما تكون فاضي ترسل الإيميل.</p><button class="btn pri" data-g="wb-go">افتحلهم يوم واحد</button><button class="btn" data-ga="x">مو هسه</button>`,{wb:W})}
+/* the same emails again, if the page was closed before they were all sent */
+function wbAgain(){const L=AD.list.filter(wbOn);if(L.length)wbSheet(`<h2 tabindex="-1">إيميل ${wbN(L.length)} انفتحلهم اليوم</h2><p>${wbHead}</p>${wbBack(L)}<button class="btn" data-ga="x">تم</button>`,{})}
+function wbTrial(){const L=AD.list.filter(wbTry);if(L.length)wbSheet(`<h2 tabindex="-1">إيميل ${wbN(L.length)} بالتجربة</h2><p>${wbHead}</p>${wbStudy(L)}<button class="btn" data-ga="x">تم</button>`,{})}
+/* p:'x' reads "the whole platform is open" in every version of the letter, also in a page opened before this update */
+async function wbGo(b){const W=GA.wb,g=GA,T=firebase.firestore.Timestamp.fromDate,at=T(new Date()),until=T(new Date(Date.now()+864e5));b.disabled=true;let n=0,bad=0;const done=[];
+  for(let i=0;i<W.length;i+=8){await Promise.all(W.slice(i,i+8).map(async x=>{const patch={act:{k:'gift',p:'x',w:1,msg:WBMSG,at},until};try{await db.collection('users').doc(x.id).update(patch);Object.assign(x,patch);done.push(x);n++}catch(e){console.error('[wb]',e&&e.code);bad++}}));b.textContent=`انفتح ${n} من ${W.length}`}
   if(location.hash==='#admin')adminView(document.getElementById('app'));if(GA!==g)return;
-  const M=done.map(x=>x.email).filter(Boolean),q=encodeURIComponent,touch=matchMedia('(pointer:coarse)').matches,sub='فتحتلك بايوڤيرس ثلاث أيام من جديد',body=`هلا بيك،\n\n${WBMSG}\n\nادخل بنفس حسابك من هنا:\n${BVG.site}?go=start\n\nمفتوحة إلك لحد ${BVGIFT.fmt(new Date(Date.now()+3*864e5))}.\n\nمؤمن العبيدي`;
-  WBL=[];for(let i=0;i<M.length;i+=40)WBL.push(M.slice(i,i+40));
-  document.querySelector('.ga').innerHTML=`<div class="ga-ok"><h2 tabindex="-1">انفتحت المنصة إلى ${cnt3(n,'طالب واحد','طالبين','طلاب','طالب')}</h2><p>${bad?bad+' ما انفتحلهم، جرّبها عليهم بعد شوية. ':''}هسه گلّهم. كل زر يفتح إيميل جاهز، وانت تضغط إرسال. العناوين مخفية، ومحد يشوف إيميل الثاني.</p>${WBL.map((m,i)=>`<a class="btn pri" target="_blank" rel="noopener" href="${E(touch?`mailto:?bcc=${m.map(q).join(',')}&subject=${q(sub)}&body=${q(body)}`:`https://mail.google.com/mail/?view=cm&fs=1&bcc=${m.map(q).join(',')}&su=${q(sub)}&body=${q(body)}`)}">${WBL.length>1?`الإيميل ${i+1}: `:'أرسل الإيميل إلى '}${cnt3(m.length,'طالب واحد','طالبين','طلاب','طالب')}</a>`).join('')}<button class="btn" data-g="copy" data-v="${E(body)}">انسخ النص</button><button class="btn" data-ga="x">تم</button></div>`;
+  const Y=AD.list.filter(wbTry);
+  document.querySelector('.ga').innerHTML=`<div class="ga-ok"><h2 tabindex="-1">${n?'انفتحت المنصة إلى '+wbN(n):'ما انفتح أي حساب'}</h2><p>${bad?bad+' ما انفتحلهم، جرّبها عليهم بعد شوية. ':''}${n?'هسه گلّهم. '+wbHead:''}</p>${n?wbBack(done):''}${Y.length?`<h2>وهذا للي بعدهم بالتجربة</h2>${wbStudy(Y)}`:''}<button class="btn" data-ga="x">تم</button></div>`;
   document.querySelector('.ga h2').focus({preventScroll:true})}
 function seenBox(L){const now=Date.now(),td=dayNo(now),G=SEEN.map(()=>[]);
   L.slice().sort((a,b)=>seenAt(b)-seenAt(a)).forEach(x=>{const t=seenAt(x);G[SEEN.findIndex(g=>g[1](now-t,td-dayNo(t)))].push(x)});
   const today=G[0].length+G[1].length;
-  return `<details class="adm-cfg" id="adm-ls"${AD.ls?' open':''}><summary>آخر ظهور الطلاب: ${G[0].length?G[0].length+' هسه، ':''}${today} اليوم من ${L.length}</summary><div class="adm-cfgb"><div class="row"><button class="btn sm" data-g="ls-re">حدّث القائمة</button>${L.some(wbCan)?`<button class="btn sm pri" data-g="wb">رجّع اللي وگفوا (${L.filter(wbCan).length})</button>`:''}</div>
+  return `<details class="adm-cfg" id="adm-ls"${AD.ls?' open':''}><summary>آخر ظهور الطلاب: ${G[0].length?G[0].length+' هسه، ':''}${today} اليوم من ${L.length}</summary><div class="adm-cfgb"><div class="row"><button class="btn sm" data-g="ls-re">حدّث القائمة</button>${L.some(wbCan)?`<button class="btn sm pri" data-g="wb">رجّع اللي وگفوا (${L.filter(wbCan).length})</button>`:''}${L.some(wbOn)?`<button class="btn sm" data-g="wb-m">إيميل اللي انفتحلهم (${L.filter(wbOn).length})</button>`:''}${L.some(wbTry)?`<button class="btn sm" data-g="wb-t">إيميل اللي بالتجربة (${L.filter(wbTry).length})</button>`:''}</div>
     ${G.map((g,i)=>g.length?`<div class="ls-g"><h3>${SEEN[i][0]} <span class="num">${g.length}</span></h3>${g.map(x=>{const t=seenAt(x),once=dayNo(t)===dayNo(ms(x.created)||t)&&dayNo(t)!==td;
       return `<button class="ls-r" data-g="who" data-v="${x.id}"><span class="ls-n"><b>${E(x.name||x.email||'بدون اسم')}</b><small>${clock(t)}${once?'، يوم التسجيل بس وما رجع':''}</small></span><span class="ls-t${i?'':' on'}">${i?ago(t):'هسه'}</span></button>`}).join('')}</div>`:'').join('')}</div></details>`}
 const isGift=d=>!!(d.act&&d.act.k==='gift');
@@ -8573,6 +8588,9 @@ document.addEventListener('click',async e=>{
   else if(g==='prz')prizeOpen(b.dataset.v);
   else if(g==='wb')wbOpen();
   else if(g==='wb-go')wbGo(b);
+  else if(g==='wb-m')wbAgain();
+  else if(g==='wb-t')wbTrial();
+  else if(g==='wb-s'){if(!b.dataset.s){b.dataset.s=1;b.classList.remove('pri');b.append(' (انفتح)')}}
   else if(g==='fq')fqTap(b);
   else if(g==='fq-go')document.getElementById('fq').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
   else if(g==='letter'){if(ACC&&ACC.act)BVGIFT.show(ACC.act)}
