@@ -39,12 +39,12 @@ const loops=[];if(!calm){
  loops.push(gsap.timeline({repeat:-1,paused:true}).fromTo('.tl s',{scaleX:.12,transformOrigin:'100% 50%'},{scaleX:1,duration:.8,stagger:.12,ease:'expo.out'}).fromTo('.tl u',{right:'0%'},{right:'97%',duration:2.6,ease:'none'},.2).to('.tl s',{scaleX:.12,transformOrigin:'0% 50%',duration:.5,stagger:.05,ease:'expo.in'},2.9));
  const pt=$('.pt'),gh=$('.gh'),LN=pt.getTotalLength(),w={u:0};pt.style.strokeDasharray=LN;const mv=()=>{const p=pt.getPointAtLength(LN*w.u);gh.setAttribute('cx',p.x);gh.setAttribute('cy',p.y);pt.style.strokeDashoffset=LN*(1-w.u)};mv();loops.push(gsap.timeline({repeat:-1,repeatDelay:1,paused:true}).set('.fl',{scaleY:0,transformOrigin:'50% 100%'}).fromTo(w,{u:0},{u:1,duration:1.8,ease:'power2.inOut',onUpdate:mv}).to('.fl',{scaleY:1,duration:.7,ease:'back.out(2.4)'}).to('.fg',{skewY:9,duration:.3,yoyo:true,repeat:5,ease:'sine.inOut'},'<.3'))}
 /* skills: one panel at a time, #film and #site open theirs */
-const K=$('#vk'),KB=$$('.seg button',K),KP=$$('.kp',K),ki=$('.ind',K),fv=$('#film video');let kn=-1;
+const K=$('#vk'),KB=$$('.seg button',K),KP=$$('.kp',K),ki=$('.ind',K);let kn=-1;
 const kp=()=>{const b=KB[kn];ki.style.width=b.offsetWidth+'px';ki.style.transform=`translateX(${b.offsetLeft}px)`};
 function kit(n){if(n==kn)return;const f=kn>=0;kn=n;KB.forEach((b,k)=>{b.classList.toggle('on',k==n);b.setAttribute('aria-pressed',k==n)});KP.forEach((p,k)=>p.hidden=k!=n);const p=KP[n];if(f&&!calm){p.classList.add('dn');void p.offsetWidth;p.classList.remove('dn')}kp();measure();dock()}
 KB.forEach((b,k)=>b.onclick=()=>kit(k));kit(0);
 const byHash=()=>{const n=KP.findIndex(p=>'#'+p.id==location.hash);if(n>=0){kit(n);const L=$('#load');L&&L.remove();setTimeout(()=>scrollTo({top:tops[2]-bar+1,behavior:'instant'}),60)}};addEventListener('hashchange',byHash);
-new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?fv.play().catch(()=>{}):fv.pause()),{threshold:.3}).observe(fv);fv.addEventListener('timeupdate',()=>{if(fv.currentTime>.05)fv.classList.add('live')});
+$$('.fl9 video').forEach(v=>{new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause()),{threshold:.3}).observe(v);v.addEventListener('timeupdate',()=>{if(v.currentTime>.05)v.classList.add('live')})});
 /* download feedback */
 KP.forEach(p=>{const b=$('.btn.dl',p);if(!b)return;const t=$('span',b),w=t.textContent;$$('a[download]',p).forEach(a=>a.addEventListener('click',()=>{b.classList.remove('ok');void b.offsetWidth;b.classList.add('ok');t.textContent='دا تنزل عندك';setTimeout(()=>t.textContent=w,3500)}))});
 /* live preview */

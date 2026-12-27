@@ -91,3 +91,5 @@ main{overflow-x:clip}.files{position:relative;background:var(--ink)}
 @media(min-width:900px){.kit{margin-top:26px}.kit .seg{max-width:640px}.kit .seg button{font-size:18px}.kit .seg small{font-size:14px}.st h3,.rt h3{font-size:46px}.st .ds,.rt p{font-size:20px}.ck{gap:12px}.gift{grid-template-columns:210px minmax(0,1fr);padding:16px;gap:20px}.gift b{font-size:24px}.gift span{font-size:17px}.fan{width:420px;aspect-ratio:420/500}.res{grid-template-columns:minmax(0,1fr) auto}}
 @media(max-width:899px) and (max-height:655px){#hero{--R:min(38vw,18.8svh)}}
 .fl9 .scr{background:var(--ink) url(w/film.webp) center/cover}.fl9 video{opacity:0;transition:opacity .3s}.fl9 video.live,html:not(.js) .fl9 video{opacity:1}
+
+#red .fl9 .scr{background-image:url(w/red.webp)}.rd .pa{background-image:url(w/red-a.webp)}.rd .pb{background-image:url(w/red.webp)}.rd .pc{background-image:url(w/red-b.webp)}@media(max-width:480px){.kit .seg button{font-size:14.5px;padding-inline:2px;white-space:nowrap}}@media(max-width:360px){.kit .seg button{font-size:13px}}
