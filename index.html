@@ -1814,6 +1814,8 @@ textarea,input,select,button{font-family:inherit}
 .pr-ls{margin:10px 0 22px}.pr-ls h1{font-size:clamp(1.5rem,7vw,2.2rem)}
 .pl-sec .g-why{--g-mut:var(--mut)}
 
+.mn-x a,.hap-g a{position:relative}.mn-x .pr-lk,.hap-g .pr-lk{position:absolute;top:6px;inset-inline-end:6px;margin:0;padding:0 8px}
+
 /* ===== activation letter ===== */
 .gf{position:fixed;inset:0;z-index:400;overflow:hidden;background:#07080D;color:#F2F3FA;font-family:var(--f-b);animation:gf-in .35s ease both}
 @keyframes gf-in{from{opacity:0}}
@@ -6081,8 +6083,8 @@ let DR=null;
 function vDrawHub(){
   setAc(0);app.className='wrap narrow';
   app.innerHTML=`<a class="back" href="#home">${ic('right')} الرئيسية</a><div class="phead"><h1>الرسومات خطوة خطوة</h1><p>كل رسمة إجت بالوزاري: شوفها تنرسم خطوة خطوة مثل ورقة الامتحان، أشّر عليها بنفسك، وبعدين ارسمها بإصبعك أو صوّرها من الدفتر والمصحح الذكي يگلك شنو نسيت.</p></div>
-  <section class="sec"><h2>رسومات الوزاري</h2><div class="dr-grid">${DRAWS.map(d=>{const k=typeof skOf==='function'&&skOf(d.q);return `<a class="dr-it" data-c="${d.ch}" href="#draw-${d.id}"><span class="dr-th"${k?` data-sk="${k}"`:''}></span><b>${fmt(d.q)}</b><small>${[d.n>1?`تكرر ${d.n} مرات`:'',d.lab.length?`${d.lab.length} بيانات`:'',S.dr.best[d.id]!==undefined?`أحسن درجة ${S.dr.best[d.id]}/10`:''].filter(Boolean).join('، ')||'إجت بالوزاري مرة'}</small></a>`}).join('')}</div></section>
-  ${(()=>{const bk=bookSK();return bk.length?`<section class="sec"><h2>رسومات الكتاب</h2><div class="dr-grid">${bk.map(k=>`<a class="dr-it" data-c="${SK[k].ch}" href="#bk-${k}"><span class="dr-th" data-sk="${k}"></span><b>${SK[k].t}</b><small>${SK[k].steps.length} خطوات، ${SK[k].lb.length} بيانات${S.sk&&S.sk[k]&&S.sk[k].q?'، أشّرتها':''}</small></a>`).join('')}</div></section>`:''})()}`;
+  <section class="sec"><h2>رسومات الوزاري</h2><div class="dr-grid">${DRAWS.map(d=>{const k=typeof skOf==='function'&&skOf(d.q);return `<a class="dr-it" data-c="${d.ch}" href="#draw-${d.id}"><span class="dr-th"${k?` data-sk="${k}"`:''}></span><b>${fmt(d.q)}${PRO.tag('draw-'+d.id)}</b><small>${[d.n>1?`تكرر ${d.n} مرات`:'',d.lab.length?`${d.lab.length} بيانات`:'',S.dr.best[d.id]!==undefined?`أحسن درجة ${S.dr.best[d.id]}/10`:''].filter(Boolean).join('، ')||'إجت بالوزاري مرة'}</small></a>`}).join('')}</div></section>
+  ${(()=>{const bk=bookSK();return bk.length?`<section class="sec"><h2>رسومات الكتاب</h2><div class="dr-grid">${bk.map(k=>`<a class="dr-it" data-c="${SK[k].ch}" href="#bk-${k}"><span class="dr-th" data-sk="${k}"></span><b>${SK[k].t}${PRO.tag('bk-'+k)}</b><small>${SK[k].steps.length} خطوات، ${SK[k].lb.length} بيانات${S.sk&&S.sk[k]&&S.sk[k].q?'، أشّرتها':''}</small></a>`).join('')}</div></section>`:''})()}`;
   skLazy(app);
 }
 /* book drawings that never came in the ministerial exams */
@@ -7291,7 +7293,7 @@ function vHome(){
 function vLessons(){setAc(0);app.className='wrap';const nx=dpState.nx;
   app.innerHTML=`${subjTabs()}<div class="phead"><h1>الدروس</h1><p>الكتاب كله، درس درس، بنفس تسلسله. اضغط الصورة وتدخل للدرس مباشرة.</p></div>
   ${nx?`<a class="hm-ex" href="#${nx.id}">${ic('play')}<span><b>${Object.keys(S.done).length||(S.rdp||{})[nx.id]?'كمّل من':'ابدأ من'}: ${esc(nx.title)}</b><small>${nx.C.name}، الدرس ${nx.i+1}</small></span>${ic('left')}</a>`:''}
-  <div class="covs lsv">${CHS.map(C=>{const d=C.lessons.filter(L=>S.done[L.id]).length;const x=C.lessons.find(L=>!S.done[L.id]);return `<article class="cv" data-c="${C.n}"><a class="cov" data-c="${C.n}" href="#${x?x.id:C.key}">${BR.img('ch'+C.n,{sizes:'(min-width:900px) 560px, 100vw'})}<span class="tx"><small>الفصل ${C.n}</small><b>${C.name}</b><span class="q">${C.q}</span>${x?`<span class="cv-go">${ic('play')} ${d?'كمّل':'ابدأ'} الدرس ${x.i+1}</span>`:`<span class="cv-go">${ic('check')} خلّصت الفصل</span>`}</span></a><a class="cv-all" href="#${C.key}">${segs(C)}<span>${d?`${d} من ${C.lessons.length} درس`:`كل الدروس (${C.lessons.length})`}</span>${ic('left')}</a></article>`}).join('')}</div>`}
+  <div class="covs lsv">${CHS.map(C=>{const d=C.lessons.filter(L=>S.done[L.id]).length;const x=C.lessons.find(L=>!S.done[L.id]);return `<article class="cv" data-c="${C.n}"><a class="cov" data-c="${C.n}" href="#${x?x.id:C.key}">${BR.img('ch'+C.n,{sizes:'(min-width:900px) 560px, 100vw'})}<span class="tx"><small>الفصل ${C.n}${C.lessons.every(PRO.les)?PRO.lk:''}</small><b>${C.name}</b><span class="q">${C.q}</span>${x?`<span class="cv-go">${ic('play')} ${d?'كمّل':'ابدأ'} الدرس ${x.i+1}</span>`:`<span class="cv-go">${ic('check')} خلّصت الفصل</span>`}</span></a><a class="cv-all" href="#${C.key}">${segs(C)}<span>${d?`${d} من ${C.lessons.length} درس`:`كل الدروس (${C.lessons.length})`}</span>${ic('left')}</a></article>`}).join('')}</div>`}
 /* ---------- playing the event ---------- */
 let EVR=null;
 function vEvent(){setAc(0);app.className='wrap narrow evw';const e=evT(),m=evMine();
@@ -7407,16 +7409,16 @@ const PRO=(()=>{const on=!!(window.__FREE||window.BVG&&BVG.free);let D={k:[],lq:
   /* answers that came only for the free paper are shown in the exam hall, not in the bank */
   const hid=new Set();D.k.slice(D.n||0).forEach(([k,h,l])=>{const a=ANS.get(k);if(a&&a.html===h&&a.pp)hid.add(k)});
   const LAB={bio:['mscope','osmosis','mitosis'],phys:['cap','rlc','young'],chem:['titra','ph','daniel']}[SUBJ],les=L=>on&&!!L&&L.blocks.some(b=>b.t==='pro');
-  const tr=k=>(S.tr||{})[k],use=(k,v=1)=>{if(!on||tr(k))return;S.tr=S.tr||{};S.tr[k]=v;save();if(k!=='lab'&&k!=='draw')return;toast('هاي تجربتك المجانية. البقية بالبرو')};
+  const tr=k=>(S.tr||{})[k],use=(k,v=1)=>{if(!on||tr(k)||k==='lab'||k==='draw')return;S.tr=S.tr||{};S.tr[k]=v;save();if(k!=='lab'&&k!=='draw')return;toast('هاي تجربتك المجانية. البقية بالبرو')};
   /* what stands behind each door: [title, one line] */
-  const T={real:['قاعة الامتحان بالبرو','ورقة وزاري كاملة ووقت يمشي مثل الوزاري، وبالأخير تصحّح ويه الأجوبة.'],exam:['جرّبت الامتحان الذكي','تريد امتحان جديد كل يوم ومن أي فصل؟ هذا بالبرو.'],snap:['جرّبت «صوّر سؤالك»','تصوّر أي سؤال كل يوم وياخذلك الجواب والشرح. هذا بالبرو.'],lab:['هذا المختبر بالبرو','جرّبت مختبرك المجاني. البقية كلها تنفتح بالاشتراك.'],draw:['هاي الرسمة بالبرو','جرّبت رسمتك المجانية. البقية كلها تنفتح بالاشتراك.'],
+  const T={real:['قاعة الامتحان بالبرو','ورقة وزاري كاملة ووقت يمشي مثل الوزاري، وبالأخير تصحّح ويه الأجوبة.'],exam:['جرّبت الامتحان الذكي','تريد امتحان جديد كل يوم ومن أي فصل؟ هذا بالبرو.'],snap:['جرّبت «صوّر سؤالك»','تصوّر أي سؤال كل يوم وياخذلك الجواب والشرح. هذا بالبرو.'],lab:['هذا المختبر بالبرو','عندك ثلاث مختبرات مجانية، والبقية كلها تنفتح بالاشتراك.'],draw:['هاي الرسمة بالبرو','رسومات الفصل الأول والثاني مجانية، والبقية تنفتح بالاشتراك.'],
     night:['ليلة الامتحان بالبرو','كل الأسئلة اللي تكررت 3 مرات أو أكثر ويه أجوبتها، والرسوم والمقارنات، بصفحة وحدة.'],plan:['خطتك بالبرو','جدول يومي محسوب لحد يوم امتحانك.'],mid:['خطة نصف السنة بالبرو','كل يوم شنو تقرا وشنو تحل، لحد أول امتحان.'],map:['نقاط ضعفك بالبرو','تعرف بالضبط شنو لازم تراجع.'],ch:['هذا الفصل بالبرو','الفصل الأول والثاني كلهم مجاني، وباقي الفصول تنفتح بالاشتراك.'],play:['هذا القسم بالبرو','التنافس ويه الطلاب للمشتركين.'],x:['هذا القسم بالبرو','ينفتح بالاشتراك.']};
   const LT={night:'night',plan:'plan',mid:'mid',map:'map',chal:'play',events:'play',league:'play',duel:'play',groups:'play',whatif:'x',web:'x',summary:'x',laws:'x',gen:'x'};
   /* a door for this address, or '' */
   function door(h){if(!on)return '';const m=/^(teach|chat|explain|spot|ask)-(.+)$/.exec(h);if(m)return les(LESSONS.get(m[2]))?'ch':'';
     if(LT[h])return LT[h];if(/^(duel|group)-/.test(h))return 'play';const c=/^(?:five|prep|sum|bq)-(\d)$/.exec(h)||/^boss-ch(\d)$/.exec(h);if(c)return +c[1]>2?'ch':'';
-    if(h.startsWith('lab-')){const k=h.slice(4);return LAB.includes(k)||!tr('lab')||tr('lab')===k?'':'lab'}
-    if(/^(draw|bk)-/.test(h)){const k=h;return !tr('draw')||tr('draw')===k?'':'draw'}
+    if(h.startsWith('lab-'))return LAB.includes(h.slice(4))?'':'lab';
+    const w=/^(draw|bk)-(\w+)$/.exec(h);if(w){const d=w[1]==='bk'?(typeof SK==='object'&&SK[w[2]]):(typeof DRAWS==='object'&&DRAWS.find(x=>String(x.id)===w[2]));return d&&d.ch>2?'draw':''}
     if(h==='snap')return tr('snap')?'snap':'';if(h==='exam')return tr('exam')&&!(typeof AXS==='object'&&AXS.cur)?'exam':'';if(h==='real')return 'real';return ''}
   const has=()=>[`${LESSONS.size} درس، الكتاب كله`,`${REPN} سؤال متكرر ويه أجوبتها، و${EXAMS.length} ورقة وزاري`,'قاعة الامتحان والامتحان الذكي بلا حد',`${Object.keys(LABS).length} مختبر وتجربة`,'الأحياء والفيزياء والكيمياء سوة'];
   const list=()=>`<ul class="pr-has">${has().map(x=>`<li>${ic('check')}<span>${x}</span></li>`).join('')}</ul>`;
@@ -7425,7 +7427,7 @@ const PRO=(()=>{const on=!!(window.__FREE||window.BVG&&BVG.free);let D={k:[],lq:
   function lesson(L){const hook=L.blocks.find(b=>b.t==='hook'),n=D.lq[L.id]||0;if(window.BVG&&BVG.track)BVG.track('lk');
     page('كمّل هذا الدرس بالبرو',n?`بيه ${gfQs(n)} ويه أجوبتها، وينقرا بـ${L.mins} دقايق.`:`ينقرا بـ${L.mins} دقايق.`,'#'+L.C.key,`<header class="chap pr-ls" data-c="${L.C.n}">${BR.img('ch'+L.C.n,{eager:1,sizes:'(min-width:760px) 740px, 100vw'})}<div class="tx"><p class="k">${L.C.name}، الدرس ${L.i+1}</p><h1>${esc(L.title)}</h1>${hook?`<p class="story">${fmt(hook.x)}</p>`:''}</div></header>`)}
   const lk='<i class="pr-lk">برو</i>';
-  return {on,D,hid,LAB,les,tr,use,door,wall,lesson,list,lk,labLk:k=>on&&!LAB.includes(k)&&(tr('lab')?tr('lab')!==k:false)?lk:''}})();
+  return {on,D,hid,LAB,les,tr,use,door,wall,lesson,list,lk,labLk:k=>on&&!LAB.includes(k)?lk:'',tag:h=>door(h)?lk:''}})();
 /* one question without its answer: the button says where the answer is */
 const prAsk=`<a class="btn sm pr-a" href="#plans"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500" fill="none" stroke="currentColor" stroke-width="2"/></svg> الجواب بالبرو</a>`;
 
@@ -7664,7 +7666,7 @@ const MENU=()=>{const U=window.BVG;return [
  ['تنافس',[CPON?['chal','cup','المسابقات']:['chal','star','الفعاليات'],CPON?['league','target','الترتيب']:0,['event',CPON?'star':'bolt','فعالية اليوم'],['duel','bolt','تحدّى صديقك'],['groups','user',S.grp?'مجموعتي':'مجموعة دراسة'],['survive','fire','وضع النجاة']]],
  ['حسابي',[['me','user','ملفي'],['scope','pin','وين واصل؟'],midOn()?['mid','cal','نصف السنة']:0,['plan','map','خطتي'],['map','eye','نقاط ضعفي'],['summary','doc','ملخصي'],['notes','pen','ملاحظاتي'],['focus','clock','مؤقت الدراسة'],['web','net','شبكة الكتاب'],U&&U.plans&&!(U.user&&U.user.admin)?['plans','star','الاشتراك']:0]],
  ['مساعدة',[['!wn','bulb','شنو أدرس هسة؟'],['!coach','play','علّمني المنصة'],['guide','help','شرح الأقسام'],['say','chat','گلنا رأيك']]]].map(g=>[g[0],g[1].filter(Boolean)])};
-const mnSq=x=>{const b=x[0][0]==='!',on=!b&&(location.hash||'#home').slice(1)===x[0];return `<${b?`button data-act="${x[0].slice(1)}"`:`a href="#${x[0]}"${on?' aria-current="page"':''}`}>${ic(x[1])}<span>${x[2]}</span></${b?'button':'a'}>`};
+const mnSq=x=>{const b=x[0][0]==='!',on=!b&&(location.hash||'#home').slice(1)===x[0];return `<${b?`button data-act="${x[0].slice(1)}"`:`a href="#${x[0]}"${on?' aria-current="page"':''}`}>${ic(x[1])}<span>${x[2]}</span>${b?'':PRO.tag(x[0])}</${b?'button':'a'}>`};
 const mnBody=()=>{const nm=nameOf(),U=window.BVG&&BVG.user,c=rxCode();return `<div class="mn-top"><a class="mn-u" href="#me"><span class="mn-a">${U&&U.photo?`<img src="${esc(U.photo)}" alt="" referrerpolicy="no-referrer">`:esc(nm.slice(0,1)||'ب')}</span><span><b>${esc(nm||'ملفي')}</b><small>${c?`رمز الحساب <span class="num" dir="ltr">${c}</span>`:'ملفي وإعداداتي'}</small></span></a><a class="mn-s" href="#search" aria-label="ابحث">${ic('srch')}</a></div>
   ${MENU().map(([t,L])=>`<section class="mn-g"><h2>${t}</h2><div class="mn-x">${L.map(mnSq).join('')}</div></section>`).join('')}<div class="mn-wa">${BR.waBtn('تواصل ويانا واتساب','للأسئلة والاشتراك والمشاكل')}</div><p class="mn-d"><a href="developer/">المطوّر: مؤمن العبيدي</a></p>`};
 function vMenu(){setAc(0);app.className='wrap narrow mnu';app.innerHTML=`<h1 class="mn-h">القائمة</h1>${mnBody()}`}
@@ -7684,7 +7686,7 @@ document.addEventListener('click',e=>{const n=e.target.closest('#dock a[href="#m
   if(!MNS)return;if(e.target===MNS){mnBack();return}const a=e.target.closest('.mn-sh a[href^="#"]');if(a){e.preventDefault();const same=location.hash===a.getAttribute('href');mnShut();location.replace(a.getAttribute('href'));if(same)window.scrollTo(0,0);return}
   if(e.target.closest('.mn-sh button')){mnShut();try{history.replaceState({},'')}catch(x){}}},true);
 /* the way to the things that are not in the bottom bar */
-const homeApps=()=>`<section class="hap"><h2>وين تريد تروح؟</h2><div class="hap-g">${[['real','test','t2','قاعة الامتحان'],['prep','pen','t4','امتحان المدرسة'],['exam','bolt','t1','الامتحان الذكي'],['snap','cam','t3','صوّر سؤالك'],['bq','book','t4','أسئلة الكتاب'],MNP?['laws','link','t5','كل القوانين']:['draw','pen','t5','الرسومات'],['mistakes','warn','t2','بنك أخطائي'],['duel','user','t3','تحدّى صديقك']].map(x=>`<a href="#${x[0]}"><span class="hr-t ${x[2]}">${ic(x[1])}</span><b>${x[3]}</b></a>`).join('')}</div>
+const homeApps=()=>`<section class="hap"><h2>وين تريد تروح؟</h2><div class="hap-g">${[['real','test','t2','قاعة الامتحان'],['prep','pen','t4','امتحان المدرسة'],['exam','bolt','t1','الامتحان الذكي'],['snap','cam','t3','صوّر سؤالك'],['bq','book','t4','أسئلة الكتاب'],MNP?['laws','link','t5','كل القوانين']:['draw','pen','t5','الرسومات'],['mistakes','warn','t2','بنك أخطائي'],['duel','user','t3','تحدّى صديقك']].map(x=>`<a href="#${x[0]}"><span class="hr-t ${x[2]}">${ic(x[1])}</span><b>${x[3]}</b>${PRO.tag(x[0])}</a>`).join('')}</div>
   <button class="btn hap-h" data-act="coach">${ic('play')} علّمني شلون أستعمل المنصة</button></section>`;
 
 /* ===== القراءة: الدرس صفحات، كل صفحة فكرة وحدة =====
@@ -8250,7 +8252,7 @@ const TRIAL_MS=3*864e5,WEEK_MS=7*864e5,NEW3=Date.UTC(2026,11,24,12,45);
 const REOPEN=Date.UTC(2026,10,25);   // everyone who signed up before gets a fresh free week until 25 Nov 2026 (same date in firestore.rules)
 /* 31 Dec 2026: no more trial for new accounts. Everybody gets the free part for good (pro.js); accounts opened before NEWF keep the days they were promised */
 const NEWF=Date.UTC(2026,11,31,13,30);
-const trialEndOf=c=>c>=NEWF?0:Math.max(c+(c<NEW3?WEEK_MS:TRIAL_MS),REOPEN);
+const trialEndOf=()=>0;   // owner, 31 Dec 2026, 16:53: no account keeps a trial. Without a subscription = the free part
 const CONTACT={ig:'os_iraq0'}; // the WhatsApp number is in brand.js
 const PLANS=[{id:'m',name:'شهر',price:'5,000',per:'دينار للشهر'},{id:'y',name:'السنة الدراسية كاملة',price:'10,000',per:'دينار لحد الوزاري',best:1}];
 const PRICE='5,000 دينار للشهر، أو 10,000 للسنة الدراسية كاملة';
