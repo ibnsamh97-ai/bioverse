@@ -2943,7 +2943,9 @@ function fitCanvas(cv,ratio){const d=Math.min(window.devicePixelRatio||1,2),w=cv
   cv.width=Math.round(w*d);cv.height=Math.round(h*d);if(ratio)cv.style.aspectRatio=(1/ratio);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return{c,w,h}}
 
 /* pseudo-3D double helix on a 2D canvas: hero backdrop + lab (drag to rotate, slider to replicate) */
+const BALL=Object.fromEntries(['A','T','C','G','b1','b2','n'].map(k=>[k,new Image()]));let ballOn=0;
 function helixScene(cv,o){
+  if(!(o&&o.hero)&&!ballOn){ballOn=1;for(const k in BALL)BALL[k].src='assets/3d/ba_'+k+'.webp'}
   o=o||{};let g,raf=0,rot=.6,rep=o.rep||0,dragX=null,alive=true;const N=o.hero?30:20,SEQ='ATGCCGTAACGTTAGCATGCAAGTCCATGA';
   const size=()=>{g=fitCanvas(cv,o.hero?0:.78)};size();
   function draw(){
@@ -2959,6 +2961,14 @@ function helixScene(cv,o){
         it.push({z:0,k:'rung',p1:P(-cx+r*co,y),p2:P(-cx-r*co,y),z1:z,z2:-z,b1:b,b2:COMP[b],al:na,nw:1});
       }
     }
+    /* lab view: shaded balls and tubes, pictures of real 3D ones */
+    const ball=(n,x,y,r,al)=>{const m=BALL[n];if(!m.complete||!m.naturalWidth)return;c.globalAlpha=al;c.drawImage(m,x-r*1.09,y-r*1.09,r*2.18,r*2.18)},
+      stick=(a,b,col,wd,al)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l*wd/2,ny=dx/l*wd/2,q=c.createLinearGradient(a[0]+nx,a[1]+ny,a[0]-nx,a[1]-ny);q.addColorStop(0,'#0b1024');q.addColorStop(.35,col);q.addColorStop(.62,'#fff');q.addColorStop(.8,col);q.addColorStop(1,'#0b1024');c.globalAlpha=al;c.strokeStyle=q;c.lineWidth=wd;c.lineCap='butt';c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()};
+    if(!o.hero){const Q=[],k=w/330,SW={A:'A',T:'T',C:'G',G:'C'};let pv={};it.forEach(r=>{const m=[(r.p1[0]+r.p2[0])/2,(r.p1[1]+r.p2[1])/2],g=r.nw||0,s1=r.nw===1?r.al:1,s2=r.nw===2?r.al:1,mid=(p,u)=>[p[0]+(m[0]-p[0])*u,p[1]+(m[1]-p[1])*u];
+        [[r.p1,r.z1,r.b1,s1,1],[r.p2,r.z2,r.b2,s2,2]].forEach(([p,z,b,al,sd])=>{if(al<=.02)return;const id=g+'-'+sd,o_=pv[id],nw=g===sd;
+          Q.push([z*.45,()=>stick(p,m,BASEC[b],7*k*(1+z*.2),al*(.7+.15*(z+1)))],[z*.55+.01,()=>{const e=mid(p,.55);ball(SW[b],e[0],e[1],7.6*k*(1+z*.22),al*(.75+.12*(z+1)))}],[z,()=>ball(nw?'n':sd===1?'b1':'b2',p[0],p[1],10*k*(1+z*.26),al*(.72+.14*(z+1)))]);
+          if(o_&&al>.3)Q.push([(z+o_[1])/2-.05,()=>stick(o_[0],p,nw?'#cfd6ea':sd===1?'#5d74f0':'#9b6bf0',6*k*(1+z*.2),al*(.7+.15*(z+1)))]);pv[id]=[p,z]})});
+      Q.sort((a,b)=>a[0]-b[0]).forEach(q=>q[1]());c.globalAlpha=1;return}
     const dot=(p,z,col,al,nw)=>{const s=(o.hero?5.5:6)*(1+z*.38);c.globalAlpha=(o.hero?.5:.95)*(nw?al:1)*(.55+.45*(z+1)/2);c.beginPath();c.arc(p[0],p[1],Math.max(1.5,s),0,7);c.fillStyle=nw?'#eef2ff':col;c.fill()};
     it.forEach(r=>{const m=[(r.p1[0]+r.p2[0])/2,(r.p1[1]+r.p2[1])/2];c.lineWidth=o.hero?2:3;
       const half=(p,col,dim)=>{c.globalAlpha=(o.hero?.32:.8)*dim;c.strokeStyle=col;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(m[0],m[1]);c.stroke()};
@@ -3368,37 +3378,49 @@ function stepLab(root,steps,o){
   draw();return stop;
 }
 
+/* the same step-through, drawn as one continuous film of Blender pictures: 6 pictures between a step and the next.
+   o={px:prefix,box:[x,y,w,h],cut:index of a step that stands alone}. step.art holds only the labels, shown once the picture rests */
+function filmLab(root,steps,o){
+  let i=0,pos=0,raf=0,timer=0;const W=o.w||400,H=o.h||240,b=o.box||[0,0,W,H],last=o.n||steps.length,NF=(o.cut?o.cut-1:last-1)*6+1+(o.cut?1:0),at=k=>o.cut&&k>=o.cut?NF-1:Math.min(k,last-1)*6;
+  p3Load(p3N(o.px,NF));
+  root.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:8px"><b data-n style="font-family:var(--f-d);color:var(--ac)"></b><span class="tag num" data-c></span></div>
+    <div class="stage">${svgEl(W,H,prBg(W,H)+`<image data-im x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}"/><g data-lb></g>`)}</div>
+    <div class="sl"><span class="k">${o.k||'المرحلة'}</span><input type="range" min="0" max="${steps.length-1}" value="0" data-sl aria-label="${o.k||'المرحلة'}"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm pri" data-pl>${ic('play')} شغّل من البداية</button><button class="btn sm" data-st="-1">السابق</button><button class="btn sm" data-st="1">التالي</button></div><div class="info" data-t></div>`;
+  const im=$('[data-im]',root),lb=$('[data-lb]',root),pic=()=>im.setAttribute('href','assets/3d/'+o.px+String(Math.round(pos)).padStart(2,'0')+'.webp');
+  const stop=()=>{cancelAnimationFrame(raf);clearTimeout(timer)};
+  function go(k){cancelAnimationFrame(raf);const s=steps[k],cut=o.cut&&(k>=o.cut||i>=o.cut),a=pos,z=at(k);i=k;
+    $('[data-n]',root).textContent=s.n;$('[data-c]',root).textContent=(k+1)+' / '+steps.length;$('[data-t]',root).innerHTML=s.t;$('[data-sl]',root).value=k;lb.innerHTML='';im.style.opacity=s.dim||1;
+    const rest=()=>{pos=z;pic();lb.innerHTML=s.art||''};if(cut||a===z||BR.calm()){rest();return}
+    const t0=performance.now(),d=Math.min(1600,Math.abs(z-a)*130),f=t=>{if(!root.isConnected)return;const u=Math.min(1,(t-t0)/d);pos=a+(z-a)*u;pic();if(u<1)raf=requestAnimationFrame(f);else rest()};raf=requestAnimationFrame(f)}
+  const film=k=>{if(!root.isConnected||k>=steps.length)return;go(k);timer=setTimeout(()=>film(k+1),3000)};
+  root.addEventListener('input',e=>{if(e.target.matches('[data-sl]')){stop();go(+e.target.value)}});
+  root.addEventListener('click',e=>{const s=e.target.closest('[data-st]');if(s){stop();go(Math.max(0,Math.min(steps.length-1,i+ +s.dataset.st)));return}
+    if(e.target.closest('[data-pl]')){stop();pos=0;film(0)}});
+  go(0);return stop;
+}
+
 /* ---------- bacteriophage cycle ---------- */
-const phage=(x,y,s,o)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o||1}"><path d="M0-22 11-15V-3L0 4-11-3v-12z" fill="#ffc24a" stroke="#ffe2a3" stroke-width="1.5"/><path d="M0 4v18M0 22l-10 9M0 22l10 9M0 15l-8 5M0 15l8 5" stroke="#ffe2a3" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>`;
-const bact=(dash,inner)=>`<rect x="70" y="118" width="260" height="104" rx="52" fill="#38c6f8" fill-opacity=".13" stroke="#7fd8fb" stroke-width="3"${dash?' stroke-dasharray="14 12"':''}/>${inner}`;
-const bdna=(o,frag)=>`<path d="M150 170c12-30 34-24 36-4s24 28 40 6 22-32 30-6-16 36-40 26-26 6-40 2-34-6-26-24z" fill="none" stroke="#ff6fb5" stroke-width="3" opacity="${o}"${frag?' stroke-dasharray="6 9"':''}/>`;
 LABS.virus={title:'اختطاف خلية: دورة تكاثر الفايروس',ch:3,desc:'تابع البلعم البكتيري وهو يتصل ببكتريا القولون، يخترقها، يسيطر عليها، ويتحرر منها بخمس مراحل. وبالأخير شوف مرحلة التكامل.',mount(root){
-  return stepLab(root,[
-   {n:'1. مرحلة الاتصال',art:bact(0,bdna(1))+phage(200,86,1)+stx(310,70,'فايروس')+stx(110,104,'الخلية البكتيرية','#9fdcfb'),t:'يقترب الفيروس من الخلية البكتيرية، وعندما يصبح بتماس معها <b>تلتصق الألياف الموجودة في ذنبه</b> بمواقع خاصة على الجدار الخلوي للمضيف.'},
-   {n:'2. مرحلة الاختراق',art:bact(0,bdna(1))+phage(200,86,1)+'<path d="M200 108q-8 16 4 28t-6 30" stroke="#ffd54a" stroke-width="3.5" fill="none" stroke-linecap="round"/>'+stx(250,150,'DNA الفيروس','#ffd54a',11),t:'يفرز ذنب الفيروس <b>إنزيماً يضعف الروابط الكيميائية</b> في جدار الخلية عند منطقة الالتصاق، فيتكون ثقب يدخل من خلاله <b>DNA الفيروس</b> إلى داخل المضيف.'},
-   {n:'3. مرحلة التخليق أو البناء',art:bact(0,bdna(.45,true))+phage(200,86,1,.3)+[[120,150],[150,196],[236,150],[270,190]].map(p=>`<path d="M${p[0]} ${p[1]}q7-9 14 0t14 0" stroke="#ffd54a" stroke-width="3" fill="none"/>`).join('')+[[115,180],[185,150],[210,200],[290,160],[250,205],[160,170]].map(p=>`<path d="M${p[0]} ${p[1]-6}l5 3v6l-5 3-5-3v-6z" fill="#ffc24a"/>`).join(''),t:'يستنسخ DNA الفيروس <b>mRNA الفيروس</b> اللازم لبناء إنزيمات تحليل DNA و mRNA البكتريا. فتصبح <b>الآلية البكتيرية</b> لتكوين البروتين وإنتاج الطاقة تحت سيطرة DNA الفيروس، وتصنع له حامضاً نووياً وبروتينات جديدة.'},
-   {n:'4. مرحلة الإنضاج',art:bact(0,'')+[[118,172],[158,158],[200,176],[242,158],[282,172],[200,146]].map(p=>phage(p[0],p[1],.5)).join(''),t:'تنتظم جزيئات البروتين لتكوّن <b>أغطية بروتينية</b> حول جزيئات الحامض النووي للفيروس، ويتكون <b>100 إلى 200</b> فيروس جديد.'},
-   {n:'5. مرحلة التحرر',art:bact(1,'')+[[56,92],[138,66],[254,62],[346,96],[356,206],[44,204],[190,170],[240,180]].map(p=>phage(p[0],p[1],.55)).join(''),t:'تقود الفيروسات المتكونة إلى <b>تحلل الخلية البكتيرية</b> المضيفة، وتتحرر لتصيب بكتريا أخرى غير مصابة. تستغرق العملية كاملة نحو <b>25 دقيقة</b>.'},
-   {n:'مرحلة التكامل (دورة التحلل والاندماج)',art:bact(0,bdna(1)+'<path d="M186 166s24 28 40 6" stroke="#ffd54a" stroke-width="6" fill="none" stroke-linecap="round"/>')+stx(206,214,'بلعم أولي','#ffd54a'),t:'هنا لا تتحطم البكتريا: <b>يندمج DNA الفيروس مع DNA البكتريا</b> بدون تحطيم DNA البكتريا، ويسمى DNA الفيروس عندئذ <b>البلعم الأولي</b>. ويتضاعف DNA الراشح مع تكاثر البكتريا.'}
-  ],{h:250});
+  return filmLab(root,[
+   {n:'1. مرحلة الاتصال',art:stx(292,48,'فايروس')+stx(86,102,'الخلية البكتيرية','#9fdcfb'),t:'يقترب الفيروس من الخلية البكتيرية، وعندما يصبح بتماس معها <b>تلتصق الألياف الموجودة في ذنبه</b> بمواقع خاصة على الجدار الخلوي للمضيف.'},
+   {n:'2. مرحلة الاختراق',art:stx(262,132,'DNA الفيروس','#ffd54a',12),t:'يفرز ذنب الفيروس <b>إنزيماً يضعف الروابط الكيميائية</b> في جدار الخلية عند منطقة الالتصاق، فيتكون ثقب يدخل من خلاله <b>DNA الفيروس</b> إلى داخل المضيف.'},
+   {n:'3. مرحلة التخليق أو البناء',art:stx(200,240,'mRNA الفيروس والبروتينات الجديدة','#ffd54a',12),t:'يستنسخ DNA الفيروس <b>mRNA الفيروس</b> اللازم لبناء إنزيمات تحليل DNA و mRNA البكتريا. فتصبح <b>الآلية البكتيرية</b> لتكوين البروتين وإنتاج الطاقة تحت سيطرة DNA الفيروس، وتصنع له حامضاً نووياً وبروتينات جديدة.'},
+   {n:'4. مرحلة الإنضاج',art:stx(200,240,'فيروسات جديدة داخل الخلية','#ffd54a',12),t:'تنتظم جزيئات البروتين لتكوّن <b>أغطية بروتينية</b> حول جزيئات الحامض النووي للفيروس، ويتكون <b>100 إلى 200</b> فيروس جديد.'},
+   {n:'5. مرحلة التحرر',art:stx(200,240,'تتحلل الخلية وتتحرر الفيروسات','#ffd54a',12),t:'تقود الفيروسات المتكونة إلى <b>تحلل الخلية البكتيرية</b> المضيفة، وتتحرر لتصيب بكتريا أخرى غير مصابة. تستغرق العملية كاملة نحو <b>25 دقيقة</b>.'},
+   {n:'مرحلة التكامل (دورة التحلل والاندماج)',art:stx(200,104,'بلعم أولي','#ffd54a',13),t:'هنا لا تتحطم البكتريا: <b>يندمج DNA الفيروس مع DNA البكتريا</b> بدون تحطيم DNA البكتريا، ويسمى DNA الفيروس عندئذ <b>البلعم الأولي</b>. ويتضاعف DNA الراشح مع تكاثر البكتريا.'}
+  ],{h:250,px:'vi_',cut:5});
 }};
 
 /* ---------- binary fission ---------- */
-const fisArt=k=>{const cy=120,H=84,cx=200,chr=(x,sc)=>`<path transform="translate(${x} ${cy}) scale(${sc||1})" d="M-22 0c4-18 16-14 18-2s10 16 18 4 10-18 14-4-8 20-20 14-12 4-20 2-14-4-10-14z" fill="none" stroke="#ff6fb5" stroke-width="3"/>`,
-  cell=(x,w)=>`<rect x="${x-w/2}" y="${cy-H/2}" width="${w}" height="${H}" rx="${H/2}" fill="#38c6f8" fill-opacity=".14" stroke="#7fd8fb" stroke-width="3"/>`;
-  if(k===4)return cell(112,128)+chr(112)+cell(288,128)+chr(288);
-  const W=[150,196,236,270][k],d=k===2?12:k===3?30:0,top=cy-H/2,bot=cy+H/2;
-  const notch=d?`<polygon points="${cx-d*.8},${top-5} ${cx},${top+d} ${cx+d*.8},${top-5}" fill="#0A0C16"/><polygon points="${cx-d*.8},${bot+5} ${cx},${bot-d} ${cx+d*.8},${bot+5}" fill="#0A0C16"/><polyline points="${cx-d*.8},${top} ${cx},${top+d} ${cx+d*.8},${top}" fill="none" stroke="#7fd8fb" stroke-width="3" stroke-linejoin="round"/><polyline points="${cx-d*.8},${bot} ${cx},${bot-d} ${cx+d*.8},${bot}" fill="none" stroke="#7fd8fb" stroke-width="3" stroke-linejoin="round"/>`:'';
-  return cell(cx,W)+notch+(k<2?chr(cx,k?1.1:1):chr(cx-(k===2?40:70),.85)+chr(cx+(k===2?40:70),.85));
-};
 LABS.fission={title:'الانشطار الثنائي في البكتريا',ch:3,desc:'خمس خطوات تتحول بيها خلية بكتيرية وحدة إلى خليتين متماثلتين. اسحب الشريط وتابع الكروموسوم.',mount(root){
-  return stepLab(root,[
-   {n:'1. الاتصال بالغشاء',art:fisArt(0)+stx(200,210,'كروموسوم واحد','#ff9ec2'),t:'يحصل <b>اتصال للكروموسوم البكتيري</b> في مواقع معينة من غشاء الخلية، مما يؤشر إلى أن الخلية البكتيرية مهيأة للانقسام.'},
-   {n:'2. توسع الخلية',art:fisArt(1),t:'تتهيأ الخلية للانشطار الثنائي <b>بتوسع جدار الخلية وغشائها</b> وبالتالي الخلية بأكملها.'},
-   {n:'3. تضاعف DNA',art:fisArt(2)+stx(200,210,'كروموسومان متماثلان','#ff9ec2'),t:'ينتج تضاعف DNA الخلية <b>كروموسومين متماثلين</b>، وفي الوقت نفسه يبدأ جدار الخلية وغشاؤها <b>بالتخصر</b>.'},
-   {n:'4. انسحاب الكروموسومين',art:fisArt(3),t:'كنتيجة لاستطالة الخلية <b>ينسحب الكروموسومان في اتجاهين متعاكسين</b>، ويتوزع السايتوبلازم ويزداد تخصر الخلية.'},
-   {n:'5. خليتان متماثلتان',art:fisArt(4),t:'تنقسم الخلية لتنتج <b>خليتين متماثلتين</b>.'}
-  ],{k:'الخطوة'});
+  return filmLab(root,[
+   {n:'1. الاتصال بالغشاء',art:stx(200,182,'كروموسوم واحد','#ff9ec2'),t:'يحصل <b>اتصال للكروموسوم البكتيري</b> في مواقع معينة من غشاء الخلية، مما يؤشر إلى أن الخلية البكتيرية مهيأة للانقسام.'},
+   {n:'2. توسع الخلية',art:'',t:'تتهيأ الخلية للانشطار الثنائي <b>بتوسع جدار الخلية وغشائها</b> وبالتالي الخلية بأكملها.'},
+   {n:'3. تضاعف DNA',art:stx(200,182,'كروموسومان متماثلان','#ff9ec2'),t:'ينتج تضاعف DNA الخلية <b>كروموسومين متماثلين</b>، وفي الوقت نفسه يبدأ جدار الخلية وغشاؤها <b>بالتخصر</b>.'},
+   {n:'4. انسحاب الكروموسومين',art:'',t:'كنتيجة لاستطالة الخلية <b>ينسحب الكروموسومان في اتجاهين متعاكسين</b>، ويتوزع السايتوبلازم ويزداد تخصر الخلية.'},
+   {n:'5. خليتان متماثلتان',art:stx(200,182,'خليتان متماثلتان','#9fdcfb'),t:'تنقسم الخلية لتنتج <b>خليتين متماثلتين</b>.'}
+  ],{k:'الخطوة',h:200,px:'fi_',box:[12,6,376,188]});
 }};
 
 /* ---------- double fertilisation film ---------- */
@@ -3511,16 +3533,16 @@ const shoe=(R,n,r,c,cx,cy)=>{cx=cx||200;cy=cy||122;let s='';for(let k=0;k<n;k++)
 const ring=(R,n,r,c)=>{let s='';for(let k=0;k<n;k++){const a=k/n*Math.PI*2;s+=cel((200+R*Math.sin(a)).toFixed(1),(118+R*Math.cos(a)).toFixed(1),r,c)}return s};
 
 LABS.cleave={title:'من زيجة إلى أعضاء',ch:4,desc:'فيلم مراحل التكوين الجنيني: الإخصاب، التفلج، الأريمة، التمعد، والتعضي. اسحب الشريط وشوف شلون تتحول خلية وحدة إلى طبقات جرثومية.',mount(root){
-  return stepLab(root,[
-   {n:'البيضة المخصبة (الزيجة)',art:memb(74)+cel(200,118,62,C4.egg)+stx(200,226,'زيجة 2س','#ffd0e6',14),t:'تتحد البيضة بالحيوان المنوي بعملية <b>الإخصاب</b> فتنتج <b>البيضة المخصبة (Zygote)</b>، أول خلية جنينية. والإخصاب ما هو نهاية التكاثر الجنسي، بل <b>بداية</b> سلسلة تغيرات منظمة.'},
-   {n:'التفلج: فلجتان',art:memb(74)+cel(166,118,33,C4.egg)+cel(234,118,33,C4.egg)+stx(200,226,'انقسام خيطي (اعتيادي)','#ffd0e6',14),t:'يبدأ <b>التفلج</b>: انقسامات خيطية (اعتيادية) متكررة. تنقسم البيضة المخصبة إلى <b>خليتين (فلجتين)</b>. لاحظ: الحجم الكلي ما يكبر، الخلايا تصغر.'},
-   {n:'التفلج: أربع فلجات',art:memb(74)+[[172,90],[228,90],[172,146],[228,146]].map(p=>cel(p[0],p[1],27,C4.egg)).join(''),t:'ثم تنقسم إلى <b>أربع فلجات</b>. كل خلية من هذي تسمى <b>فلجة (Blastomere)</b>.'},
-   {n:'التفلج: ثمان فلجات',art:memb(74)+ring(40,8,19,C4.egg),t:'ثم إلى <b>ثمان فلجات</b>، وبتكرار الانقسامات تتحول البيضة المخصبة إلى كرة من الخلايا.'},
-   {n:'الأريمة (Blastula)',art:memb(78)+ring(62,24,8.5,C4.pink)+stx(200,122,'كرة جوفاء','#ffd0e6',14)+stx(200,226,'أريمة الرميح: سمكها خلية واحدة','#ffd0e6',14),t:'كرة من الخلايا تدعى <b>الأريمة</b>. في <b>الرميح</b> تكون جوفاء سمكها خلية واحدة، وفي <b>الضفدع</b> نصف جوفاء سمكها عدة خلايا، وفي <b>الزواحف والطيور</b> قرص جرثومي على أحد أقطاب البيضة.'},
-   {n:'التمعد: معيدة بطبقتين',art:shoe(72,24,8,C4.blue)+shoe(48,16,7.5,C4.yel)+stx(330,60,'الأديم الظاهر',C4.blue,14)+stx(200,210,'الأديم المتوسط الباطن',C4.yel,14)+'<path d="M300 66L262 82" stroke="#7fd8fb" stroke-width="1.2"/>',t:'بالحركات المكونة للشكل تنطوي الخلايا فيصير الجنين <b>معيدة (Gastrula)</b>. في <b>اللافقريات والحبليات الأولية</b> تتكون من طبقتين: <b>الأديم الظاهر</b> و<b>الأديم المتوسط الباطن</b>.'},
-   {n:'التمعد: ثلاث طبقات جرثومية',art:shoe(76,26,7.5,C4.blue)+shoe(58,20,7,C4.red)+shoe(40,14,6.5,C4.yel)+stx(338,56,'الأديم الظاهر',C4.blue,14)+stx(64,70,'الأديم المتوسط',C4.red,14)+stx(200,222,'الأديم الباطن',C4.yel,14)+'<path d="M306 62L268 80M96 76L150 96" stroke="#9aa3c7" stroke-width="1.2"/>',t:'في أجنة <b>الحبليات الأخرى</b> تتكون المعيدة من <b>ثلاث طبقات</b>: الأديم الظاهر (Ectoderm)، والأديم المتوسط (Mesoderm)، والأديم الباطن (Endoderm).'},
-   {n:'التمايز والتعضي',art:[['الأديم الظاهر',C4.blue,70],['الأديم المتوسط',C4.red,118],['الأديم الباطن',C4.yel,166]].map(l=>`<rect x="268" y="${l[2]-16}" width="112" height="32" rx="9" fill="${l[1]}" fill-opacity=".2" stroke="${l[1]}" stroke-width="1.6"/>`+stx(324,l[2]+5,l[0],l[1],14)).join('')+'<path d="M258 70Q232 70 232 118T258 166M232 118H196" stroke="#9aa3c7" stroke-width="1.6" fill="none"/><path d="M196 118l9-5v10z" fill="#9aa3c7"/>'+[['ظهاري',48],['ضام',90],['عضلي',132],['عصبي',174]].map(l=>`<rect x="40" y="${l[1]-15}" width="132" height="30" rx="9" fill="#dfe4f7" fill-opacity=".08" stroke="#dfe4f7" stroke-opacity=".5"/>`+stx(106,l[1]+5,'نسيج '+l[0],'#dfe4f7',14)).join(''),t:'<b>التمايز:</b> يتحدد مصير الخلايا، مثلاً الخلية العصبية تمتلك محوراً وتشجرات (تمايز نسجي). <b>التعضي:</b> تتمايز الطبقات الجرثومية الثلاث إلى <b>أربعة أنواع رئيسة من الأنسجة</b>: الظهارية والضامة والعضلية والعصبية، والأنسجة تنتظم أعضاء.'}
-  ],{h:240,k:'المرحلة'});
+  return filmLab(root,[
+   {n:'البيضة المخصبة (الزيجة)',art:stx(200,232,'زيجة 2س','#ffd0e6',14),t:'تتحد البيضة بالحيوان المنوي بعملية <b>الإخصاب</b> فتنتج <b>البيضة المخصبة (Zygote)</b>، أول خلية جنينية. والإخصاب ما هو نهاية التكاثر الجنسي، بل <b>بداية</b> سلسلة تغيرات منظمة.'},
+   {n:'التفلج: فلجتان',art:stx(200,232,'انقسام خيطي (اعتيادي)','#ffd0e6',14),t:'يبدأ <b>التفلج</b>: انقسامات خيطية (اعتيادية) متكررة. تنقسم البيضة المخصبة إلى <b>خليتين (فلجتين)</b>. لاحظ: الحجم الكلي ما يكبر، الخلايا تصغر.'},
+   {n:'التفلج: أربع فلجات',art:'',t:'ثم تنقسم إلى <b>أربع فلجات</b>. كل خلية من هذي تسمى <b>فلجة (Blastomere)</b>.'},
+   {n:'التفلج: ثمان فلجات',art:'',t:'ثم إلى <b>ثمان فلجات</b>، وبتكرار الانقسامات تتحول البيضة المخصبة إلى كرة من الخلايا.'},
+   {n:'الأريمة (Blastula)',art:stx(200,232,'أريمة الرميح: كرة جوفاء سمكها خلية واحدة','#ffd0e6',13),t:'كرة من الخلايا تدعى <b>الأريمة</b>. في <b>الرميح</b> تكون جوفاء سمكها خلية واحدة، وفي <b>الضفدع</b> نصف جوفاء سمكها عدة خلايا، وفي <b>الزواحف والطيور</b> قرص جرثومي على أحد أقطاب البيضة.'},
+   {n:'التمعد: معيدة بطبقتين',art:stx(346,66,'الأديم الظاهر',C4.blue,13)+stx(56,130,'الأديم المتوسط',C4.yel,13)+stx(56,147,'الباطن',C4.yel,13)+'<path d="M308 70L272 84M98 128L166 128" stroke="#dfe4f7" stroke-width="1.2"/>',t:'بالحركات المكونة للشكل تنطوي الخلايا فيصير الجنين <b>معيدة (Gastrula)</b>. في <b>اللافقريات والحبليات الأولية</b> تتكون من طبقتين: <b>الأديم الظاهر</b> و<b>الأديم المتوسط الباطن</b>.'},
+   {n:'التمعد: ثلاث طبقات جرثومية',art:stx(346,60,'الأديم الظاهر',C4.blue,13)+stx(52,92,'الأديم المتوسط',C4.red,13)+stx(346,172,'الأديم الباطن',C4.yel,13)+'<path d="M308 64L272 80M94 96L144 108M308 168L226 136" stroke="#dfe4f7" stroke-width="1.2"/>',t:'في أجنة <b>الحبليات الأخرى</b> تتكون المعيدة من <b>ثلاث طبقات</b>: الأديم الظاهر (Ectoderm)، والأديم المتوسط (Mesoderm)، والأديم الباطن (Endoderm).'},
+   {n:'التمايز والتعضي',dim:.12,art:[['الأديم الظاهر',C4.blue,70],['الأديم المتوسط',C4.red,118],['الأديم الباطن',C4.yel,166]].map(l=>`<rect x="268" y="${l[2]-16}" width="112" height="32" rx="9" fill="${l[1]}" fill-opacity=".2" stroke="${l[1]}" stroke-width="1.6"/>`+stx(324,l[2]+5,l[0],l[1],14)).join('')+'<path d="M258 70Q232 70 232 118T258 166M232 118H196" stroke="#9aa3c7" stroke-width="1.6" fill="none"/><path d="M196 118l9-5v10z" fill="#9aa3c7"/>'+[['ظهاري',48],['ضام',90],['عضلي',132],['عصبي',174]].map(l=>`<rect x="40" y="${l[1]-15}" width="132" height="30" rx="9" fill="#dfe4f7" fill-opacity=".08" stroke="#dfe4f7" stroke-opacity=".5"/>`+stx(106,l[1]+5,'نسيج '+l[0],'#dfe4f7',14)).join(''),t:'<b>التمايز:</b> يتحدد مصير الخلايا، مثلاً الخلية العصبية تمتلك محوراً وتشجرات (تمايز نسجي). <b>التعضي:</b> تتمايز الطبقات الجرثومية الثلاث إلى <b>أربعة أنواع رئيسة من الأنسجة</b>: الظهارية والضامة والعضلية والعصبية، والأنسجة تنتظم أعضاء.'}
+  ],{h:240,k:'المرحلة',px:'cl_',n:7,box:[92,8,216,216]});
 }};
 
 /* ---------- twins builder ---------- */
@@ -4436,21 +4458,21 @@ const badge=(t,c='#FFD54A',tc='#1B1400')=>{const w=t.length*7.4+16;return `<rect
 const dots=(pts,r,c)=>pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
 
 /* ---------- النقل الفعّال ---------- */
-{const W=420,H=300,heads=[];for(let x=10;x<=410;x+=16){if(x>270&&x<330)continue;heads.push(`<circle cx="${x}" cy="122" r="6" fill="#FF9CC5"/><path d="M${x-2.5},128v20M${x+2.5},128v20" stroke="#FFC9DF" stroke-width="1.4"/><circle cx="${x}" cy="178" r="6" fill="#FF9CC5"/><path d="M${x-2.5},172v-20M${x+2.5},172v-20" stroke="#FFC9DF" stroke-width="1.4"/>`)}
+{const W=420,H=300,ball=(k,r)=>`<image href="assets/3d/ba_${k}.webp" x="${-r*1.09}" y="${-r*1.09}" width="${r*2.18}" height="${r*2.18}"/>`,balls=P=>P.map(([x,y])=>`<g transform="translate(${x},${y})">${ball('A',10)}</g>`).join('');
  PR.active={t:'النقل الفعّال خطوة خطوة',w:W,h:H,
-  bg:bgDark(W,H)+heads.join('')+tx(86,32,'خارج الخلية · تركيز واطئ',{fs:12.5})+tx(86,292,'داخل الخلية · تركيز عالٍ',{fs:12.5})+dots([[60,74],[176,56],[230,88]],8,'#3DDC97')+dots([[40,220],[80,250],[130,214],[170,262],[210,226],[350,214],[390,256],[120,268],[60,276]],8,'#3DDC97'),
-  objs:[{id:'car',x:300,y:128,svg:`<rect x="-24" y="-30" width="48" height="60" rx="18" fill="#B79CFF" fill-opacity=".9" stroke="#EDE5FF" stroke-width="2"/><path d="M-11,-30q11,13 22,0" stroke="#5B3FA8" stroke-width="3" fill="none"/>`},
-   {id:'mol',x:300,y:60,svg:`<circle r="9" fill="#3DDC97" stroke="#D6FFEB" stroke-width="2"/>`},
+  bg:bgDark(W,H)+'<image href="assets/3d/pm_a.webp" x="0" y="105" width="420" height="90"/>'+tx(86,32,'خارج الخلية · تركيز واطئ',{fs:12.5})+tx(86,292,'داخل الخلية · تركيز عالٍ',{fs:12.5})+balls([[60,74],[176,56],[230,88]])+balls([[40,220],[80,250],[130,214],[170,262],[210,226],[350,214],[390,256],[120,268],[60,276]]),
+  objs:[{id:'car',x:300,y:140,svg:`<image href="assets/3d/carrier.webp" x="-35" y="-45" width="70" height="90"/>`},
+   {id:'mol',x:300,y:60,svg:ball('A',11.5)},
    {id:'atp',x:388,y:262,svg:badge('ATP')},{id:'adp',x:350,y:150,o:0,svg:badge('ADP + طاقة','#FF8A3D','#fff')},
    {id:'sp',x:300,y:150,o:0,s:.2,svg:`<path d="M0,-22L5,-6L22,0L5,6L0,22L-5,6L-22,0L-5,-6Z" fill="#FFE08A"/>`}],
   steps:[
    {ph:'النقل الفعّال',s:'برة الخلية التركيز واطئ (جزيئات قليلة)، وجوّا عالي (جزيئات كثيرة). الخلية تريد تسحب جزيئة لجوّا <b>ضد منحدر التركيز</b>.',tip:'الانتشار ينزل ويه التيار ببلاش. النقل الفعّال يصعد ضده، فلازم يدفع طاقة.',dur:700,lb:[['المادة الحاملة',370,92,320,110]]},
-   {s:'الجزيئة تقترب وتتحد بـ<b>المادة الحاملة</b> على السطح الخارجي للغشاء.',set:{mol:{y:104}}},
+   {s:'الجزيئة تقترب وتتحد بـ<b>المادة الحاملة</b> على السطح الخارجي للغشاء.',set:{mol:{y:94}}},
    {s:'الخلية تصرف طاقة: جزيئة <b>ATP</b> توصل للحامل.',set:{atp:{x:342,y:150}}},
    {s:'ATP يتحلل إلى ADP وتتحرر <b>طاقة</b>.',set:{atp:{o:0,s:.5},adp:{o:1},sp:{o:1,s:1,r:45}}},
-   {s:'بالطاقة يتحرك الحامل عبر الغشاء نحو السطح الداخلي، وياه الجزيئة.',set:{car:{y:172},mol:{y:198},sp:{o:0,s:.3},adp:{x:376,y:244,o:.75}},dur:1700},
+   {s:'بالطاقة يتحرك الحامل عبر الغشاء نحو السطح الداخلي، وياه الجزيئة.',set:{car:{y:160},mol:{y:206},sp:{o:0,s:.3},adp:{x:376,y:244,o:.75}},dur:1700},
    {s:'الجزيئة تنفصل داخل السايتوبلازم، فيزيد تركيزها جوّا.',set:{mol:{x:252,y:242}}},
-   {s:'الحامل يرجع للسطح الخارجي، جاهز ينقل جزيئة جديدة.',set:{car:{y:128},adp:{o:0}}}],
+   {s:'الحامل يرجع للسطح الخارجي، جاهز ينقل جزيئة جديدة.',set:{car:{y:140},adp:{o:0}}}],
   quiz:[['النقل الفعّال ينقل المواد من:','التركيز الواطئ للعالي','التركيز العالي للواطئ','ما يعتمد على التركيز'],['الطاقة بالنقل الفعّال تجي من:','ATP','الضوء مباشرة','الانتشار'],['المادة اللي تتحد بالجزيئة وتعبر بيها الغشاء:','المادة الحاملة','الفجوة العصارية','الجسيم الحال']]};}
 
 /* ---------- الأكل والشرب والإخراج الخلوي ---------- */
