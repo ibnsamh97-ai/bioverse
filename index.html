@@ -1415,6 +1415,10 @@ body.gated header.top,body.gated #dock,body.gated #app{visibility:hidden}
 
 .g-got{display:grid;gap:10px;padding:16px;border-radius:22px;background:rgba(127,140,190,.14);text-align:center}.g-got>b{font-weight:800}.g-got>div{display:flex;gap:10px;justify-content:center}.g-got span{flex:1;font-size:.9375rem;line-height:1.5}.g-got i{display:block;font:800 1.75rem/1.2 var(--f-d,inherit);font-style:normal}.g-got small{font-size:.875rem;opacity:.8}
 
+.g-why{width:100%;margin:6px 0;padding:18px;border-radius:24px;background:color-mix(in srgb,currentColor 7%,transparent);text-align:start}
+.g-why>b{display:block;font-size:1.0625rem}.g-why>small{display:block;margin:2px 0 12px;color:var(--g-mut);font-size:.875rem;line-height:1.6}
+.g-why>div{display:grid;gap:8px}.g-why a{display:flex;align-items:center;min-height:46px;padding:8px 16px;border-radius:16px;background:color-mix(in srgb,currentColor 9%,transparent);color:inherit;font-weight:600;font-size:.9375rem;text-decoration:none}
+
 /* ===================================================================
    BioVerse visual layer (2026 redesign)
    World: the microscope image. Each chapter is one real way of looking at life
@@ -2388,6 +2392,16 @@ body:has(.mn-bg) #dock{z-index:75}#dock a[aria-expanded="true"] .ic{background:v
 .gf-g a{display:grid;gap:4px;justify-items:center;align-content:start;padding:14px 6px;border-radius:20px;background:var(--glass2);text-align:center}
 .gf-g b{font:800 1.5rem/1.2 var(--f-d)}.gf-g small{font-size:.875rem;line-height:1.5}
 @media (min-width:900px){.lsv .cv{grid-column:span 2}.lsv .cv:nth-child(-n+2){grid-column:span 3}.lsv .cv .cov{min-height:236px}}
+
+/* رأيك */
+.say-k{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 22px}
+.say-k button{display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 16px;border:2px solid transparent;border-radius:20px;background:var(--solid);color:var(--fg);box-shadow:var(--sh);text-align:start;cursor:pointer}
+.say-k svg{flex:none;width:22px;height:22px}.say-k b{font-size:.9375rem;line-height:1.35}
+.say-k [aria-checked=true]{border-color:var(--ac)}
+.say-l{display:block;margin-bottom:8px;font-weight:700}
+.say textarea.inp{font:inherit;line-height:1.7;resize:vertical;border-radius:20px;padding:14px 16px}
+.say-b{width:100%;min-height:54px;margin-top:14px;justify-content:center}.say-b svg{width:22px;height:22px}
+.say-n{margin-top:10px;text-align:center;font-size:.875rem}
 
 /* ===== قراءة الدرس ===== */
 .rd [data-c]{--cd:#1F5FE0}.rd [data-c="2"]{--cd:#B81F54}.rd [data-c="3"]{--cd:#117A48}.rd [data-c="4"]{--cd:#A4480A}.rd [data-c="5"]{--cd:#5E3BD0}
@@ -7255,6 +7269,7 @@ function vHome(){
   ${cpBanner()}
   ${midOn()?'':`<section class="hpn"><a class="hr" href="#bank"><span class="hr-t t3">${ic('target')}</span><span><b>${kn?`تعرف ${kn} من ${REPG.length} سؤال يتكرر`:`${REPG.length} سؤال يتكرر بالوزاري`}</b><i class="hr-b" role="img" aria-label="${kn} من ${REPG.length}"><i style="width:${Math.max(kn?3:0,kn/REPG.length*100)}%"></i></i><small>${kn?'هدفك تعرفهن كلهن قبل الامتحان':'هدفك تعرف أجوبتهن كلهن'}</small></span>${ic('left')}</a></section>`}
   ${homeApps()}
+  <section class="hpn" style="margin-top:16px">${sayRow()}</section>
   <nav class="hf"><a href="developer/">المطوّر: مؤمن العبيدي</a></nav>
   <footer class="credit"><span>المادة من كتاب علم الأحياء للصف السادس العلمي</span></footer>`;
   BR.live(app);cpWin();cpSend().catch(e=>console.error('[cp]',e));
@@ -7390,6 +7405,23 @@ function gfHome(L){const s=gfStat();if(!s.les&&s.kn<3){const row=(h,i,c,t,d)=>`<
     return `<section class="hpn gf-n"><h2>شنو تستفاد من بايوڤيرس؟</h2>${row('#bank','doc','t2','تعرف شنو يتكرر بالوزاري',`${REPG.length} سؤال متكرر ويه أجوبتها، الأكثر تكرار بالأول`)}${row('#'+L.id,'book','t3','تفهم الدرس بدقايق',gfLine(L))}${row('#real','pen','t2','تمتحن نفسك قبل الامتحان','ورقة كاملة ووقت، وتطلعلك درجتك')}</section>`}
   return `<section class="hpn gf-s"><h2>حصيلتك لحد هسه</h2><div class="gf-g"><a href="#lessons"><b class="num">${s.les}</b><small>درس خلّصته</small></a><a href="#bank"><b class="num">${s.rd}</b><small>سؤال وزاري قريت جوابه</small></a><a href="#bank"><b class="num">${s.kn}</b><small>سؤال حفظت جوابه</small></a></div>${s.cov>=3?`<p class="gf-p">دروسك غطّت ${gfPct(s.cov)}% من أسئلة الوزاري كلها.</p>`:""}</section>`}
 document.addEventListener('click',e=>{const h=e.target.closest('[data-act="ch-open"]');if(h&&!e.target.closest('a,button'))location.hash='#'+h.dataset.v});
+
+/* ===== رأيك: the student tells the owner what to add, remove or fix. It opens WhatsApp with his words ready, so the owner can answer him. Nothing is stored. ===== */
+const SAY=[['add','star','ضيفوا شي','شنو تحب نضيف؟','مثلاً: أريد شرح فيديو لكل درس'],['del','x','شيلوا شي','شنو الما تحتاجه أو يزعجك؟','مثلاً: القائمة بيها أقسام هواية'],['fix','warn','عندي مشكلة','شنو صار وياك؟','مثلاً: المختبر ما يفتح عندي'],['pay','chat','الاشتراك والدفع','شنو اللي موگفك؟','مثلاً: ما عندي زين كاش، شلون أدفع؟']];
+let SAYK='add',SAYT='';
+const saySub=()=>SUBJ==='phys'?'الفيزياء':SUBJ==='chem'?'الكيمياء':'الأحياء';
+const sayMsg=()=>`هلا مؤمن، رأيي ببايوڤيرس (${saySub()})\n${SAY.find(x=>x[0]===SAYK)[2]}: ${SAYT.trim()}${rxCode()?`\nرمز الحساب: ${rxCode()}`:''}`;
+function vSay(k){if(k&&SAY.some(x=>x[0]===k))SAYK=k;const s=SAY.find(x=>x[0]===SAYK);setAc(0);app.className='wrap narrow say';
+  app.innerHTML=`<a class="back" href="#home">${ic('right')} الرئيسية</a><div class="phead"><h1>گلنا رأيك</h1><p>شنو نضيف، شنو نشيل، وشنو يزعجك. رسالتك توصل لمؤمن مباشرة، وهو يرد عليك.</p></div>
+  <div class="say-k" role="radiogroup" aria-label="نوع الرسالة">${SAY.map(x=>`<button role="radio" aria-checked="${x[0]===SAYK}" data-act="say-k" data-v="${x[0]}">${ic(x[1])}<b>${x[2]}</b></button>`).join('')}</div>
+  <label class="say-l" for="say-t">${s[3]}</label><textarea class="inp" id="say-t" rows="5" maxlength="600" placeholder="${s[4]}">${esc(SAYT)}</textarea>
+  <button class="btn pri say-b" data-act="say-go">${BR.WAI} أرسلها بالواتساب</button><p class="mut say-n">يفتح الواتساب والرسالة مكتوبة، بس اضغط إرسال.</p>`;
+  $('#say-t').addEventListener('input',e=>SAYT=e.target.value)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act^="say-"]');if(!t)return;
+  if(t.dataset.act==='say-k'){vSay(t.dataset.v);const b=$(`[data-act="say-k"][data-v="${SAYK}"]`);if(b)b.focus({preventScroll:true})}
+  else if(!SAYT.trim()){toast('اكتب رأيك أول');$('#say-t').focus()}
+  else{const u=BR.wa(sayMsg()),w=window.open(u,'_blank');if(!w)location.href=u}});
+const sayRow=()=>`<a class="hr" href="#say"><span class="hr-t t5">${ic('chat')}</span><span><b>گلنا رأيك</b><small>شنو نضيف وشنو نشيل؟ مؤمن يرد عليك</small></span>${ic('left')}</a>`;
 
 /* ===== نصف السنة: أول دقيقة، خطة لحد الامتحان، وتذكير =====
    Why (admin funnel, 25 Dec 2026): 138 came in, 83 opened a lesson, 17 finished one, 17 came back on another day.
@@ -7588,7 +7620,7 @@ const MENU=()=>{const U=window.BVG;return [
  ['تدرّب وراجع',[['five','doc','أسئلة اليوم'],['review','cards','مراجعة اليوم'],['mistakes','warn','أخطائي'],['quick','clock','اختبار 5 دقايق'],['whatif','bulb','ماذا لو؟'],['order','cards','رتّبها']]],
  ['تنافس',[CPON?['chal','cup','المسابقات']:['chal','star','الفعاليات'],CPON?['league','target','الترتيب']:0,['event',CPON?'star':'bolt','فعالية اليوم'],['duel','bolt','تحدّى صديقك'],['groups','user',S.grp?'مجموعتي':'مجموعة دراسة'],['survive','fire','وضع النجاة']]],
  ['حسابي',[['me','user','ملفي'],['scope','pin','وين واصل؟'],midOn()?['mid','cal','نصف السنة']:0,['plan','map','خطتي'],['map','eye','نقاط ضعفي'],['summary','doc','ملخصي'],['notes','pen','ملاحظاتي'],['focus','clock','مؤقت الدراسة'],['web','net','شبكة الكتاب'],U&&U.plans&&!(U.user&&U.user.admin)?['plans','star','الاشتراك']:0]],
- ['مساعدة',[['!wn','bulb','شنو أدرس هسة؟'],['!coach','play','علّمني المنصة'],['guide','help','شرح الأقسام']]]].map(g=>[g[0],g[1].filter(Boolean)])};
+ ['مساعدة',[['!wn','bulb','شنو أدرس هسة؟'],['!coach','play','علّمني المنصة'],['guide','help','شرح الأقسام'],['say','chat','گلنا رأيك']]]].map(g=>[g[0],g[1].filter(Boolean)])};
 const mnSq=x=>{const b=x[0][0]==='!',on=!b&&(location.hash||'#home').slice(1)===x[0];return `<${b?`button data-act="${x[0].slice(1)}"`:`a href="#${x[0]}"${on?' aria-current="page"':''}`}>${ic(x[1])}<span>${x[2]}</span></${b?'button':'a'}>`};
 const mnBody=()=>{const nm=nameOf(),U=window.BVG&&BVG.user,c=rxCode();return `<div class="mn-top"><a class="mn-u" href="#me"><span class="mn-a">${U&&U.photo?`<img src="${esc(U.photo)}" alt="" referrerpolicy="no-referrer">`:esc(nm.slice(0,1)||'ب')}</span><span><b>${esc(nm||'ملفي')}</b><small>${c?`رمز الحساب <span class="num" dir="ltr">${c}</span>`:'ملفي وإعداداتي'}</small></span></a><a class="mn-s" href="#search" aria-label="ابحث">${ic('srch')}</a></div>
   ${MENU().map(([t,L])=>`<section class="mn-g"><h2>${t}</h2><div class="mn-x">${L.map(mnSq).join('')}</div></section>`).join('')}<div class="mn-wa">${BR.waBtn('تواصل ويانا واتساب','للأسئلة والاشتراك والمشاكل')}</div><p class="mn-d"><a href="developer/">المطوّر: مؤمن العبيدي</a></p>`};
@@ -7937,6 +7969,7 @@ function vMe(){
     ${cs.length?fold('ct','doc','t2','شهاداتي',arN(cs.length,'شهادة وحدة','شهادتين','شهادات','شهادة'),`<div class="cert-row">${cs.map(c=>`<button class="btn sm${AXS.certs[c.key]?' pri':''}" data-act="${c.kind==='exam'?'ax-cert':'ch-cert'}" ${c.kind==='exam'?`data-id="${c.key}"`:`data-v="${c.kind==='book'?'book':c.key.slice(2)}"`}>${ic('star')} ${esc(c.title)}${c.kind==='exam'?` <span class="num">${c.score}/${c.max}</span>`:''}</button>`).join('')}</div>`):''}
     ${link('album','cards','t1','ألبوم البطاقات','كل بطاقة تنفتح ويا درسها')}${link('notes','pen','t5','ملاحظاتي','واللي ظلّلته بالدروس')}
     ${fold('rp','eye','t2','تقرير لأهلك','رابط يشوفون بيه تقدمك',reportCard())}</div></section>
+  <section class="hpn" style="margin-top:16px">${sayRow()}</section>
   ${window.BVG&&BVG.meHtml?BVG.meHtml():''}
   <section class="sec"><h2>الإعدادات</h2><div class="hpn">${sw('theme',isDark()?'moon':'sun','الوضع الداكن',isDark())}${sw('snd','bolt','الأصوات',S.snd!==false)}
     ${fold('sk','star','','لون المنصة','ألوان تنفتح ويا مستواك',skinsHtml())}
@@ -8007,6 +8040,7 @@ function route(keep){
   else if(/^prep-[1-5]$/.test(h))vPrep(+h.slice(5));
   else if(/^sum-[1-5]$/.test(h))vSum(+h.slice(4));
   else if(h==='guide')vGuide();
+  else if(h==='say'||h.startsWith('say-'))vSay(h.slice(4));
   else if(h==='mid')vMid();
   else if(h==='start')vStart();
   else if(/^q-[a-z0-9]+$/.test(h))vQ(h.slice(2));
@@ -8299,6 +8333,8 @@ const HOWTO='<ol class="g-how"><li>اختار الاشتراك ودزّلنا ا
 /* what he did while it was open, from this device's own record of his work (all three subjects) */
 function gotBox(){let les=0,kn=0;for(const k of ['bioverse-v1','bioverse-ph-v1','bioverse-ch-v1'])try{const o=JSON.parse(localStorage.getItem(k)||'{}');les+=Object.keys(o.done||{}).length;kn+=Object.values(o.kn||{}).filter(v=>v===1).length}catch(e){}
   if(!les&&!kn)return '';return `<div class="g-got"><b>هذا اللي سويته لحد هسه</b><div>${[[les,'درس خلّصته'],[kn,'سؤال وزاري تعرف جوابه']].filter(x=>x[0]).map(x=>`<span><i class="num">${x[0]}</i>${x[1]}</span>`).join('')}</div><small>كله محفوظ، وتكمل من نفس المكان.</small></div>`}
+const WHYS=['ما عندي زين كاش ولا سوبر كي','السعر ما يناسبني','أريد أسأل أهلي أول','المنصة ناقصها شي'];
+const whyBox=u=>`<div class="g-why"><b>شنو اللي موگفك؟</b><small>اختار، وتوصل لمؤمن على الواتساب ويلگى وياك حل.</small><div>${WHYS.map(w=>`<a target="_blank" rel="noopener" href="${BR.wa(`هلا مؤمن، أريد أكمل ببايوڤيرس بس: ${w}.\nرمز الحساب: ${u.uid.slice(0,6).toUpperCase()}`)}">${w}</a>`).join('')}</div></div>`;
 function vLocked(u,d,why){
   LOCK=[u,d,why];const code=u.uid.slice(0,6).toUpperCase(),left=Math.round((new Date('2027-01-27T00:00:00')-new Date().setHours(0,0,0,0))/864e5); // mid-year exams, same date as mid.js
   if(why!=='blocked')fnTrack(u.uid,'lk');
@@ -8308,7 +8344,7 @@ function vLocked(u,d,why){
     ${why==='blocked'?'':gotBox()}
     ${why==='blocked'?'':planCards(PICK,'g')+PAYL('g')}
     ${planLinks(u,PICK,'g-btn',why)}
-    ${why==='blocked'?'':HOWTO+fqBox(1)}
+    ${why==='blocked'?'':whyBox(u)+HOWTO+fqBox(1)}
     <div class="g-acc"><div><span>الحساب</span><b>${E(u.displayName||'')}</b><small>${E(u.email||'')}</small></div><div class="g-code"><span>رمز الحساب</span><b class="num">${code}</b></div></div>
     <div class="g-row"><button class="g-link" data-g="recheck">فعّلوه؟ حدّث الصفحة</button><button class="g-link" data-g="out">تسجيل خروج</button></div></div>`,'solo');
 }
