@@ -11,6 +11,18 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+/* Google refuses to sign anyone in inside another app's own browser, so the page leaves it at once: Android by intent, Instagram on iPhone by its own link, the rest by Safari's.
+   BVIA is what the sign-in page needs when the app did not let go. Once per tab, so coming back never loops */
+(function(){var u=navigator.userAgent,an=/Android/i.test(u),io=/iPhone|iPad|iPod/i.test(u),a=/Instagram/i.test(u)?'ig':/Barcelona/i.test(u)?'th':/FBAN|FBAV|FB_IAB|Messenger|Orca/i.test(u)?'fb':/Telegram|TikTok|musical_ly|BytedanceWebview|trill|Snapchat|Line\/|WhatsApp|Viber|Twitter|LinkedInApp/i.test(u)||(an&&/; ?wv\)/.test(u))||(io&&!/Safari/i.test(u)&&!navigator.standalone)?'x':'';
+if(!a||!(an||io))return;
+var h=location.hash.slice(1),g=(/[?&]go=([\w-]{1,40})/.exec(location.search)||[])[1]||(/^[\w-]{1,40}$/.test(h)?h:''),p=location.href.split(/[?#]/)[0]+(g?'?go='+g:''),t=p.replace(/^https?:\/\//,''),b=/[?&]nc=1/.test(location.search),
+e=an?'intent://'+t+'#Intent;scheme=https;'+(b?'action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;':'package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(p+(g?'&':'?')+'nc=1')+';')+'end':a==='ig'?'instagram://extbrowser/?url='+encodeURIComponent(p):a==='th'?'barcelona://extbrowser/?url='+encodeURIComponent(p):'x-safari-'+p;
+window.BVIA={app:a,an:an,url:p,esc:e};
+if(/^(cert|report)-/.test(h))return;
+try{if(sessionStorage.getItem('bv-esc'))return;sessionStorage.setItem('bv-esc','1')}catch(x){if(b)return}
+if(an)location.href=e;else document.write('<meta http-equiv="refresh" content="0;url='+e.replace(/&/g,'&amp;')+'">')})();
+</script>
 <title>بايوڤيرس BioVerse، أحياء السادس العلمي</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="منصة دراسة تفاعلية لكتاب علم الأحياء للصف السادس العلمي: دروس، مختبر، رسومات خطوة خطوة، وأسئلة الوزاري 2021 إلى 2026. إعداد مؤمن العبيدي.">
@@ -1419,6 +1431,16 @@ body.gated header.top,body.gated #dock,body.gated #app{visibility:hidden}
 .g-why{width:100%;margin:6px 0;padding:18px;border-radius:24px;background:color-mix(in srgb,currentColor 7%,transparent);text-align:start}
 .g-why>b{display:block;font-size:1.0625rem}.g-why>small{display:block;margin:2px 0 12px;color:var(--g-mut);font-size:.875rem;line-height:1.6}
 .g-why>div{display:grid;gap:8px}.g-why a{display:flex;align-items:center;min-height:46px;padding:8px 16px;border-radius:16px;background:color-mix(in srgb,currentColor 9%,transparent);color:inherit;font-weight:600;font-size:.9375rem;text-decoration:none}
+
+/* sign-in: nothing on the page but the button */
+.g-card.lg{justify-items:center;text-align:center;gap:16px;padding-block:34px 24px}
+.lg-m .wmk{display:block;height:50px;width:auto}
+.lg .ld-cta{max-width:340px;justify-items:stretch}
+.lg .g-gbtn{justify-content:center}
+.lg-h{display:grid;gap:6px;justify-items:center;width:100%;padding-top:16px;border-top:1px solid var(--g-line);color:var(--g-mut)}
+.lg-h b{color:var(--g-ink)}
+.lg-h .g-steps{text-align:start;margin:0}
+.lg-w{color:var(--g-mut)}
 
 /* ===================================================================
    BioVerse visual layer (2026 redesign)
@@ -7228,6 +7250,7 @@ function obMaybe(){
   if(window.BVG&&BVG.admin)return;
   if($('.gf')){setTimeout(obMaybe,900);return}
   if(S.ob||Object.keys(S.done).length||scopeOn()){if(!S.ob){S.ob=1;save()}if(!S.tour2)coach();else if(!S.tour3)coach(0,[['#menu','زر جديد: القائمة','كل شي بالمنصة صار هنا بمكان واحد، ومكتوب كل زر لشنو.']]);return}
+  if(!S.tour2){coach();return}   // the sections are explained first; its last button asks the one question
   obStep1();
 }
 function obClose(){$$('.ob-ov').forEach(x=>x.remove())}
@@ -7238,7 +7261,7 @@ function obStep1(){obClose();
     <button class="btn" data-act="ob-ch" data-v="0">بعدنا ما بدينا</button></div></div>`);
   document.body.appendChild(m)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act="ob-ch"]');if(!t)return;const n=+t.dataset.v;
-  S.obCh=n||1;S.scope=n?{mode:'upto',upto:CHS[n-1].lessons[CHS[n-1].lessons.length-1].id}:{mode:'upto',upto:CHS[0].lessons[CHS[0].lessons.length-1].id};scopeApply();S.ob=1;save();if(window.BVG&&BVG.track)BVG.track('ob');obClose();route(true);if(location.hash!=='#start')setTimeout(()=>{if(!$('.gf'))coach()},250)}); // the tour comes first; its last button opens the three questions
+  S.obCh=n||1;S.scope=n?{mode:'upto',upto:CHS[n-1].lessons[CHS[n-1].lessons.length-1].id}:{mode:'upto',upto:CHS[0].lessons[CHS[0].lessons.length-1].id};scopeApply();S.ob=1;save();if(window.BVG&&BVG.track)BVG.track('ob');obClose();route(true);if(location.hash!=='#start'&&!S.tour2)setTimeout(()=>{if(!$('.gf'))coach()},250)});
 addEventListener('hashchange',()=>{obClose();if(!S.ob||!S.tour3)setTimeout(obMaybe,350)}); // a shared link may open another page first
 
 /* ===== خطة اليوم (ثلاث نقاط الڤ) + جولة قصيرة على الشاشة نفسها ===== */
@@ -7249,15 +7272,15 @@ function dpState(){const k=dKey();if(!S.dp||S.dp.d!==k){S.dp={d:k,t:{}};save()}
    [!!S.dp.t.five,'#five',midN()+' أسئلة وزاري','من الأسئلة اللي تتكرر'],
    [!!(S.ev&&S.ev[dn()]),'#event','فعالية اليوم','«'+evT().name+'»، دقيقتين بس']]}
 /* the tour points at the real things on the page instead of describing them on ten slides */
-const COACH=()=>[['.md-s','شگد باقيلك','الأيام اللي باقية على نصف السنة، وشگد تعرف من الأسئلة اللي تتكرر. اضغطها وتطلع خطتك.'],['.hpn','شغل اليوم','درس قصير، أسئلة وزاري، وفعالية. هاي الثلاثة تكفيك باليوم.'],
+const COACH=()=>[['.sbj','كل المواد بمكان واحد','من هنا تبدّل بين الأحياء والفيزياء والكيمياء والرياضيات والعربي. حسابك واحد لكلهن.'],['.md-s','شگد باقيلك','الأيام اللي باقية على نصف السنة، وشگد تعرف من الأسئلة اللي تتكرر. اضغطها وتطلع خطتك.'],['.hpn','شغل اليوم','درس قصير، أسئلة وزاري، وفعالية. هاي الثلاثة تكفيك باليوم.'],
  ['#lessons','زر الدروس','الكتاب كله درس درس. تختار الفصل وتقرا.'],['#bank','زر الوزاري','كل أسئلة الوزاري من 2021، ومكتوب شگد تكرر كل سؤال، ويا جوابه.'],CPON?['#chal','زر المسابقات','مسابقة كل شهر، والأول ياخذ اشتراك 3 أشهر.']:['#chal','زر الفعاليات','كل يوم لعبة قصيرة، وتحديات ويا أصدقائك.'],['#labs','زر المختبر','تجارب تحركها بإيدك وتشوف شنو يصير.'],
- ['#menu','زر القائمة','اضغطه وتطلعلك كل الأقسام مرتبة: قاعة الامتحان، صوّر سؤالك، ملفك، وغيرها.']].filter(x=>x[0][0]==='#'||$(x[0]));
+ ['.hap-g','أقسام ثانية تفيدك','قاعة الامتحان ورقة مثل الوزاري. «صوّر سؤالك» يحلّه وياك. وبنك أخطائي يجمع اللي غلطت بيه حتى ترجعله.'],['#menu','زر القائمة','تايه؟ اضغطه. كل الأقسام مرتبة هنا، ومكتوب كل واحد لشنو.']].filter(x=>x[0][0]==='#'||$(x[0]));
 function coach(after,only){$$('.co-ov').forEach(x=>x.remove());let i=0;const CO=only||COACH();const m=el('<div class="co-ov" role="dialog" aria-modal="true" aria-label="جولة قصيرة"><i class="co-h"></i><div class="co-c"></div></div>');
   const pick=s=>s[0]==='#'?$$(`#dock a[href="${s}"],#nav a[href="${s}"]`).find(x=>x.getBoundingClientRect().height>0):$(s);
   const place=()=>{const t=pick(CO[i][0]);if(!t)return;const r=t.getBoundingClientRect(),p=6,h=$('.co-h',m),c=$('.co-c',m);h.style.cssText=`left:${Math.max(4,r.left-p)}px;top:${r.top-p}px;width:${Math.min(innerWidth-8,r.width+p*2)}px;height:${r.height+p*2}px`;
     const ch=c.offsetHeight,below=r.bottom+18+ch<innerHeight-8;c.style.top=(below?r.bottom+18:Math.max(12,r.top-ch-18))+'px'};
   const draw=()=>{const [s,t,d]=CO[i],last=i===CO.length-1,x=pick(s);if(x&&s[0]!=='#')x.scrollIntoView({block:'center',behavior:'auto'});
-    $('.co-c',m).innerHTML=`${CO.length>1?`<small>${i+1} من ${CO.length}</small>`:''}<h2>${t}</h2><p>${d}</p><div class="row"><button class="btn pri" data-co="${last?only||S.fm?'end':'go':'next'}">${last?only?'فهمت':S.fm?'يلا نبدي':'يلا، نجرب 3 أسئلة':'التالي'}</button>${only||last&&S.fm?'':`<button class="btn" data-co="end">${last?'أتفرج لوحدي':'تخطّى'}</button>`}</div>`;if(x&&s[0]!=='#'){const r=x.getBoundingClientRect(),ch=$('.co-c',m).offsetHeight;if(r.bottom+ch+26>innerHeight&&r.top-ch-30<0)window.scrollBy(0,r.top-Math.max(10,Math.min(72,innerHeight-r.height-ch-34)))}requestAnimationFrame(place);const b=$('.btn.pri',m);b.focus({preventScroll:true})};
+    $('.co-c',m).innerHTML=`${CO.length>1?`<small>${!i?'هلا بيك! خل نعرّفك على المنصة، ':''}${i+1} من ${CO.length}</small>`:''}<h2>${t}</h2><p>${d}</p><div class="row"><button class="btn pri" data-co="${last?only||S.fm?'end':'go':'next'}">${last?only?'فهمت':S.fm?'يلا نبدي':'يلا، نجرب 3 أسئلة':'التالي'}</button>${only||last&&S.fm?'':`<button class="btn" data-co="end">${last?'أتفرج لوحدي':'تخطّى'}</button>`}</div>`;if(x&&s[0]!=='#'){const r=x.getBoundingClientRect(),ch=$('.co-c',m).offsetHeight;if(r.bottom+ch+26>innerHeight&&r.top-ch-30<0)window.scrollBy(0,r.top-Math.max(10,Math.min(72,innerHeight-r.height-ch-34)))}requestAnimationFrame(place);const b=$('.btn.pri',m);b.focus({preventScroll:true})};
   const end=go=>{removeEventListener('resize',place);m.remove();S.tour=1;S.tour2=1;S.tour3=1;save();if(!only)window.scrollTo(0,0);if(go)location.hash='#start';else if(after)after()};
   m.addEventListener('click',e=>{const b=e.target.closest('[data-co]');if(!b)return;const a=b.dataset.co;if(a==='next'){i++;draw()}else end(a==='go')});
   m.addEventListener('keydown',e=>{if(e.key==='Escape')end()});addEventListener('resize',place);document.body.appendChild(m);draw()}
@@ -8355,8 +8378,8 @@ const fmtD=d=>d?d.toLocaleDateString('ar-IQ-u-nu-latn',{day:'numeric',month:'lon
 const days=n=>n===1?'يوم':n===2?'يومين':n<=10?n+' أيام':n+' يوم';
 const left=ms=>{if(ms>36*3600e3)return days(Math.ceil(ms/864e5));const h=Math.ceil(ms/3600e3);return h>1?h+' ساعة':(Math.max(1,Math.ceil(ms/60e3))+' دقيقة')};
 const devId=()=>{try{let d=localStorage.getItem('bv-dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('bv-dev',d)}return d}catch(e){return 'x'}};
-const inApp=/Instagram|FBAN|FBAV|FB_IAB|Messenger|Telegram|TikTok|musical_ly|Snapchat|Line\/|WhatsApp/i.test(navigator.userAgent);
-const isAndroid=/Android/i.test(navigator.userAgent);
+/* set by the script at the top of the page when it is open inside Instagram, Messenger… and could not leave by itself */
+const IA=window.BVIA||null,inApp=!!IA,isAndroid=!!(IA&&IA.an);
 
 const CLIENT='698625317523-8k8262fuianejs1uqrtp0ua1293mrvm2.apps.googleusercontent.com';
 const TEASE=[['عرّف','الإخصاب المزدوج',3],['علّل','اختيار مندل لنبات البزاليا في تجاربه',3],['عرّف','قنوات فولكمان',4],['علّل','يفرز ذنب الفايروس إنزيماً عند التصاقه بالخلية البكتيرية',4],['عرّف','التناضح',3],['علّل','تناقص عدد التصالبات في الدور الحركي',3]];
@@ -8382,11 +8405,7 @@ const LCH=[["الخلية", "من شنو مصنوع جسمك؟ وشلون الخ
 const LLAB=[["mscope", "المجهر الضوئي"], ["cell3d", "الخلية المجسمة"], ["helix", "لولب DNA"], ["dfert", "الإخصاب المزدوج"], ["punnett", "مربع بونيت"], ["p-frog", "تكاثر الضفدع"], ["blood", "مختبر الدم"]];
 const NUM={"les": 76, "lab": 46, "sk": 45, "card": 327, "q": 810, "item": 1141, "ex": 23};
 function ctaIn(k){
-  if(inApp){const at=location.hash.slice(1),url=location.href.split(/[?#]/)[0]+(at?'?go='+at:''),ap=/Instagram/i.test(navigator.userAgent)?'إنستغرام':'التواصل';
-    return `<div class="ld-cta">${isAndroid?`<a class="g-btn pri" href="intent://${url.replace(/^https?:\/\//,'')}#Intent;scheme=https;package=com.android.chrome;end">افتح بكروم وابدأ</a>`
-      :`<div class="ld-open"><b>تطبيق ${ap} ما يسمح بالدخول من داخله. افتح الرابط بالمتصفح:</b><ol class="g-steps"><li>اضغط <b>⋯</b> بالزاوية فوق</li><li>اختار <b>فتح في المتصفح الخارجي</b></li></ol></div>`}
-      <button class="g-btn" data-g="copy" data-v="${E(url)}">انسخ الرابط</button>
-      ${isAndroid?`<p class="g-note">تطبيق ${ap} ما يسمح بتسجيل الدخول بحساب Google من داخله، لهذا نفتح نفس الرابط بكروم.</p>`:''}</div>`}
+  if(inApp)return `<div class="ld-cta"><a class="g-btn pri" href="${E(IA.esc)}">ادخل للمنصة</a></div>`;
   return `<div class="ld-cta"><div id="g-gbtn${k}" class="g-gbtn"></div><button class="g-btn google" id="g-fb${k}" data-g="login" hidden>${GLOGO}<span>المتابعة باستخدام Google</span></button></div>`}
 /* three questions a day for anyone, signed in or not: a reason to come back before there is an account */
 const FREEQ=[["العالِم الذي اكتشف نواة الخلية عام 1831:", ["روبرت براون", "روبرت هوك", "ثيودور شوان"], 1], ["المسؤول عن إعادة النمو السريع في الأوراق الناضجة:", ["النسيج المرستيمي البيني", "النسيج المرستيمي القمي", "الكمبيوم الفليني"], 2], ["أي وظيفة حيوية ليست ضرورية لبقاء الفرد ذاته؟", ["التكاثر", "التنفس", "الإخراج"], 3], ["أي مما يأتي ليس من أسس نظرية الخلية؟", ["جميع الخلايا تحتوي على جدار خلوي", "جميع الكائنات الحية تتكون من خلايا", "الخلايا تنتج من خلايا أخرى بانقسامها"], 1], ["الكمبيوم الفليني يكوّن:", ["نسيج البشرة المحيطة", "الخشب الثانوي", "اللحاء الثانوي"], 2], ["أول خلية جنينية هي:", ["الزيجة (البيضة المخصبة)", "النطفة", "الخلية البيضية الأولية"], 3], ["الكائنات بدائية النواة تتبع مملكة:", ["الأوليات", "الطليعيات", "الفطريات"], 1], ["أي نسيج خلاياه ميتة؟", ["السكلرنكيمي", "البرنكيمي", "الكولنكيمي"], 2], ["كم فيروساً جديداً يتكون في مرحلة الإنضاج؟", ["100–200", "10–20", "1000–2000"], 3], ["أي تركيب موجود في الخلية البكتيرية؟", ["الرايبوسومات", "المايتوكوندريا", "الغلاف النووي"], 1], ["الخلايا البرنكيمية التي تحوي بلاستيدات خضر تسمى:", ["الخلايا الكلورنكيمية", "الخلايا الصخرية", "الخلايا المرافقة"], 2], ["أهلاب الاقتران توجد على:", ["الخلية المعطية", "الخلية المستلمة", "كلتا الخليتين"], 3], ["الجزيئات التي تتحكم بمرور المواد عبر الغشاء البلازمي:", ["البروتينات", "السليلوز", "الدهون المفسفرة"], 1], ["أي مما يأتي من مكونات اللحاء؟", ["الخلايا المرافقة", "القصيبات", "الأوعية الخشبية"], 2], ["كم سوطاً تمتلك زيجة الكلاميدوموناس قبل أن تفقد أسواطها؟", ["أربعة", "اثنان", "لا تمتلك أسواطاً"], 3], ["أين تكثر الشبكة البلازمية الداخلية الملساء؟", ["خلايا المبايض والخصى والغدتين الكظريتين", "خلايا الدم الحمر", "الخلايا البكتيرية"], 1], ["مهمة ألياف اللحاء:", ["الإسناد والتقوية", "نقل الماء", "البناء الضوئي"], 2], ["كم نواة تنحل بعد الانقسام الاختزالي للنواة الصغيرة في اقتران البراميسيوم؟", ["ثلاث", "واحدة", "أربع"], 3], ["أي عبارة صحيحة عن جهاز كولجي؟", ["يفرز البروتين ولا يصنعه", "تغطيه الرايبوسومات", "يوجد في البكتريا"], 1], ["وظيفة النسيج الظهاري الحرشفي البسيط:", ["الانتشار والترشيح", "الحماية فقط", "الإفراز والامتصاص"], 2], ["لماذا تعد الفطريات غير ذاتية التغذية؟", ["لأنها تفتقد صبغات البناء الضوئي", "لأنها وحيدة الخلية", "لأنها بلا جدار خلوي"], 3], ["أين يوجد الكلوروفيل في البلاستيدة الخضراء؟", ["على أغشية الكرانا", "في الغشاء الخارجي", "في النواة"], 1], ["أين تقع النوى في النسيج الظهاري العمودي البسيط؟", ["أقرب إلى القاعدة", "عند السطح الحر", "في المركز تماماً"], 2], ["أي طور ينتج الأمشاج؟", ["الطور المشيجي", "الطور البوغي", "الزيجة"], 3], ["البروتين الذي تتكون منه النبيبات الدقيقة:", ["التيوبيولين", "الأكتين", "المايوسين"], 1], ["النسيج الذي يبطن قنوات الغدد العرقية:", ["الظهاري المطبق المكعبي", "الظهاري المتحول", "الظهاري الحرشفي البسيط"], 2], ["لماذا تحتاج الحزازيات والسرخسيات إلى الماء في تكاثرها؟", ["لأن الأمشاج الذكرية تسبح في الماء لتصل إلى البيضة", "لأن الأبواغ تنتشر بالماء", "لأن الطور البوغي يعيش في الماء"], 3], ["أي خلايا تخلو من الجسيمات المركزية؟", ["الخلايا النباتية", "الخلايا الحيوانية", "خلايا الدم البيض"], 1], ["خلايا الطبقة السطحية في النسيج المتحول:", ["كبيرة مظلية الشكل", "مسطحة متقرنة", "عمودية مهدبة"], 2], ["كم بوغاً صغيراً ينتج من الانقسام الاختزالي للخلية الأم للأبواغ الصغيرة؟", ["أربعة", "اثنان", "ثمانية"], 3], ["عدد النويات في نواة خلية البصل:", ["أربع", "واحدة", "اثنتان"], 1], ["المادة التي تمنع تخثر الدم في الخلية البدينة:", ["الهيبارين", "الهستامين", "السيروتونين"], 2], ["كم نواة ينتج عن الانقسامات الثلاثة لنواة الكيس الجنيني؟", ["ثمان نوى", "أربع نوى", "ست نوى"], 3], ["أي تركيب يوجد في الخلية الحيوانية ولا يوجد في معظم الخلايا النباتية؟", ["الجسيم المركزي", "المايتوكوندريا", "الغشاء البلازمي"], 1], ["النسيج الضام الموجود في جسم الجنين:", ["المتوسط", "المخاطاني", "الشحمي"], 2], ["نواة السويداء تنتج من اتحاد:", ["خلية ذكرية مع النواتين القطبيتين", "خلية ذكرية مع خلية البيضة", "الخليتين المساعدتين"], 3], ["الفجوات في الخلية النباتية البالغة:", ["قليلة العدد وكبيرة الحجم", "كثيرة العدد وصغيرة الحجم", "غير موجودة"], 1], ["الليف الذي يقاوم السحب ويوجد بشكل حزم:", ["الأبيض (المغراوي)", "الأصفر", "الشبكي"], 2], ["في أي مرحلة تظهر الفلقتان لأول مرة؟", ["مرحلة القلب", "مرحلة التكور", "مرحلة الجنين الأولي"], 3], ["التناضح هو حركة:", ["جزيئات الماء خلال غشاء اختياري النفاذية", "الأيونات بصرف طاقة", "المواد الصلبة إلى داخل الخلية"], 1], ["الغضروف الموجود بين الفقرات:", ["ليفي أبيض", "شفاف", "مطاط"], 2], ["الجزء الذي نأكله من التفاح ينشأ أساساً من:", ["التخت (ثمرة كاذبة)", "جدار المبيض فقط", "البذرة"], 3], ["الطاقة اللازمة للنقل الفعال تُستمد من:", ["ATP", "ضوء الشمس", "الانتشار"], 1], ["القنوات المستعرضة التي تربط قنوات هافرس:", ["قنوات فولكمان", "القنوات المنخلية", "الصهاريج"], 2], ["الحويصلة المنوية في الحشرات هي:", ["منطقة متسعة من القناة الناقلة للحيامن", "غدة تفرز سائلاً مخاطياً", "جزء من المبيض"], 3], ["الطريقة التي تلتهم بها خلايا الدم البيض الجراثيم:", ["البلعمة", "التناضح", "الشرب الخلوي"], 1], ["أكثر خلايا الدم البيض نسبةً:", ["العدلة", "القعدة", "الوحيدة"], 2], ["عدد الأقنية الصادرة في ذكر الضفدع غالباً:", ["10–12", "2–4", "20–24"], 3], ["أين تجري دورة كربس؟", ["في المايتوكوندريا", "في السايتوبلازم", "في النواة"], 1], ["اللمف يختلف عن البلازما في أن:", ["محتواه البروتيني أقل وتخثره أبطأ", "لا يحتوي خلايا أبداً", "لونه أحمر"], 2], ["أين تنضج النطف وتخزن؟", ["في البربخ", "في غدة البروستات", "في القناة القاذفة"], 3], ["في أي طور تصطف الكروموسومات عند خط استواء المغزل؟", ["الاستوائي", "التمهيدي", "النهائي"], 1], ["العضلة المخططة اللاإرادية:", ["القلبية", "الهيكلية", "الملساء"], 2], ["أين يحصل الإخصاب عادة في أنثى الإنسان؟", ["في الثلث العلوي من قناة البيض", "في الرحم", "في المبيض"], 3], ["الانقسام السايتوبلازمي في الخلية النباتية يبدأ بتكوين:", ["الصفيحة الخلوية", "تخصر في الغشاء", "النجم"], 1], ["أين توجد الأقراص البينية؟", ["بين الألياف العضلية القلبية", "في العضلات الملساء", "في الأوتار"], 2], ["الهورمون الذي يفرزه الجسم الأصفر:", ["البروجسترون", "الإيستروجين", "FSH"], 3], ["المحصلة النهائية للانقسام الاختزالي:", ["أربع خلايا أحادية المجموعة الكروموسومية", "خليتان ثنائيتا المجموعة", "أربع خلايا ثنائية المجموعة"], 1], ["الجزء الذي ينقل الحوافز العصبية بعيداً عن جسم الخلية:", ["المحور", "التشجرات", "حبيبات نسل"], 2], ["حيوان خنثي له القابلية على الإخصاب الذاتي:", ["الدودة الشريطية", "دودة الأرض", "نحل العسل"], 3]],FQK='bv-fq';
@@ -8401,7 +8420,19 @@ function fqIn(lock){const o=fqGet(),Q=fqSet(),i=o.a.length,bar=`<span class="fq-
 function fqTap(b){const box=b.closest('.fq');if(box.dataset.w)return;box.dataset.w=1;const ok=b.dataset.v==='1',o=fqGet();o.a.push(ok?1:0);try{localStorage.setItem(FQK,JSON.stringify(o))}catch(e){}
   box.querySelectorAll('.fq-o button').forEach(x=>{x.disabled=true;if(x.dataset.v==='1')x.classList.add('y');else if(x===b)x.classList.add('n')});
   setTimeout(()=>{delete box.dataset.w;box.innerHTML=fqIn(box.dataset.lock)},ok?900:1900)}
+/* the only thing a signed-out visitor meets: one button. Inside another app the button opens the real browser first, where Google allows the sign-in */
 function vLogin(err){
+  if(location.hash==='#about'&&!err){vLand();return}
+  const nm=IA&&(IA.app==='ig'?'إنستغرام':IA.app==='fb'?'ماسنجر وفيسبوك':'هذا التطبيق');
+  shell(`<div class="g-card lg"><span class="lg-m" role="img" aria-label="بايوڤيرس">${BR.WM}</span>
+    <h1>${IA?'باقي ضغطة وحدة':'سجّل دخولك وابدأ'}</h1>
+    <p class="g-sub">${IA?`${nm} ما يخلي حساب Google يشتغل بداخله. اضغط الزر، وتفتحلك المنصة بالمتصفح.`:'أول مرة؟ نفس الزر يسويلك حسابك. وأول يومين كل شي مفتوح مجاناً.'}</p>
+    ${ctaIn('')}${err?`<p class="g-err" role="alert">${E(err)}</p>`:''}
+    ${IA?`<div class="lg-h"><b>إذا ما فتحت:</b><ol class="g-steps"><li>اضغط النقاط <b>${IA.an?'⋮':'⋯'}</b> ${IA.app==='fb'?'بزاوية الشاشة':'بالزاوية فوق'}</li><li>اختار <b>${IA.an?'فتح في Chrome':'فتح في المتصفح الخارجي'}</b></li></ol><button class="g-link" data-g="copy" data-v="${E(IA.url)}">أو انسخ الرابط</button></div>`
+      :`<a class="g-link lg-w" href="${BR.wa('هلا، ما گدرت أسجل دخولي ببايوڤيرس.')}" target="_blank" rel="noopener">ما دخل؟ راسلنا واتساب</a>`}</div>`,'solo');
+  if(!IA)renderGIS(0)}
+/* the long page about the platform: nobody lands on it, it opens by #about for whoever asks */
+function vLand(err){
   const q=TEASE[qi%TEASE.length];
   shell(`<div class="ld">
   <header class="ld-hero${inApp&&!isAndroid?' tall':''}">${BR.img('gate',{live:1,eager:1,sizes:'100vw'})}
