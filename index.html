@@ -2309,6 +2309,7 @@ html.gf-on,html.gf-on body{overflow:hidden}
 .ld-tx .sbj{margin:0;background:rgba(9,10,16,.55);border-color:rgba(255,255,255,.2)}
 .ld-tx .sbj a{color:#D5D9E8}.ld-tx .sbj a.on{background:#fff;color:#14172A}
 .sbj a{position:relative}.sbj i{position:absolute;top:-9px;inset-inline-end:8px;padding:1px 8px;font-style:normal;border-radius:999px;background:#FFC94A;color:#2B1E00;font:700 .8125rem/1.6 var(--f-b)}
+@media (max-width:600px){.sbj{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-radius:22px}.sbj a{border-radius:18px;font-size:.9375rem}.sbj i{top:-5px;inset-inline-end:2px}}
 
 /* ---- mid-year: countdown strip, first minute, plan ---- */
 .md-s{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:12px;padding:14px 18px;border-radius:28px;background:#FFC94A;color:#2A1B00;transition:transform .15s var(--out)}
@@ -7272,7 +7273,7 @@ function dpState(){const k=dKey();if(!S.dp||S.dp.d!==k){S.dp={d:k,t:{}};save()}
    [!!S.dp.t.five,'#five',midN()+' أسئلة وزاري','من الأسئلة اللي تتكرر'],
    [!!(S.ev&&S.ev[dn()]),'#event','فعالية اليوم','«'+evT().name+'»، دقيقتين بس']]}
 /* the tour points at the real things on the page instead of describing them on ten slides */
-const COACH=()=>[['.sbj','كل المواد بمكان واحد','من هنا تبدّل بين الأحياء والفيزياء والكيمياء والرياضيات والعربي. حسابك واحد لكلهن.'],['.md-s','شگد باقيلك','الأيام اللي باقية على نصف السنة، وشگد تعرف من الأسئلة اللي تتكرر. اضغطها وتطلع خطتك.'],['.hpn','شغل اليوم','درس قصير، أسئلة وزاري، وفعالية. هاي الثلاثة تكفيك باليوم.'],
+const COACH=()=>[['.sbj','كل المواد بمكان واحد','من هنا تبدّل بين الأحياء والفيزياء والكيمياء والرياضيات والعربي والإسلامية. حسابك واحد لكلهن.'],['.md-s','شگد باقيلك','الأيام اللي باقية على نصف السنة، وشگد تعرف من الأسئلة اللي تتكرر. اضغطها وتطلع خطتك.'],['.hpn','شغل اليوم','درس قصير، أسئلة وزاري، وفعالية. هاي الثلاثة تكفيك باليوم.'],
  ['#lessons','زر الدروس','الكتاب كله درس درس. تختار الفصل وتقرا.'],['#bank','زر الوزاري','كل أسئلة الوزاري من 2021، ومكتوب شگد تكرر كل سؤال، ويا جوابه.'],CPON?['#chal','زر المسابقات','مسابقة كل شهر، والأول ياخذ اشتراك 3 أشهر.']:['#chal','زر الفعاليات','كل يوم لعبة قصيرة، وتحديات ويا أصدقائك.'],['#labs','زر المختبر','تجارب تحركها بإيدك وتشوف شنو يصير.'],
  ['.hap-g','أقسام ثانية تفيدك','قاعة الامتحان ورقة مثل الوزاري. «صوّر سؤالك» يحلّه وياك. وبنك أخطائي يجمع اللي غلطت بيه حتى ترجعله.'],['#menu','زر القائمة','تايه؟ اضغطه. كل الأقسام مرتبة هنا، ومكتوب كل واحد لشنو.']].filter(x=>x[0][0]==='#'||$(x[0]));
 function coach(after,only){$$('.co-ov').forEach(x=>x.remove());let i=0;const CO=only||COACH();const m=el('<div class="co-ov" role="dialog" aria-modal="true" aria-label="جولة قصيرة"><i class="co-h"></i><div class="co-c"></div></div>');
@@ -7291,9 +7292,9 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-act=tour]'))loc
    Why this shape: new students met ten pop-ups, a page of 18 to 31 choices and no reason to open the site tomorrow. */
 const SUBJ='bio';
 /* five subjects, one account and one subscription. SUBJS: code, name, folder */
-const SUBJS=[['bio','الأحياء',''],['phys','الفيزياء','physics/'],['chem','الكيمياء','chemistry/'],['math','الرياضيات','math/'],['arab','العربي','arabic/']],SNAME=SUBJS.find(x=>x[0]===SUBJ)[1];
-const subjNew=(()=>{try{if(SUBJ==='arab')localStorage.setItem('bv-ar-seen',1);return !localStorage.getItem('bv-ar-seen')}catch(e){return false}})();
-const subjTabs=()=>`<nav class="sbj" aria-label="المادة">${SUBJS.map(([k,n,d])=>`<a href="${k===SUBJ?'#home':(SUBJ==='bio'?'':'../')+d||'./'}"${k===SUBJ?' class="on" aria-current="true"':''}>${n}${k==='arab'&&subjNew?'<i>جديد</i>':''}</a>`).join('')}</nav>`;
+const SUBJS=[['bio','الأحياء',''],['phys','الفيزياء','physics/'],['chem','الكيمياء','chemistry/'],['math','الرياضيات','math/'],['arab','العربي','arabic/'],['isl','الإسلامية','islamic/']],SNAME=SUBJS.find(x=>x[0]===SUBJ)[1];
+const subjNew=(()=>{try{if(SUBJ==='isl')localStorage.setItem('bv-is-seen',1);return !localStorage.getItem('bv-is-seen')}catch(e){return false}})();
+const subjTabs=()=>`<nav class="sbj" aria-label="المادة">${SUBJS.map(([k,n,d])=>`<a href="${k===SUBJ?'#home':(SUBJ==='bio'?'':'../')+d||'./'}"${k===SUBJ?' class="on" aria-current="true"':''}>${n}${k==='isl'&&subjNew?'<i>جديد</i>':''}</a>`).join('')}</nav>`;
 const hmTxt=h=>{const d=document.createElement('div');d.innerHTML=fmt(String(h));return d.textContent.replace(/\s+/g,' ').trim()};
 const REPG=[...GROUPS.values()].filter(g=>g.occ.length>1&&ANS.has(g.k)).sort((a,b)=>b.occ.length-a.occ.length);
 const repKnown=()=>REPG.reduce((n,g)=>n+(S.kn[g.k]===1?1:0),0);
@@ -7505,7 +7506,7 @@ document.addEventListener('click',e=>{const h=e.target.closest('[data-act="ch-op
 /* ===== رأيك: the student tells the owner what to add, remove or fix. It opens WhatsApp with his words ready, so the owner can answer him. Nothing is stored. ===== */
 const SAY=[['add','star','ضيفوا شي','شنو تحب نضيف؟','مثلاً: أريد شرح فيديو لكل درس'],['del','x','شيلوا شي','شنو الما تحتاجه أو يزعجك؟','مثلاً: القائمة بيها أقسام هواية'],['fix','warn','عندي مشكلة','شنو صار وياك؟','مثلاً: المختبر ما يفتح عندي'],['pay','chat','الاشتراك والدفع','شنو اللي موگفك؟','مثلاً: ما عندي زين كاش، شلون أدفع؟']];
 let SAYK='add',SAYT='';
-const saySub=()=>SUBJ==='phys'?'الفيزياء':SUBJ==='chem'?'الكيمياء':SUBJ==='math'?'الرياضيات':SUBJ==='arab'?'العربي':'الأحياء';
+const saySub=()=>SUBJ==='phys'?'الفيزياء':SUBJ==='chem'?'الكيمياء':SUBJ==='math'?'الرياضيات':SUBJ==='arab'?'العربي':SUBJ==='isl'?'الإسلامية':'الأحياء';
 const sayMsg=()=>`هلا مؤمن، رأيي ببايوڤيرس (${saySub()})\n${SAY.find(x=>x[0]===SAYK)[2]}: ${SAYT.trim()}${rxCode()?`\nرمز الحساب: ${rxCode()}`:''}`;
 function vSay(k){if(k&&SAY.some(x=>x[0]===k))SAYK=k;const s=SAY.find(x=>x[0]===SAYK);setAc(0);app.className='wrap narrow say';
   app.innerHTML=`<a class="back" href="#home">${ic('right')} الرئيسية</a><div class="phead"><h1>گلنا رأيك</h1><p>شنو نضيف، شنو نشيل، وشنو يزعجك. رسالتك توصل لمؤمن مباشرة، وهو يرد عليك.</p></div>
@@ -8437,7 +8438,7 @@ function vLand(err){
   shell(`<div class="ld">
   <header class="ld-hero${inApp&&!isAndroid?' tall':''}">${BR.img('gate',{live:1,eager:1,sizes:'100vw'})}
     <div class="ld-bar"><span role="img" aria-label="بايوڤيرس">${BR.WM}</span><a href="developer/">المطوّر</a></div>
-    <div class="ld-tx"><nav class="sbj" aria-label="المادة"><a class="on" aria-current="true" href="./">الأحياء</a><a href="physics/">الفيزياء</a><a href="chemistry/">الكيمياء</a><a href="math/">الرياضيات</a><a href="arabic/">العربي</a></nav><h1>أحياء السادس بربع ساعة باليوم</h1>
+    <div class="ld-tx"><nav class="sbj" aria-label="المادة"><a class="on" aria-current="true" href="./">الأحياء</a><a href="physics/">الفيزياء</a><a href="chemistry/">الكيمياء</a><a href="math/">الرياضيات</a><a href="arabic/">العربي</a><a href="islamic/">الإسلامية</a></nav><h1>أحياء السادس بربع ساعة باليوم</h1>
       <p class="ld-lead">كل يوم ثلاث أشياء: درس قصير، 5 أسئلة وزاري، وفعالية تتبدل. لحد ما تعرف كل سؤال يتكرر.</p>
       ${ctaIn('')}${err?`<p class="g-err" role="alert">${E(err)}</p>`:''}
       <p class="ld-free">أول يومين مفتوحة بالكامل ومجاناً. <button class="g-link ld-try" data-g="fq-go">أو جرّب 3 أسئلة بدون تسجيل</button></p></div></header>
@@ -8459,7 +8460,7 @@ function vLand(err){
     <figure class="g-q" aria-live="polite"><figcaption><span class="tg" id="g-qk">${E(q[0])}</span><span id="g-qn">إجا بالوزاري ${q[2]} مرات</span></figcaption><blockquote id="g-qt">${E(q[1])}</blockquote><div class="g-dots">${TEASE.map((_,i)=>`<i class="${i===qi%TEASE.length?'on':''}"></i>`).join('')}</div></figure>
     <p class="ld-sub">جوابه داخل المنصة. بيها ${NUM.q} سؤال من ${NUM.ex} نموذج وزاري، كلها بأجوبتها، ومرتبة حسب التكرار والسنة والفصل.</p></section>
 
-  <section class="ld-s ld-price"><div class="ld-h"><h2>جرّبها يومين، وبعدها قرّر</h2><p>تدخل بحساب Google وكل شي مفتوح إلك يومين، بدون دفع وبدون بطاقة. والاشتراك واحد، يفتحلك الأحياء والفيزياء والكيمياء والرياضيات والعربي سوة.</p></div>
+  <section class="ld-s ld-price"><div class="ld-h"><h2>جرّبها يومين، وبعدها قرّر</h2><p>تدخل بحساب Google وكل شي مفتوح إلك يومين، بدون دفع وبدون بطاقة. والاشتراك واحد، يفتحلك الأحياء والفيزياء والكيمياء والرياضيات والعربي والإسلامية سوة.</p></div>
     <div class="ld-pl">${PLANS.map(p=>`<div class="${p.best?'on':''}"><span>${p.name}</span><b class="num">${p.price}</b><small>${p.per}</small></div>`).join('')}</div>
     <p class="ld-sub">الدفع بزين كاش أو سوبر كي.</p>${ctaIn('2')}<div class="ld-wa">${BR.waBtn('راسلني على واتساب','للأسئلة والاشتراك')}</div></section>
 
@@ -8497,7 +8498,7 @@ const PAYS=['زين كاش','سوبر كي'];
 const PAYL=c=>`<p class="${c}-pay">الدفع عن طريق ${PAYS.map(x=>`<b>${x}</b>`).join(' أو ')}</p>`;
 const HOWTO='<ol class="g-how"><li>اختار الاشتراك ودزّلنا الرسالة الجاهزة على الواتساب</li><li>نرسلك رقم زين كاش أو سوبر كي، وتحوّل المبلغ</li><li>نفعّل حسابك وتكمل من نفس المكان، كل تقدمك محفوظ</li></ol>';
 /* what he did while it was open, from this device's own record of his work (all three subjects) */
-function gotBox(){let les=0,kn=0;for(const k of ['bioverse-v1','bioverse-ph-v1','bioverse-ch-v1','bioverse-ma-v1','bioverse-ar-v1'])try{const o=JSON.parse(localStorage.getItem(k)||'{}');les+=Object.keys(o.done||{}).length;kn+=Object.values(o.kn||{}).filter(v=>v===1).length}catch(e){}
+function gotBox(){let les=0,kn=0;for(const k of ['bioverse-v1','bioverse-ph-v1','bioverse-ch-v1','bioverse-ma-v1','bioverse-ar-v1','bioverse-is-v1'])try{const o=JSON.parse(localStorage.getItem(k)||'{}');les+=Object.keys(o.done||{}).length;kn+=Object.values(o.kn||{}).filter(v=>v===1).length}catch(e){}
   if(!les&&!kn)return '';return `<div class="g-got"><b>هذا اللي سويته لحد هسه</b><div>${[[les,'درس خلّصته'],[kn,'سؤال وزاري تعرف جوابه']].filter(x=>x[0]).map(x=>`<span><i class="num">${x[0]}</i>${x[1]}</span>`).join('')}</div><small>كله محفوظ، وتكمل من نفس المكان.</small></div>`}
 const WHYS=['ما عندي زين كاش ولا سوبر كي','السعر ما يناسبني','أريد أسأل أهلي أول','المنصة ناقصها شي'];
 const whyBox=u=>`<div class="g-why"><b>شنو اللي موگفك؟</b><small>اختار، وتوصل لمؤمن على الواتساب ويلگى وياك حل.</small><div>${WHYS.map(w=>`<a target="_blank" rel="noopener" href="${BR.wa(`هلا مؤمن، أريد أكمل ببايوڤيرس بس: ${w}.\nرمز الحساب: ${u.uid.slice(0,6).toUpperCase()}`)}">${w}</a>`).join('')}</div></div>`;
