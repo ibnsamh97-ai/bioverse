@@ -33,6 +33,7 @@
 @font-face{font-family:'IBM Plex Sans Arabic';font-weight:600 900;font-display:swap;src:url(assets/fonts/plex-ar-600.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:'IBM Plex Sans Arabic';font-weight:100 500;font-display:swap;src:url(assets/fonts/plex-la-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:'IBM Plex Sans Arabic';font-weight:600 900;font-display:swap;src:url(assets/fonts/plex-la-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Hand';font-weight:100 800;font-display:swap;src:url(assets/fonts/hand-ar.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:'IBM Plex Mono';font-weight:400 700;font-display:swap;src:url(assets/fonts/plexmono-600.woff2) format('woff2')}
 :root{
   --bg:#F4F2F7; --bg2:#EAE7F0; --solid:#FFFFFF; --glass:#F1EEF5; --glass2:#E6E2ED; --line:#E1DDE9;
@@ -2629,6 +2630,78 @@ body:has(.mn-bg) #dock{z-index:75}#dock a[aria-expanded="true"] .ic{background:v
 .rx-f{display:grid;justify-items:center;text-align:center;padding:26px 16px;border-radius:30px;background:var(--solid);box-shadow:var(--sh)}.rx-f p{margin:0;color:var(--mut)}.rx-fs{font:800 4.5rem/1.15 var(--f-d)}.rx-f h1{margin:8px 0 2px;font:800 1.5rem/1.5 var(--f-d)}.rx-f small,.rx-f span{color:var(--mut)}
 .rx-br{display:grid;gap:12px}.rx-br>div{display:grid;grid-template-columns:34px 1fr 40px;gap:10px;align-items:center;font-weight:700}.rx-br>div>i{height:12px;border-radius:9px;background:var(--glass2);overflow:hidden}.rx-br i i{display:block;height:100%;border-radius:9px;background:var(--fg)}.rx-br b{text-align:left}.rx-br .off{color:var(--mut)}.rx-br em{font-style:normal;font-weight:500;grid-column:2/-1}
 @media (prefers-reduced-motion:reduce){.rx-e i,.rx-t path{transition:none}}
+
+/* ===== الورق: bank sheets, the lesson booklet, the answer sheet ===== */
+.ppr{--bg:#FFFDF7;--bg2:#F4EFE2;--solid:#FFFFFF;--glass:#F5F0E4;--glass2:#ECE5D5;--line:#DDD5C3;--fg:#1D1A26;--mut:#575163;--dim:#6F687B;--ink:#fff;--ok:#117A48;--bad:#CC2B47;--gold:#8A5D00;--sh:none;--ac:var(--cd,#1F4FBF);--pen:#1C3FA8;color:var(--fg);color-scheme:light;
+  background:#FFFDF7;border-radius:4px;box-shadow:0 1px 2px rgba(40,30,10,.16),0 16px 30px -20px rgba(40,30,10,.5)}
+.t-dark .ppr,:root[data-theme="dark"]:not(.t-light) .ppr{background:#EFEADC}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not(.t-light) .ppr{background:#EFEADC}}
+.pps{display:grid;gap:18px;counter-reset:pq}
+.pp{margin-inline:-6px;padding:16px 16px 12px;counter-reset:pq}.pps .pp{counter-reset:none}
+.pp>header,.sheet>header{display:flex;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:2px solid var(--fg);font-size:.9375rem;line-height:1.6}.pp>header b{font-weight:700}.pp>header span,.sheet>header span{color:var(--mut)}
+.pp>footer,.sheet>footer{text-align:center;color:var(--mut);font-size:.9375rem;padding-top:10px}
+.pp .mq{counter-increment:pq;position:relative;padding:18px 34px 16px 0;border-radius:0;background:none;box-shadow:none;gap:8px}.pp .mq+.mq{border-top:1px dashed #BDB39C}
+.pp .mq::before{content:counter(pq) ")";position:absolute;top:16px;right:0;font:800 1.125rem/1.85 var(--f-d)}
+.pp .mq .h .tag{background:none;padding:0;color:var(--mut);font-size:.9375rem}.pp .mq .h .tag.g{padding:1px 10px;border:1.5px solid #A4480A;border-radius:6px;color:#A4480A;font-weight:700;transform:rotate(-2deg)}.pp .mq .h .tag.k{color:var(--ok);font-weight:700}.pp .mq .h .y{font-size:.875rem}
+.pp .mq .x{font-size:1.125rem;line-height:1.9;font-weight:600}
+.eye{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;min-height:64px;padding:0;border:0;background:none;color:var(--fg);font:600 1rem/1.4 var(--f-b);text-align:start;cursor:pointer}
+.eye>b{font:700 1.125rem/1 'Hand',var(--f-b);color:var(--pen,var(--ac))}
+.eye>i{height:60px;background:repeating-linear-gradient(transparent 0 27px,var(--line) 27px 28px);-webkit-mask:linear-gradient(90deg,transparent,#000 14%)}
+.eye>span{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border-radius:999px;background:var(--fg);color:var(--bg)}.eye svg{width:22px;height:22px}.eye em{font-style:normal}
+.eye[aria-expanded=true]{min-height:46px}.eye[aria-expanded=true]>i{height:0}.eye[aria-expanded=true]>span{background:var(--glass2);color:var(--fg)}.eye[hidden]{display:none}
+.pp .mq>.a{padding:0;border-radius:0;background:none;font:500 1.1875rem/2.1 'Hand',var(--f-b);color:var(--pen)}.pp .mq>.a b{color:inherit}.pp .mq>.a .btn{font-family:var(--f-b)}.pp .mq>.a .f{padding-top:4px}
+.pp .mq>.a mark.kw{box-shadow:none;background:linear-gradient(transparent 62%,#FFE28A 62% 92%,transparent 92%)}
+.pp .mq>.a{order:1}.pp .mq>.f,.pp .mq>.kw-w{order:2}.pp .mq .f:empty{display:none}.pp .mq>.f .btn{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+.pp .mq table{font-family:var(--f-b);font-size:1rem;color:var(--fg)}
+.paper.pp{display:block}.paper.pp .br{margin:18px 0 0;padding:8px 0;border-block:1px solid var(--fg);font-size:1.0625rem}.paper.pp .mq{counter-increment:pq}
+
+/* the lesson booklet */
+.rdm .wrap.rd{overflow-x:clip}.rdm .lesson{position:relative;display:grid;grid-template-columns:minmax(0,1fr);isolation:isolate}.rdm .lesson>.rpg{grid-area:1/1;transform-origin:100% 40%}
+.rdm .lesson>.rpg.on{animation:none;z-index:1}
+.rdm .lesson>.und,.rdm .lesson>.ovr,.rdm .lesson>.fl-o{display:flex;flex-direction:column;gap:16px;position:absolute;inset:0 0 auto;z-index:0}.rdm .lesson>.ovr,.rdm .lesson>.fl-o{z-index:3}
+.rdm .lesson>.rpg.fl-o{animation:bk-o .5s cubic-bezier(.45,.05,.55,.95) both;pointer-events:none}.rdm .lesson>.rpg.fl-i{z-index:3;animation:bk-i .5s cubic-bezier(.45,.05,.55,.95) both}
+@keyframes bk-o{from{transform:perspective(1700px) rotateY(var(--a,0deg))}80%{opacity:1}to{transform:perspective(1700px) rotateY(104deg);opacity:0}}
+@keyframes bk-i{from{transform:perspective(1700px) rotateY(var(--a,104deg))}to{transform:perspective(1700px) rotateY(0)}}
+.rdm .sheet.rpg{justify-content:flex-start!important;gap:14px!important;padding:14px 20px 12px 16px;min-height:calc(100dvh - 176px);margin-inline:-6px;border-radius:12px 3px 3px 12px;
+  background-image:linear-gradient(270deg,rgba(60,45,15,.20),rgba(60,45,15,.05) 12px,transparent 30px)!important;box-shadow:-3px 0 0 -1px #EFE8D8,-4px 0 0 -1px #CFC6B2,-7px 1px 0 -2px #F4EEDF,-8px 1px 0 -2px #CFC6B2,0 18px 30px -20px rgba(40,30,10,.6)}
+.sheet>header{border-color:var(--cd)}.sheet>header b{min-width:0;color:var(--cd);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sheet>header span{flex:none}.sheet>footer{margin-top:auto;font-weight:700}
+.sh-b{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;min-width:0}.bs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}.bs>*{min-width:0;max-width:100%}
+.lesson .sheet .rd-h{font-size:1.375rem;line-height:1.6;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--cd) 26%,transparent);text-decoration-thickness:.5em;text-underline-offset:-.2em;text-decoration-skip-ink:none}
+.sheet .rd-s{display:none}.sheet .rk-min .rd-s{display:block}
+.lesson .sheet .rtx,.lesson .sheet .rtx.lg{font-size:1.125rem;line-height:2}.sheet .sn{display:inline}
+.sheet .rl{gap:6px!important}.sheet .rl:not(.rn) li{position:relative;padding:0 20px 0 0;border-radius:0;background:none;box-shadow:none;font-size:1.0938rem;line-height:1.95}.sheet .rl:not(.rn) li::after{content:"";position:absolute;right:2px;top:.78em;width:8px;height:8px;border-radius:2px;background:var(--cd);transform:rotate(45deg)}
+.sheet .rn{gap:10px!important}.sheet .rn li{grid-template-columns:34px minmax(0,1fr);gap:10px;font-size:1.0938rem}.sheet .rn li>.num{width:34px;height:34px;font-size:1rem}.sheet .rn li>div{padding-top:1px}.sheet .rn li:not(:last-child)::after{top:34px;bottom:-10px;right:16px;width:2px}
+.sheet .rdef{position:relative;gap:4px;padding:16px 14px 12px;border:2px solid var(--cd);border-radius:8px;background:color-mix(in srgb,var(--cd) 7%,transparent);color:var(--fg)}
+.lesson .sheet .rdef h3{font-size:1.25rem;color:var(--cd)}.sheet .rdef p{font-size:1.0938rem;line-height:1.95}.sheet .rt-g .tag{padding:1px 10px;background:var(--cd);color:#fff;font-size:.875rem}.sheet .rt-g .tag.g{background:#FFC94A;color:#2A1B00}
+.sheet .rwhy{gap:6px;padding:0 14px 0 0;border-right:4px solid var(--cd);border-radius:0;background:none;color:var(--fg)}.lesson .sheet .rwhy h3{font-size:1.125rem;line-height:1.85}.sheet .rw-a{padding:0;background:none;color:var(--fg);animation:none}.sheet .rw-a p{font-size:1.0938rem;line-height:1.95;font-weight:400}.sheet .rw-a p::before{content:"ج/ ";font-weight:800;color:var(--cd)}
+.sheet .rid{border:1.5px solid var(--cd);border-radius:8px;background:none}.sheet .rid-h{padding:8px 14px;gap:4px}.lesson .sheet .rid-h h3{font-size:1.1875rem}.sheet .rid dl{padding:0}.sheet .rid dl>div{display:grid;grid-template-columns:31% minmax(0,1fr);padding:0}.sheet .rid dl>div+div{border-color:var(--cd)}.sheet .rid dt,.sheet .rid dd{padding:8px 10px;font-size:1rem;line-height:1.8}.sheet .rid dt{margin:0;border-left:1px solid var(--cd);color:var(--cd)}
+.sheet .rt{gap:0;border:1.5px solid var(--fg);border-radius:6px;overflow:hidden}.sheet .rt-h{position:static;gap:0;padding:0;background:none}.sheet .rt-h b{padding:8px 6px;border-radius:0;font-size:1rem}.sheet .rt-h b+b{border-right:1px solid #fff}.sheet .rt-r h4,.sheet .rt-i h4{margin:0;padding:5px 10px;border-top:1px solid var(--line);background:var(--glass);font-size:1rem;color:var(--fg)}.sheet .rt-r>div{gap:0}.sheet .rt-r p{padding:8px 10px;border-radius:0;font-size:1rem;background:none}.sheet .rt-r p+p{border-right:1px solid var(--line)}.sheet .n3 .rt-r p+p{border-right:0;border-top:1px dashed var(--line)}
+.sheet .rt-i{padding:0;border-radius:0;background:none}.sheet .rt-i p,.sheet .rt-i dl{margin:0;padding:8px 10px;font-size:1rem}.sheet .rt-i:first-child h4,.sheet .rt-r:first-child h4{border-top:0}.sheet .rt-i dt,.sheet .rt-i dd{font-size:1rem}
+.sheet .rkey{position:relative;gap:4px;margin:8px 4px 4px;padding:20px 18px 16px;border-radius:2px 2px 26px 2px;background:#FFE07A;box-shadow:0 10px 16px -12px rgba(60,40,0,.55);transform:rotate(-.7deg)}.sheet .rkey::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(255,255,255,.62);box-shadow:0 1px 2px rgba(0,0,0,.14);transform:rotate(-2deg)}.sheet .rkey>svg{display:none}.lesson .sheet .rkey h3{font:800 1.25rem/1.6 'Hand',var(--f-d)}.sheet .rkey p{font:500 1.0938rem/2 'Hand',var(--f-b)}
+.sheet .rnote{grid-template-columns:24px minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,#F2B544 20%,transparent)}.sheet .rnote.iq,.sheet .rnote.like{background:color-mix(in srgb,#1FA864 13%,transparent)}.sheet .rnote.warn,.sheet .rnote.exam{background:color-mix(in srgb,#E0405C 10%,transparent)}.sheet .rnote svg{width:24px;height:24px}.sheet .rnote b:first-child{font-size:1rem}.sheet .rnote p{margin:0;font:500 1.0625rem/2 'Hand',var(--f-b)}
+.lesson .sheet .rq{gap:8px;padding:14px;border:2px dashed var(--cd);border-radius:10px;background:none}.lesson .sheet .rq .q{font-size:1.125rem;line-height:1.8}.sheet .rq .os{gap:8px}.lesson .sheet .rq .o{min-height:50px;padding:8px 14px;border:1.5px solid var(--line);border-radius:8px;font-size:1.0313rem}
+.sheet .rlife{gap:4px;padding:14px;border-radius:8px;background:color-mix(in srgb,#1FA864 14%,transparent);color:var(--fg)}.sheet .rlife .rq-k{color:#0F5A37}.lesson .sheet .rlife h3{font-size:1.1875rem}.sheet .rlife p:last-child{font-size:1.0625rem}
+.rdm .sheet .prob .row{display:flex}
+.sheet .pp{margin:0;padding:0;background:none!important;box-shadow:none}
+.rdm .rk-cover{border-radius:16px 4px 4px 16px;box-shadow:-4px 1px 0 -1px #E9E2D2,-7px 2px 0 -2px #CFC6B2,0 22px 34px -22px rgba(0,0,0,.7);margin-inline:-4px}
+.rdm .rk-cover::before{content:"";position:absolute;inset:0 0 0 auto;width:26px;z-index:2;background:linear-gradient(270deg,rgba(0,0,0,.42),rgba(255,255,255,.14) 62%,rgba(0,0,0,.3) 78%,transparent)}
+.bk-l{justify-self:start;padding:5px 16px;border-radius:6px;background:var(--cd);color:#fff;font:700 1rem/1.7 var(--f-d)}
+@media (min-width:760px){.rdm .sheet.rpg{padding:26px 48px 18px 40px}.pp{margin:0;padding:28px 40px}.lesson .sheet .rtx,.lesson .sheet .rtx.lg{font-size:1.1875rem}.sheet .n3 .rt-r p+p{border-top:0;border-right:1px solid var(--line)}}
+.lite .rdm .lesson>.rpg,.rdm.lite .lesson>.rpg.fl-o{animation-duration:.3s}
+
+/* the answer sheet */
+.rx-wr{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:12px;border:2px dashed #1C3FA8;border-radius:10px;background:rgba(28,63,168,.05);color:#1C3FA8;font:700 1.0625rem/1.4 var(--f-b);cursor:pointer}.rx-wr svg{width:22px;height:22px}.rx-wr.has{border-style:solid}
+.rx-sh .rx-wr{display:none}
+.pd{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:var(--bg);overscroll-behavior:none}
+.pd>header{display:grid;grid-template-columns:44px auto 1fr auto;gap:12px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;font:700 1.125rem/1.4 var(--f-d)}.pd-tm{text-align:center;direction:ltr;font-variant-numeric:tabular-nums}.pd-tm.bad{color:var(--bad)}
+.pd-q{border-block:1px solid var(--line)}.pd-q summary{display:flex;align-items:center;justify-content:center;min-height:44px;font-weight:700;cursor:pointer}.pd-q .rx-p{max-height:27dvh;overflow:auto;margin:0;padding:10px 16px;border-radius:0;box-shadow:none;font-size:1.0625rem}
+.pd-c{position:relative;flex:1;min-height:0;background:#FFFEFA}.pd-c canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pd-h{position:absolute;inset:38% 20px auto;margin:0;text-align:center;color:#7A7F90;font-size:1.125rem;pointer-events:none}.pd-h[hidden]{display:none}.pd-h small{display:block;font-size:1rem}
+.pd>footer{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}.pd>footer button{display:grid;justify-items:center;gap:3px;min-height:56px;align-content:center;border:0;border-radius:14px;background:var(--glass2);color:var(--fg);font:600 .875rem/1.3 var(--f-b);cursor:pointer}.pd>footer svg{width:22px;height:22px}.pd>footer [aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.rx-my{display:grid;gap:8px;margin-top:14px;padding:12px;border-radius:10px;background:#fff;color:#1D1A26}.rx-my img{display:block;width:100%;height:auto}.rx-my p{margin:0;color:#575163}.rx-my[hidden],.rx-cam[hidden]{display:none}
+@media (max-height:700px){.pd-q .rx-p{max-height:20dvh}}
+.pd-q[open] .pd-s,.pd-q:not([open]) .pd-o{display:none}
+.sheet .rt,.sheet .rt-i,.sheet .rt-r{grid-template-columns:minmax(0,1fr);min-width:0}.sheet .rt p,.sheet .rt dd{overflow-wrap:anywhere;min-width:0}.sheet .n2 .rt-r>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 </style>
 </head>
 <body class="gated">
@@ -7363,7 +7436,7 @@ function vSum(n){setAc(n);app.className='wrap narrow';const C=CHS[n-1];if(!C)ret
 
 /* ---------- guide ---------- */
 const GUIDE=[['lessons','book','الدروس','الكتاب كله مقسوم دروس قصيرة بنفس تسلسله.','اختار الفصل، اقرا الدرس لجوه، وبنهايته اضغط «أكملت الدرس».','assets/img/ch1-s.webp'],
- ['bank','doc','الوزاري','كل أسئلة الوزاري من 2021 لحد 2026، ومكتوب على كل سؤال شگد تكرر.','ابدأ من «الأكثر تكراراً»، فكّر بالجواب، وبعدها اضغط «اكشف الجواب».','assets/img/ch3-s.webp'],
+ ['bank','doc','الوزاري','كل أسئلة الوزاري من 2021 لحد 2026، ومكتوب على كل سؤال شگد تكرر.','ابدأ من «الأكثر تكراراً»، فكّر بالجواب، وبعدها اضغط العين وشوف الحل.','assets/img/ch3-s.webp'],
  ['chal','star','الفعاليات','كل يوم لعبة قصيرة تختلف، واسمك يطلع ويا أبطال اليوم.',`تلگاها بالرئيسية وبقسم ${CPON?'المسابقات':'الفعاليات'}. العبها قبل نص الليل، لأن باچر تتبدل.`,'assets/img/ch2-s.webp'],
  ['chal','cup','المسابقة','مسابقة كل شهر. الأول ياخذ اشتراك 3 أشهر، الثاني شهرين، والثالث شهر.','اضغط «ادخل المسابقة»، وجاوب قبل ما يخلص الوقت. عندك محاولة وحدة بالشهر.','assets/img/ch5-s.webp'],
  ['prep','target','تجهيز الامتحان','خطة بأربع خطوات لأي فصل عندك بيه امتحان بالمدرسة.','اختار الفصل وامشي عليها بالترتيب.','assets/img/ch4-s.webp'],
@@ -7375,7 +7448,7 @@ function vGuide(){setAc(0);app.className='wrap narrow';app.innerHTML=`<div class
   <button class="btn" data-act="coach" style="margin-top:20px">${ic('play')} شوفها على الرئيسية</button>`}
 
 /* one short line the first time a section is opened */
-const HINT={lessons:'اضغط صورة الفصل وتدخل للدرس مباشرة. وإذا تريد درس معين، اضغط «كل الدروس».',bank:'كل سؤال مكتوب عليه شگد تكرر. فكّر بالجواب، وبعدها اضغط «اكشف الجواب».',labs:'اختار تجربة. وإذا ما عرفت شلون تشتغل، اضغط «شغّل تلقائي» وتفرّج.',tools:'ما تحتاج تعرفها كلها. ابدأ بـ«صوّر سؤالك» أو «الامتحان الذكي».'};
+const HINT={lessons:'اضغط صورة الفصل وتدخل للدرس مباشرة. وإذا تريد درس معين، اضغط «كل الدروس».',bank:'كل سؤال مكتوب عليه شگد تكرر. فكّر بالجواب، وبعدها اضغط العين وشوف الحل.',labs:'اختار تجربة. وإذا ما عرفت شلون تشتغل، اضغط «شغّل تلقائي» وتفرّج.',tools:'ما تحتاج تعرفها كلها. ابدأ بـ«صوّر سؤالك» أو «الامتحان الذكي».'};
 function hintShow(h){const k=h;if(!HINT[k]||(S.hn||{})[k]||$('.co-ov,.ob-ov'))return;app.insertAdjacentHTML('afterbegin',`<div class="hn-b" role="note">${ic('bulb')}<p>${HINT[k]}</p><button class="btn sm" data-act="hn" data-v="${k}">فهمت</button></div>`)}
 
 document.addEventListener('click',e=>{const x=e.target.closest('[data-xp]');if(x&&x.dataset.xp!=='rep'&&S.prep){S.prep.t[x.dataset.xp]=Date.now();save()}
@@ -7498,12 +7571,58 @@ function vMid(){setAc(0);app.className='wrap narrow';if(!midOn()){location.repla
 /* one question on a page of its own, so a post on Telegram can point at its answer: ?go=q-xxxxx */
 const qId=k=>{let h=5381;for(const c of k)h=(Math.imul(h,33)^c.codePointAt(0))>>>0;return h.toString(36)};
 function vQ(id){setAc(0);app.className='wrap narrow';const g=[...GROUPS.values()].find(x=>qId(x.k)===id);if(!g){location.replace('#bank');return}
-  app.innerHTML=`<div class="phead"><h1>سؤال اليوم</h1><p>${g.occ.length>1?`إجا بالوزاري ${g.occ.length===2?'مرتين':g.occ.length+' مرات'}. `:''}جاوب بقلبك أول، وبعدها اكشف الجواب.</p></div><div class="list">${mq(g)}</div>
+  app.innerHTML=`<div class="phead"><h1>سؤال اليوم</h1><p>${g.occ.length>1?`إجا بالوزاري ${g.occ.length===2?'مرتين':g.occ.length+' مرات'}. `:''}جاوب بقلبك أول، وبعدها اكشف الجواب.</p></div><div class="pp ppr">${mq(g)}</div>
   <a class="btn pri fst-go" href="#${S.ob||scopeOn()?'five':'start'}">${ic('play')} ${S.ob||scopeOn()?'كمّل أسئلة اليوم':'شوف شگد تعرف من الوزاري'}</a>`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
   if(a==='rmd')remindAt(t.dataset.v);
   else if(a==='inst'){const q=window.BVI;if(!q)return;window.BVI=null;q.prompt();const o=$('.md-r');if(o)o.outerHTML=midRemind()}
   else if(a==='mid-ch'){const n=+t.dataset.v,c=new Set(midChs());c.has(n)?c.delete(n):c.add(n);if(!c.size){toast('خلي فصل واحد على الأقل');return}S.mid=S.mid||{d0:dn(),log:{}};S.mid.ch=[...c].sort((x,y)=>x-y);save();const y=scrollY;vMid();const o=$('.md-c');if(o)o.open=true;scrollTo(0,y)}});
+
+/* ===== ورقة الجواب على الشاشة =====
+   One endless ruled sheet per question. Strokes are kept as points (small, sharp at any size) in IndexedDB on this device,
+   never in S. Once a real pen touches the screen the finger only scrolls, so the palm doesn't write. */
+const PAD={m:new Map(),db:null,cur:null,pen:false},padKey=q=>SUBJ+':'+((S.rx||{}).t0||0)+':'+q;
+const padDb=()=>PAD.db||(PAD.db=new Promise(r=>{try{const o=indexedDB.open('bv-pad',1);o.onupgradeneeded=()=>o.result.createObjectStore('p');o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)}catch(e){r(null)}}));
+async function padGet(q){const k=padKey(q);if(PAD.m.has(k))return PAD.m.get(k);const d=await padDb(),v=d&&await new Promise(r=>{const g=d.transaction('p').objectStore('p').get(k);g.onsuccess=()=>r(g.result);g.onerror=()=>r(null)}),o=v||{w:0,s:[]};PAD.m.set(k,o);return o}
+async function padPut(k,o){const d=await padDb();if(d)try{d.transaction('p','readwrite').objectStore('p').put(o,k)}catch(e){}}
+async function padClear(){PAD.m.clear();const d=await padDb();if(!d)return;try{const st=d.transaction('p','readwrite').objectStore('p');st.delete(IDBKeyRange.bound(SUBJ+':',SUBJ+':\uffff'))}catch(e){}}
+const PDL=46;
+function padStroke(g,s,k,dy){const p=s.p;g.lineWidth=2.7*k;g.beginPath();g.moveTo(p[0]*k,(p[1]-dy)*k);if(p.length<4){g.lineTo(p[0]*k+.1,(p[1]-dy)*k)}else{for(let i=2;i<p.length-2;i+=2)g.quadraticCurveTo(p[i]*k,(p[i+1]-dy)*k,(p[i]+p[i+2])/2*k,((p[i+1]+p[i+3])/2-dy)*k);g.lineTo(p[p.length-2]*k,(p[p.length-1]-dy)*k)}g.stroke()}
+const padBot=o=>o.s.reduce((m,s)=>{for(let i=1;i<s.p.length;i+=2)if(s.p[i]>m)m=s.p[i];return m},0);
+/* the written part as pictures, for the marking page and for the AI */
+async function padImgs(q){const o=await padGet(q);if(!o.s.length)return [];const H=padBot(o)+30,k=Math.min(1100/o.w,4800/H),step=1600/k,out=[];
+  for(let y=0;y<H-8;y+=step){const c=document.createElement('canvas'),h=Math.min(step,H-y);c.width=o.w*k|0;c.height=Math.max(60,h*k|0);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#1C3FA8';g.lineCap=g.lineJoin='round';o.s.forEach(s=>padStroke(g,s,k,y));out.push(c.toDataURL('image/jpeg',.85))}return out.slice(0,3)}
+async function padShow(q){const im=await padImgs(q),b=$('#rx-my');if(!b||!b.isConnected)return;b.hidden=false;if(!im.length){b.innerHTML='<p>ما كتبت جواب هذا السؤال على الشاشة.</p>';return}b.innerHTML='<b>كتابتك</b>'+im.map(u=>`<img src="${u}" alt="كتابتك">`).join('');const a=$('.rx-pai'),c=$('.rx-ph');if(a)a.hidden=false;if(c)c.hidden=true}
+async function padMarks(){for(const b of $$('.rx-wr')){const o=await padGet(b.dataset.v);b.classList.toggle('has',!!o.s.length);if(o.s.length)$('span',b).textContent='كمّل جواب س'+rxAr(+b.dataset.v+1)}}
+async function padOpen(q){const X=S.rx;if(!X||X.st!=='run'||$('.pd'))return;const key=padKey(q),o=await padGet(q);
+  const P=el(`<div class="pd" role="dialog" aria-label="ورقة جواب السؤال ${rxAr(q+1)}"><header><button class="evp-x" data-act="pd-x" aria-label="ارجع للأسئلة">${ic('right')}</button><b>جواب س${rxAr(q+1)}</b><b class="num pd-tm"></b><button class="btn sm pri" data-act="pd-x">خلصت</button></header>
+   <details class="pd-q" open><summary><span class="pd-o">أخفي السؤال</span><span class="pd-s">شوف السؤال</span></summary><div class="rx-p">${X.p[q].map((b,j)=>rxBranch(b,q,j)).join('')}</div></details>
+   <div class="pd-c"><canvas aria-label="اكتب جوابك هنا"></canvas><p class="pd-h">اكتب هنا بإيدك<small>إصبعين حتى تنزل بالورقة</small></p></div>
+   <footer role="toolbar" aria-label="أدوات الكتابة"><button data-act="pd-t" data-v="pen" aria-pressed="true">${ic('pen')}<span>قلم</span></button><button data-act="pd-t" data-v="er" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8.500 19.500 3.800 14.800a1.500 1.500 0 0 1 0-2.100l8.400-8.400a1.500 1.500 0 0 1 2.100 0l5.400 5.400a1.500 1.500 0 0 1 0 2.100L12 19.500zM8 8.500l7.500 7.500M8.500 19.500H21"/></svg><span>ممحاة</span></button><button data-act="pd-u"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>تراجع</span></button><button data-act="pd-s" data-v="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg><span>فوگ</span></button><button data-act="pd-s" data-v="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg><span>نزّل</span></button></footer></div>`);
+  document.body.appendChild(P);document.body.style.overflow='hidden';const cv=$('canvas',P),g=cv.getContext('2d'),box=$('.pd-c',P),D={q,o,y:0,tool:'pen',un:[]};let k=1,W=0,H=0,dpr=1,st=null,tm=0;
+  const sv=()=>{clearTimeout(tm);tm=setTimeout(()=>padPut(key,o),350)};
+  const draw=()=>{g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#FFFEFA';g.fillRect(0,0,W,H);g.lineWidth=1;g.strokeStyle='#C9D6EE';g.beginPath();const L=PDL*k;for(let y=L-(D.y*k)%L;y<H;y+=L){g.moveTo(0,y|0+.5);g.lineTo(W,y|0+.5)}g.stroke();g.strokeStyle='#E7B9B4';g.beginPath();g.moveTo(W-30*k,0);g.lineTo(W-30*k,H);g.stroke();
+    g.strokeStyle='#1C3FA8';g.lineCap=g.lineJoin='round';const a=D.y-40,b=D.y+H/k+40;o.s.forEach(s=>{if(s.b>=a&&s.t<=b)padStroke(g,s,k,D.y)});if(st)padStroke(g,st,k,D.y)};
+  const size=()=>{const r=box.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(3,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;if(!o.w||!o.s.length)o.w=Math.round(W);k=W/o.w;draw()};
+  const lim=y=>Math.max(0,Math.min(y,padBot(o)+H/k*.55)),go=y=>{D.y=lim(y);draw()};
+  const hint=()=>{$('.pd-h',P).hidden=!!o.s.length||!!st};
+  const at=e=>{const r=cv.getBoundingClientRect();return [Math.round((e.clientX-r.left)/k*10)/10,Math.round(((e.clientY-r.top)/k+D.y)*10)/10]};
+  const rub=p=>{const n=o.s.filter(s=>{for(let i=0;i<s.p.length;i+=2)if(Math.hypot(s.p[i]-p[0],s.p[i+1]-p[1])<13/k)return false;return true});if(n.length<o.s.length){o.s=n;draw();sv();hint()}};
+  const T=new Map();let sy=null;
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();if(e.button>0)return;try{cv.setPointerCapture(e.pointerId)}catch(x){}if(e.pointerType==='pen')PAD.pen=true;T.set(e.pointerId,e.clientY);
+    if(e.pointerType==='touch'&&(PAD.pen||T.size>1)){if(st&&st.p.length<60)st=null;else if(st)end();sy=[...T.values()].reduce((a,b)=>a+b,0)/T.size;draw();return}
+    if(D.tool==='er'){D.un.push(o.s.slice());D.rub=1;rub(at(e));return}st={p:at(e)};draw();hint()});
+  cv.addEventListener('pointermove',e=>{if(!T.has(e.pointerId))return;T.set(e.pointerId,e.clientY);if(sy!==null){if(e.pointerType!=='touch')return;const n=[...T.values()].reduce((a,b)=>a+b,0)/T.size;go(D.y-(n-sy)/k);sy=n;return}
+    const E=e.getCoalescedEvents&&e.getCoalescedEvents()||[];(E.length?E:[e]).forEach(c=>{const p=at(c);if(D.rub)return rub(p);if(!st)return;const q=st.p;if(Math.hypot(p[0]-q[q.length-2],p[1]-q[q.length-1])>1.2)q.push(p[0],p[1])});if(st)draw()});
+  function end(){if(st){D.un.push(o.s.slice());if(D.un.length>60)D.un.shift();let t=1e9,b=0;for(let i=1;i<st.p.length;i+=2){t=Math.min(t,st.p[i]);b=Math.max(b,st.p[i])}st.t=t;st.b=b;o.s=o.s.concat(st);st=null;draw();sv();hint()}}
+  const up=e=>{T.delete(e.pointerId);if(sy!==null){if(!T.size)sy=null;else sy=[...T.values()].reduce((a,b)=>a+b,0)/T.size;return}D.rub=0;end()};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('wheel',e=>{e.preventDefault();go(D.y+e.deltaY/k)},{passive:false});
+  const ro=new ResizeObserver(size);ro.observe(box);const iv=setInterval(()=>{const t=$('#rx-tm'),p=$('.pd-tm',P);if(t){p.textContent=t.textContent;p.classList.toggle('bad',t.classList.contains('bad'))}},500);
+  PAD.cur={D,go,draw,hint,undo(){if(D.un.length){o.s=D.un.pop();draw();sv();hint()}},close(){if(!PAD.cur)return;PAD.cur=null;end();clearTimeout(tm);padPut(key,o);ro.disconnect();clearInterval(iv);P.remove();document.body.style.overflow='';if(S.rx&&S.rx.st==='run'){if(o.s.length&&!S.rx.dn[q]){const b=$('#rx-'+q+' .rx-t');if(b)b.click()}padMarks()}}};
+  cleanups.push(()=>PAD.cur&&PAD.cur.close());hint()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act^="pd-"]');if(!t)return;const a=t.dataset.act,C=PAD.cur;if(a==='pd-open')padOpen(+t.dataset.v);if(!C)return;
+  if(a==='pd-x')C.close();else if(a==='pd-u')C.undo();else if(a==='pd-s')C.go(C.D.y+PDL*3*t.dataset.v);
+  else if(a==='pd-t'){C.D.tool=t.dataset.v;$$('[data-act=pd-t]').forEach(b=>b.setAttribute('aria-pressed',b===t))}});
 
 /* ===== قاعة الامتحان: the ministry exam as it really happens =====
    Asked for by the owner on 25 Dec 2026: the student should get used to the exam itself. The paper copies the layout of the ministry papers he sent
@@ -7539,58 +7658,62 @@ function rxBranch(b,qi,bi){const G=b.k.map(rxG),T=new Set(G.map(g=>g.ty)),one=T.
 function rxPaper(X){const K=RXK[X.len],nm=nameOf(),c=rxCode();
   return `<article class="rx-p" aria-label="ورقة الأسئلة"><header><div>منصة ${RXPH?RXS:'بايوڤيرس'}<br>الدراسة: الإعدادية / العلمي<br><b>المادة: ${RXS}</b><br>اسم الطالب: ${nm?esc(nm):'................'}</div><span class="rx-lg" aria-hidden="true">${BR.SYM}</span><div>${esc(X.t)}<br><b>الوقت: ${K.w}</b><br>الرقم الامتحاني:<br><b class="num">${c||'................'}</b></div></header>
   <p class="rx-n"><b>ملاحظة:</b> أجب عن ${K.a===5?'خمسة أسئلة':'سؤالين'} فقط، ولكل سؤال ${rxAr(20)} درجة.</p>
-  ${X.p.map((q,i)=>`<section class="rx-q${X.dn[i]?' ok':''}" id="rx-${i}"><button class="rx-t" data-act="rx-dn" data-v="${i}" aria-pressed="${!!X.dn[i]}" aria-label="جاوبت السؤال ${RXN[i+1]}"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 18c4 3 7 7 9 11C18 18 26 8 37 3" pathLength="1"/></svg></button>${q.map((b,j)=>rxBranch(b,i,j)).join('')}</section>`).join('')}
+  ${X.p.map((q,i)=>`<section class="rx-q${X.dn[i]?' ok':''}" id="rx-${i}"><button class="rx-t" data-act="rx-dn" data-v="${i}" aria-pressed="${!!X.dn[i]}" aria-label="جاوبت السؤال ${RXN[i+1]}"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 18c4 3 7 7 9 11C18 18 26 8 37 3" pathLength="1"/></svg></button>${q.map((b,j)=>rxBranch(b,i,j)).join('')}${X.w==='pad'&&X.st==='run'?`<button class="rx-wr" data-act="pd-open" data-v="${i}">${ic('pen')}<span>اكتب جواب س${rxAr(i+1)}</span></button>`:''}</section>`).join('')}
   <footer>انتهت الأسئلة، نتمنى إلك التوفيق<small>ورقة تدريب من بايوڤيرس، مو ورقة رسمية</small></footer></article>`}
 
-const RXU={len:'full',src:'new',pid:'',cur:0,busy:false};
+const RXU={w:'',len:'full',src:'new',pid:'',cur:0,busy:false};
 function vReal(){const X=S.rx;setAc(0);if(X&&X.p&&X.st==='run')return rxRun();if(X&&X.p&&X.st==='mark')return rxMark();if(X&&X.p&&X.st==='seal')return rxSeal();
-  app.className='wrap narrow rx';const P=RXP.slice().sort((a,b)=>(+b.y||0)-(+a.y||0)),H=S.rxh||[];if(!RXU.pid&&P[0])RXU.pid=P[0].id;
+  app.className='wrap narrow rx';if(!RXU.w)RXU.w=S.rxw||'pad';const P=RXP.slice().sort((a,b)=>(+b.y||0)-(+a.y||0)),H=S.rxh||[];if(!RXU.pid&&P[0])RXU.pid=P[0].id;
   const op=(k,v,t,d)=>`<button class="rx-o${RXU[k]===v?' on':''}" data-act="rx-set" data-k="${k}" data-v="${v}" aria-pressed="${RXU[k]===v}"><b>${t}</b><small>${d}</small></button>`;
-  app.innerHTML=`<div class="phead"><h1>قاعة الامتحان</h1><p>امتحان وزاري كامل حتى تتعود عليه: ورقة مثل ورقة الوزارة، ووقت يمشي، وتجاوب بدفترك.</p></div>
+  app.innerHTML=`<div class="phead"><h1>قاعة الامتحان</h1><p>امتحان وزاري كامل حتى تتعود عليه: ورقة مثل ورقة الوزارة، ووقت يمشي، وتكتب جوابك بإيدك.</p></div>
   <section class="sec"><h2>شگد عندك وقت؟</h2><div class="rx-os">${Object.entries(RXK).map(([k,v])=>op('len',k,v.t,v.d+'<br>'+v.w)).join('')}</div></section>
   <section class="sec"><h2>أي ورقة؟</h2><div class="rx-os">${op('src','new','ورقة جديدة',scopeOn()?'بس من اللي وصلتله':'من كل الكتاب')}${op('src','old','ورقة سنة سابقة','أسئلة إجت فعلاً')}</div>
    ${RXU.src==='old'?`<label class="rx-y"><span>اختار الدور</span><select class="inp" id="rx-pid">${P.map(p=>`<option value="${p.id}"${RXU.pid===p.id?' selected':''}>${esc(p.t)}</option>`).join('')}</select></label>${scopeOn()?'<p class="mut">هاي الورقة من كل الكتاب، فممكن بيها دروس ما وصلتلها.</p>':''}`:`<p class="mut">أسئلة وزارية حقيقية بترتيب جديد، وكل مرة تختلف. <a class="ac" href="#scope">غيّر وين واصل</a></p>`}</section>
+  <section class="sec"><h2>وين تكتب الجواب؟</h2><div class="rx-os">${op('w','pad','على الشاشة','تكتب بإصبعك أو بالقلم')}${op('w','book','بورقة عندك','دفتر وقلم، مثل القاعة')}</div></section>
   <button class="btn pri rx-go" data-act="rx-in">ادخل القاعة</button>
   ${H.length?`<section class="sec"><h2>امتحاناتك السابقة</h2><div class="hpn">${H.map(h=>`<div class="hr"><span class="hr-t ${h.s/h.m>=.5?'t3':'t2'} num">${Math.round(h.s/h.m*100)}</span><span><b>${esc(h.t)}</b><small>${h.d}، ${h.s} من ${h.m}، بـ ${rxDur(h.u)}</small></span></div>`).join('')}</div></section>`:''}`;
   const s=$('#rx-pid');if(s)s.addEventListener('change',()=>{RXU.pid=s.value})}
 const rxDur=m=>m<60?arN(Math.max(1,m),'دقيقة وحدة','دقيقتين','دقايق','دقيقة'):`${m/60|0}:${String(m%60).padStart(2,'0')} ساعة`;
 function rxIn(){const K=RXK[RXU.len],o=RXU.src==='old'&&RXP.find(p=>p.id===RXU.pid),p=o?o.q.slice(0,K.n):rxNew(K.n);
   if(p.length<K.n){toast('الدروس اللي وصلتلها ما تكفي ورقة. وسّع «وين واصل» أو اختار سنة سابقة');return}
-  S.rx={st:'seal',len:RXU.len,t:o?o.t:'ورقة تدريب',p,dn:{},g:{}};save();rxSeal()}
+  padClear();S.rxw=RXU.w;S.rx={st:'seal',w:RXU.w,len:RXU.len,t:o?o.t:'ورقة تدريب',p,dn:{},g:{}};save();rxSeal()}
 /* the sealed envelope: the clock starts when the student opens it, like in the hall */
 function rxSeal(){const X=S.rx,K=RXK[X.len];app.className='wrap narrow rx';document.body.classList.add('rxm');cleanups.push(()=>document.body.classList.remove('rxm'));
-  app.innerHTML=`<div class="rx-s"><h1>جهّز نفسك</h1><ul><li>دفتر وقلم أزرق</li><li>الموبايل على الصامت</li><li>لا كتاب ولا ملزمة يمك</li></ul>
+  app.innerHTML=`<div class="rx-s"><h1>جهّز نفسك</h1><ul><li>${X.w==='pad'?'تكتب على الشاشة، بإصبعك أو بقلم التابلت':'دفتر وقلم أزرق'}</li><li>الموبايل على الصامت</li><li>لا كتاب ولا ملزمة يمك</li></ul>
    <button class="rx-e" data-act="rx-open" aria-label="افتح ظرف الأسئلة"><i class="rx-e1"></i><i class="rx-e2"></i><i class="rx-e3"></i><span><b>أسئلة ${RXS}</b><small>${esc(X.t)}</small></span></button>
    <p>أول ما تفتح الظرف يبدي الوقت: <b>${K.w}</b></p><button class="btn pri" data-act="rx-open">افتح الظرف</button><button class="btn" data-act="rx-out">ارجع</button></div>`;window.scrollTo(0,0)}
 function rxOpen(){const e=$('.rx-e');if(!e||e.classList.contains('op'))return;e.classList.add('op');sfx('ok');setTimeout(()=>{const X=S.rx;if(!X||X.st!=='seal')return;X.st='run';X.t0=Date.now();save();route()},BR.calm()?0:900)}
+const rxNm=(X,v)=>v+(X.w==='pad'?' الورقة':' الدفتر');
 function rxRun(){const X=S.rx,K=RXK[X.len],end=X.t0+K.min*6e4;app.className='wrap rx rx-run';document.body.classList.add('rxm');cleanups.push(()=>document.body.classList.remove('rxm'));
-  app.innerHTML=`<div class="rx-bar"><button class="evp-x" data-act="rx-leave" aria-label="اطلع">${ic('x')}</button><b class="rx-tm num" id="rx-tm" role="timer">--:--</b><button class="btn sm pri" data-act="rx-hand">سلّم الدفتر</button><nav aria-label="الأسئلة">${X.p.map((q,i)=>`<button data-act="rx-j" data-v="${i}"${X.dn[i]?' class="ok"':''}>س${rxAr(i+1)}</button>`).join('')}</nav></div>${rxPaper(X)}
-  <p class="rx-h">خلصت سؤال؟ اضغط العلامة اللي يمّه حتى تعرف شنو باقيلك.</p><button class="btn pri" data-act="rx-hand">خلصت، سلّم الدفتر</button>`;
+  app.innerHTML=`<div class="rx-bar"><button class="evp-x" data-act="rx-leave" aria-label="اطلع">${ic('x')}</button><b class="rx-tm num" id="rx-tm" role="timer">--:--</b><button class="btn sm pri" data-act="rx-hand">${rxNm(X,'سلّم')}</button><nav aria-label="الأسئلة">${X.p.map((q,i)=>`<button data-act="rx-j" data-v="${i}"${X.dn[i]?' class="ok"':''}>س${rxAr(i+1)}</button>`).join('')}</nav></div>${rxPaper(X)}
+  <p class="rx-h">خلصت سؤال؟ اضغط العلامة اللي يمّه حتى تعرف شنو باقيلك.</p><button class="btn pri" data-act="rx-hand">خلصت، ${rxNm(X,'سلّم')}</button>`;if(X.w==='pad')padMarks();
   const tm=$('#rx-tm');let w=0;const tick=()=>{if(!tm.isConnected)return;const s=Math.round((end-Date.now())/1000);if(s<=0){rxDone(1);return}
     tm.textContent=(s>=3600?(s/3600|0)+':':'')+String((s/60|0)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0');tm.classList.toggle('bad',s<=900);const k=s<=300?2:s<=1800&&K.min>60?1:0;if(k>w){if(w||s>300-3&&k===2||s>1797&&k===1)toast(k===2?'باقي 5 دقايق':'باقي نص ساعة، راجع أجوبتك');w=k}};
   tick();const iv=setInterval(tick,1000);cleanups.push(()=>clearInterval(iv))}
 /* handing in: the ministry marks five, so the student says which one he left */
 function rxHand(){const X=S.rx,K=RXK[X.len],left=X.p.map((_,i)=>i).filter(i=>!X.dn[i]),pick=left.length?left[left.length-1]:X.p.length-1;
-  document.body.appendChild(el(`<div class="modal" data-act="close"><div class="mc rx-hd" role="dialog" aria-label="تسليم الدفتر"><h2>أي سؤال تركته؟</h2><p class="mut">يتصحح ${K.a===5?'خمسة أسئلة':'سؤالين'} بس، مثل الوزاري.</p><div class="rx-sk">${X.p.map((_,i)=>`<label><input type="radio" name="rx-sk" value="${i}"${i===pick?' checked':''}><span>س${rxAr(i+1)}</span></label>`).join('')}</div><div class="row"><button class="btn pri" data-act="rx-end">سلّم وابدي التصحيح</button><button class="btn" data-act="close">أكمل حل</button></div></div></div>`))}
+  document.body.appendChild(el(`<div class="modal" data-act="close"><div class="mc rx-hd" role="dialog" aria-label="تسليم الأجوبة"><h2>أي سؤال تركته؟</h2><p class="mut">يتصحح ${K.a===5?'خمسة أسئلة':'سؤالين'} بس، مثل الوزاري.</p><div class="rx-sk">${X.p.map((_,i)=>`<label><input type="radio" name="rx-sk" value="${i}"${i===pick?' checked':''}><span>س${rxAr(i+1)}</span></label>`).join('')}</div><div class="row"><button class="btn pri" data-act="rx-end">سلّم وابدي التصحيح</button><button class="btn" data-act="close">أكمل حل</button></div></div></div>`))}
 function rxDone(late){const X=S.rx;if(!X||X.st!=='run')return;const r=$('input[name=rx-sk]:checked'),K=RXK[X.len],l=X.p.map((_,i)=>i).filter(i=>!X.dn[i]);X.sk=r?+r.value:l.length?l[l.length-1]:X.p.length-1;X.u=Math.min(K.min,Math.max(1,Math.round((Date.now()-X.t0)/6e4)));X.st='mark';X.at=0;X.late=late?1:0;save();sfx('done');route();if(late)toast('خلص الوقت، ارفع القلم')}
 const rxQs=X=>X.p.map((_,i)=>i).filter(i=>i!==X.sk);
 function rxGot(X,qi){return X.p[qi].reduce((s,b,bi)=>{const n=rxNeed(b.i,b.k.length),v=b.k.map((_,k)=>X.g[qi+'-'+bi+'-'+k]||0).sort((a,c)=>c-a).slice(0,n);return s+v.reduce((a,c)=>a+c,0)/n*b.m},0)}
 const rx5=v=>Math.round(v*2)/2,rx20=(X,qi)=>{const t=X.p[qi].reduce((s,b)=>s+b.m,0);return rx5(rxGot(X,qi)/t*20)};
 function rxMark(){const X=S.rx,Q=rxQs(X);if(X.at>=Q.length)return rxFin();app.className='wrap narrow rx';document.body.classList.add('rxm');cleanups.push(()=>document.body.classList.remove('rxm'));const qi=Q[X.at],cam=aiOk();
   app.innerHTML=`<div class="rx-bar"><button class="evp-x" data-act="rx-leave" aria-label="اطلع">${ic('x')}</button><b class="rx-tm num" id="rx-sum"></b><nav aria-label="التصحيح">${Q.map((q,i)=>`<i class="${i<X.at?'ok':i===X.at?'on':''}">س${rxAr(q+1)}</i>`).join('')}</nav></div>
-  <div class="phead"><h1>صحّح السؤال ${RXN[qi+1]}</h1><p>افتح دفترك، وقارن جوابك بالجواب النموذجي، وانطي نفسك درجة بصدق.</p></div>
-  ${cam?`<label class="btn rx-cam">${ic('cam')} صوّر جوابك، ويصحّحه الذكاء<input type="file" id="rx-img" accept="image/*" multiple hidden></label>`:''}
+  <div class="phead"><h1>صحّح السؤال ${RXN[qi+1]}</h1><p>${X.w==='pad'?'شوف كتابتك':'افتح دفترك'}، وقارن جوابك بالجواب النموذجي، وانطي نفسك درجة بصدق.</p></div>
+  ${X.w==='pad'?'<div class="rx-my" id="rx-my" hidden></div>':''}
+  ${cam&&X.w==='pad'?`<button class="btn rx-cam rx-pai" data-act="rx-pai" hidden>${ic('bolt')} خلي الذكاء يصحّح كتابتي</button>`:''}
+  ${cam?`<label class="btn rx-cam rx-ph">${ic('cam')} صوّر جوابك، ويصحّحه الذكاء<input type="file" id="rx-img" accept="image/*" multiple hidden></label>`:''}
   ${X.p[qi].map((b,bi)=>{const n=rxNeed(b.i,b.k.length),mk=b.m/n;return `<section class="sec rx-mb"><h2>${b.l?b.l+') ':''}${esc(b.i||(!rxPre(b)&&RXI[rxTy(b.k[0])])||'أجب عمّا يأتي')}<small>${marksW(b.m)}</small></h2>${n<b.k.length?`<p class="mut">المطلوب ${n} من ${b.k.length}. ينحسبلك أحسن ${n}.</p>`:''}
     ${b.k.map((k,j)=>{const g=rxG(k),a=ANS.get(k),id=qi+'-'+bi+'-'+j,v=X.g[id];return `<div class="rx-k" data-id="${id}"><div class="rx-kq">${b.k.length>1?`<b>${rxAr(j+1)})</b> `:''}${rxItem(g,rxPre(b))}</div><div class="rx-ka">${a?a.html:'<p class="mut">جواب هذا السؤال ما موجود، قارنه بالكتاب.</p>'}</div><p class="rx-nt" hidden></p>
       <div class="rx-v" role="group" aria-label="درجتك">${[[0,'غلط'],[.5,'نص'],[1,'صح']].map(([x,t])=>`<button data-act="rx-v" data-v="${x}" aria-pressed="${v===x}">${t}<small class="num">${rx5(mk*x*2)/2}</small></button>`).join('')}</div></div>`}).join('')}</section>`}).join('')}
-  <button class="btn pri rx-go" data-act="rx-nx">${X.at<Q.length-1?'السؤال اللي بعده':'شوف نتيجتي'}</button>`;rxSum();window.scrollTo(0,0);const f=$('#rx-img');if(f)f.addEventListener('change',e=>rxCam(e,qi))}
+  <button class="btn pri rx-go" data-act="rx-nx">${X.at<Q.length-1?'السؤال اللي بعده':'شوف نتيجتي'}</button>`;rxSum();window.scrollTo(0,0);const f=$('#rx-img');if(f)f.addEventListener('change',e=>rxCam(e,qi));if(X.w==='pad')padShow(qi)}
 function rxSum(){const X=S.rx,e=$('#rx-sum');if(e)e.textContent=rx20(X,rxQs(X)[X.at])+' / 20'}
-async function rxCam(e,qi){const X=S.rx,F=[...e.target.files].slice(0,3);if(!F.length||RXU.busy)return;RXU.busy=true;const lb=$('.rx-cam');lb.classList.add('busy');lb.firstChild.nextSibling.textContent=' دا نقرا خطك ونصحح…';
-  try{const im=[];for(const f of F){const b=await createImageBitmap(f),s=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s|0;c.height=b.height*s|0;c.getContext('2d').drawImage(b,0,0,c.width,c.height);im.push(c.toDataURL('image/jpeg',.82).split(',')[1])}
+async function rxCam(e,qi,pre){const X=S.rx,F=pre?[]:[...e.target.files].slice(0,3);if(!pre&&!F.length||RXU.busy)return;RXU.busy=true;const lb=pre?e:$('.rx-ph');lb.classList.add('busy');lb.firstChild.nextSibling.textContent=' دا نقرا خطك ونصحح…';
+  try{const im=pre||[];for(const f of F){const b=await createImageBitmap(f),s=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s|0;c.height=b.height*s|0;c.getContext('2d').drawImage(b,0,0,c.width,c.height);im.push(c.toDataURL('image/jpeg',.82).split(',')[1])}
     const M=[],it=[];X.p[qi].forEach((b,bi)=>b.k.forEach((k,j)=>{const g=rxG(k),a=ANS.get(k);if(!a)return;M.push(qi+'-'+bi+'-'+j);it.push({slot:M.length-1,mk:10,ty:g.ty,no:`س${qi+1} ${b.l}) ${j+1}`,q:txt(rxItem(g,!b.i)),ans:(a.raw||txt(a.html)).slice(0,900),pts:[],a:''})}));
     const o=await axGradeCall(it,im);(o.res||[]).forEach(r=>{const id=M[+r.slot];if(id===undefined)return;const v=Math.max(0,Math.min(1,(+r.got||0)/10));X.g[id]=v>=.8?1:v>=.3?.5:0;const c=$(`.rx-k[data-id="${id}"]`);if(!c)return;$$('.rx-v button',c).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===X.g[id]));const n=$('.rx-nt',c);if(r.note){n.textContent=r.note;n.hidden=false}});
     save();rxSum();toast('تصحح السؤال. راجع الدرجات، وغيّرها إذا ما قرا خطك زين')}catch(err){console.error('[real]',err);toast(aiErr(err))}
-  finally{RXU.busy=false;if(lb.isConnected){lb.classList.remove('busy');lb.firstChild.nextSibling.textContent=' صوّرها مرة ثانية'}e.target.value=''}}
+  finally{RXU.busy=false;if(lb.isConnected){lb.classList.remove('busy');lb.firstChild.nextSibling.textContent=pre?' صحّحها مرة ثانية':' صوّرها مرة ثانية'}if(!pre)e.target.value=''}}
 function rxFin(){const X=S.rx,Q=rxQs(X),R=Q.map(q=>[q,rx20(X,q)]),s=rx5(R.reduce((a,r)=>a+r[1],0)),m=Q.length*20,W=new Map();
   Q.forEach(q=>X.p[q].forEach((b,bi)=>b.k.forEach((k,j)=>{const v=X.g[q+'-'+bi+'-'+j];if(v===undefined)return;const l=(ANS.get(k)||{}).lid;if(LESSONS.has(l)){const w=W.get(l)||[0,0];w[0]+=v;w[1]++;W.set(l,w)}if(!X.cnt){S.kn[k]=v===1?1:0;srsMark(k,v===1?1:0)}})));
   if(!X.cnt){X.cnt=1;S.rxh=[{t:X.t+(X.len==='half'?'، نص ورقة':''),s,m,u:X.u,d:new Date().toLocaleDateString('ar-IQ-u-nu-latn')},...(S.rxh||[])].slice(0,20);save();gain(X.len==='full'?60:25,'خلّصت امتحان بالقاعة');sfx('done')}
@@ -7601,7 +7724,8 @@ function rxFin(){const X=S.rx,Q=rxQs(X),R=Q.map(q=>[q,rx20(X,q)]),s=rx5(R.reduce
   <p class="mut">الأسئلة اللي غلطت بيها راحت لـ<a class="ac" href="#mistakes">أخطائي</a>، وترجعلك بمراجعة اليوم.</p><button class="btn pri rx-go" data-act="rx-new">امتحان ثاني</button><button class="btn rx-go" data-act="rx-see">شوف الورقة</button>`;window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act^="rx-"]');if(!t)return;const a=t.dataset.act,X=S.rx,v=t.dataset.v;
   if(a==='rx-set'){RXU[t.dataset.k]=v;const y=scrollY;vReal();window.scrollTo(0,y)}else if(a==='rx-in')rxIn();else if(a==='rx-open')rxOpen();
-  else if(a==='rx-out'||a==='rx-new'){delete S.rx;save();route()}
+  else if(a==='rx-pai'){const q=rxQs(X)[X.at];padImgs(q).then(im=>im.length&&rxCam(t,q,im.map(u=>u.split(',')[1])))}
+  else if(a==='rx-out'||a==='rx-new'){padClear();delete S.rx;save();route()}
   else if(a==='rx-leave'){if(X&&X.st==='run')toast('الوقت بعده يمشي. ترجع من «قاعة الامتحان»');location.hash='#home'}
   else if(a==='rx-dn'){X.dn[v]?delete X.dn[v]:X.dn[v]=1;save();t.setAttribute('aria-pressed',!!X.dn[v]);t.closest('.rx-q').classList.toggle('ok',!!X.dn[v]);$(`.rx-bar [data-v="${v}"]`).classList.toggle('ok',!!X.dn[v])}
   else if(a==='rx-j'){const s=$('#rx-'+v);if(s)s.scrollIntoView({behavior:BR.calm()?'auto':'smooth',block:'start'})}
@@ -7687,12 +7811,12 @@ function rdSteps(L){const P=[];let h='',h4='',fresh=false;const B=L.blocks;
   return P}
 const rdFull=()=>S.rd==='full';
 /* the two ways to read, by name: one screen at a time, or one long page */
-const rdSeg=big=>`<div class="rd-seg${big?' big':''}" role="group" aria-label="طريقة عرض الدرس">${[['','cards','ستوري','شاشة شاشة'],['full','doc','صفحة وحدة','تنزل وتقرا']].map(([v,i,t,s])=>`<button data-act="rd-set" data-v="${v}" aria-pressed="${(S.rd||'')===v}">${ic(i)}<span><b>${t}</b>${big?`<small>${s}</small>`:''}</span></button>`).join('')}</div>`;
+const rdSeg=big=>`<div class="rd-seg${big?' big':''}" role="group" aria-label="طريقة عرض الدرس">${[['','book','ملزمة','تقلب الأوراق'],['full','doc','صفحة وحدة','تنزل وتقرا']].map(([v,i,t,s])=>`<button data-act="rd-set" data-v="${v}" aria-pressed="${(S.rd||'')===v}">${ic(i)}<span><b>${t}</b>${big?`<small>${s}</small>`:''}</span></button>`).join('')}</div>`;
 function vLesson(L){
   const C=L.C,full=rdFull();setAc(C.n);app.className='wrap narrow rd'+(full?' rd-full':'');if(window.BVG&&BVG.track)BVG.track('lo');
   const qs=[...(LQ.get(L.id)||[])].map(k=>GROUPS.get(k)).sort((a,b)=>b.occ.length-a.occ.length),P=rdSteps(L),hook=L.blocks.find(b=>b.t==='hook'),life=LIFE.get(L.id),next=C.lessons[L.i+1]||((CHS[C.n]||{}).lessons||[])[0];
   const st=(k,html,x='')=>`<section class="rpg rk-${k}" data-k="${k}" tabindex="-1"${x}>${html}</section>`,pages=[];
-  pages.push(st('cover',`${BR.img('ch'+C.n,{eager:1,live:!full,sizes:'(min-width:760px) 740px, 100vw'})}<div class="tx"><span class="rd-n">${C.name}، الدرس ${L.i+1} من ${C.lessons.length}</span><h1>${esc(L.title)}</h1>${hook?`<p>${fmt(hook.x)}</p>`:''}<small>${L.mins} دقايق، صفحة ${L.pages} من الكتاب${S.done[L.id]?'، مكتمل':''}</small>${gfChip(L)}${full?'':rdSeg(1)}</div>`,full?'':' data-act="rd-next"')+(reelOf(L.id)?reelCard(L).replace(/<div class="reel-adm">[\s\S]*$/,''):''));
+  pages.push(st('cover',`${BR.img('ch'+C.n,{eager:1,live:!full,sizes:'(min-width:760px) 740px, 100vw'})}<div class="tx">${full?'':`<span class="bk-l">ملزمة ${SNAME}</span>`}<span class="rd-n">${C.name}، الدرس ${L.i+1} من ${C.lessons.length}</span><h1>${esc(L.title)}</h1>${hook?`<p>${fmt(hook.x)}</p>`:''}<small>${L.mins} دقايق، صفحة ${L.pages} من الكتاب${S.done[L.id]?'، مكتمل':''}</small>${gfChip(L)}${full?'':rdSeg(1)}</div>`,full?'':' data-act="rd-next"')+(reelOf(L.id)?reelCard(L).replace(/<div class="reel-adm">[\s\S]*$/,''):''));
   P.forEach(p=>{const hd=p.h?(p.first||full&&p.first?`<h2 class="rd-h">${fmt(p.h4||p.h)}</h2>`:`<p class="rd-s">${fmt(p.h4||p.h)}</p>`):'';pages.push(st(p.k,(['def','why','key','quiz'].includes(p.k)&&!p.first?'':hd)+p.b.map(x=>rdBlock(x[0],L,x[1])).join('')))});
   if(life)pages.push(st('life',life.map(x=>`<div class="rlife"><p class="rq-k">بحياتك</p><h3>${fmt(x.t)}</h3><p>${rdP(x.x)}</p></div>`).join('')));
   if(qs.length)pages.push(st('min',`<h2 class="rd-h">هيچ يسألون بالوزاري</h2><p class="rd-s">${qs.length>3?`أكثر 3 أسئلة تكررت من هذا الدرس.`:'أسئلة إجت فعلاً من هذا الدرس.'} جاوب بقلبك، وبعدها اكشف الجواب.</p><div class="list">${qs.slice(0,3).map(g=>mq(g)).join('')}</div>${qs.length>3?`<details class="rd-more"><summary>باقي أسئلة الدرس <span class="num">${qs.length-3}</span></summary><div class="list">${qs.slice(3).map(g=>mq(g)).join('')}</div></details>`:''}`));
@@ -7705,27 +7829,33 @@ function vLesson(L){
   app.innerHTML=(full?`<div class="rd-fb"><a class="evp-x" href="#${C.key}" aria-label="اطلع من الدرس">${ic('x')}</a>${rdSeg()}</div>`
       :`<header class="rd-t"><a class="evp-x" href="#${C.key}" aria-label="اطلع من الدرس">${ic('x')}</a><div class="rd-g" role="progressbar" aria-valuemin="1" aria-valuemax="${n}">${pages.map(()=>'<i></i>').join('')}</div><button class="rd-vw" data-act="rd-menu">${ic('cards')}<span>القراءة</span></button></header>`)
     +`<article class="lesson" data-c="${C.n}">${pages.join('')}</article>`+(full?'':`<footer class="rd-f"><button class="rd-bk" data-act="rd-prev" aria-label="الصفحة السابقة">${ic('right')}</button><button class="btn rd-nx" data-act="rd-next"></button></footer>`);
-  hlApply(L);const mount=x=>$$('[data-lab]',x).forEach(m=>{if(m.dataset.on)return;m.dataset.on=1;mountLab($('.lb',m),m.dataset.lab,m.dataset.arg)});
+  if(!full)rdPack(L);hlApply(L);const mount=x=>$$('[data-lab]',x).forEach(m=>{if(m.dataset.on)return;m.dataset.on=1;mountLab($('.lb',m),m.dataset.lab,m.dataset.arg)});
   if(full){if(RD.id!==L.id)RD={id:L.id,i:0};mount(app);document.body.classList.add('rdf');cleanups.push(()=>document.body.classList.remove('rdf'));const rp=$('#rp'),bar=$('i',rp),f=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'};rp.hidden=false;f();addEventListener('scroll',f,{passive:true});cleanups.push(()=>{removeEventListener('scroll',f);rp.hidden=true});$$('.rwhy').forEach(w=>w.classList.add('open'));return}
   document.body.classList.add('rdm');cleanups.push(()=>document.body.classList.remove('rdm'));
-  if(RD.id!==L.id)RD={id:L.id,i:S.done[L.id]?0:Math.min(((S.rdp||{})[L.id])||0,n-1)};
-  RD.n=n;RD.mount=mount;RD.L=L;rdShow(0)}
+  if(RD.id!==L.id)RD={id:L.id,i:S.done[L.id]?0:((S.rdp||{})[L.id])||0};
+  RD.n=$$('.lesson>.rpg').length;if(RD.at!==undefined){$$('.lesson>.rpg').forEach((p,i)=>{if(+p.dataset.f<=RD.at)RD.i=i});delete RD.at}RD.i=Math.min(RD.i,RD.n-1);RD.mount=mount;RD.L=L;rdShow(0)}
+/* the lesson's ideas are laid on sheets by their real height, so a page is as full as a printed one */
+function rdPack(L){const art=$('.lesson'),S0=$$(':scope>.rpg',art);S0.forEach((s,i)=>{s.dataset.f=i;$$('.rwhy',s).forEach(w=>w.classList.add('open'))});
+  const mk=()=>el(`<section class="rpg sheet ppr" data-k="sheet" tabindex="-1"><header><b>${esc(L.title)}</b><span>${L.C.name}</span></header><div class="sh-b"></div><footer class="num"></footer></section>`);
+  const mid=S0.filter(s=>!['cover','end'].includes(s.dataset.k)),last=S0.find(s=>s.dataset.k==='end');let sh=mk();sh.classList.add('on');art.insertBefore(sh,last);const b0=$('.sh-b',sh);mid.forEach(s=>{s.classList.replace('rpg','bs');b0.appendChild(s)});
+  const H=Math.max(430,innerHeight-296),hs=mid.map(s=>s.offsetHeight);let u=0,b=b0,no=1;sh.classList.remove('on');sh.dataset.f=mid.length?mid[0].dataset.f:1;
+  mid.forEach((s,i)=>{const k=s.dataset.k,h=hs[i]+22,pk=i&&mid[i-1].dataset.k;if(u&&(k==='lab'?u>H*.42:u+h>(u<H*.5?H*1.2:H)||k==='min'||pk==='lab'||$('.rd-h',s)&&u>H*.74)){sh=mk();sh.dataset.f=s.dataset.f;art.insertBefore(sh,last);b=$('.sh-b',sh);u=0}if(b!==b0||u)b.appendChild(s);u+=h});
+  $$('.sheet',art).forEach((x,i)=>{$('footer',x).textContent=i+1});$('.rd-g').innerHTML=$$('.lesson>.rpg').map(()=>'<i></i>').join('');$('.rd-g').setAttribute('aria-valuemax',$$('.lesson>.rpg').length)}
 function rdCur(){return $$('.lesson>.rpg')[RD.i]}
-function rdLabel(){const c=rdCur(),b=$('.rd-nx');if(!c||!b)return;const k=c.dataset.k,w=$('.rwhy',c),pr=$('[data-prob]',c),q=$('.quiz',c),last=RD.i===RD.n-2&&!S.done[RD.L.id];let t='التالي',quiet=false;
-  if(w&&!w.classList.contains('open'))t='شوف السبب';else if(pr&&$('li[hidden]',pr))t='شوف الخطوة الجاية';else if(q&&!q.dataset.done){t='تخطّى السؤال';quiet=true}
-  else if(k==='cover')t=S.done[RD.L.id]?'راجع الدرس':'يلا نبدي';else if(last)t='خلّصت الدرس';
+function rdLabel(){const c=rdCur(),b=$('.rd-nx');if(!c||!b)return;const k=c.dataset.k,last=RD.i===RD.n-2&&!S.done[RD.L.id];let t='اقلب الصفحة',quiet=false;
+  if(k==='cover')t='افتح الملزمة';else if(last)t='خلّصت الدرس';
   b.textContent=t;b.classList.toggle('quiet',quiet);$('.rd-f').hidden=k==='end';$('.rd-bk').disabled=!RD.i}
-function rdShow(dir){const A=$$('.lesson>.rpg');A.forEach((s,i)=>s.classList.toggle('on',i===RD.i));const c=A[RD.i];c.style.setProperty('--dx',dir>0?'-46px':dir<0?'46px':'0px');
+function rdShow(dir,a){const A=$$('.lesson>.rpg'),o=A.find(s=>s.classList.contains('on')),c=A[RD.i],clr=s=>{s.classList.remove('und','ovr','fl-o','fl-i');s.style.transform='';s.style.removeProperty('--a')};A.forEach(s=>{clr(s);s.classList.toggle('on',s===c)});
+  /* the sheet turns on its right edge, like an Arabic book */
+  if(dir&&o&&o!==c&&!BR.calm()){const m=dir>0?o:c,k=dir>0?'fl-o':'fl-i';m.style.setProperty('--a',(a===undefined?(dir>0?0:104):a)+'deg');m.classList.add(k);setTimeout(()=>m.classList.remove(k),560)}
   $$('.rd-g i').forEach((x,i)=>x.classList.toggle('on',i<=RD.i));$('.rd-g').setAttribute('aria-valuenow',RD.i+1);RD.mount(c);rdLabel();window.scrollTo(0,0);if(dir)c.focus({preventScroll:true});
   if(c.dataset.k==='cover')BR.live(c);S.rdp=S.rdp||{};if(S.done[RD.L.id]||!RD.i)delete S.rdp[RD.L.id];else S.rdp[RD.L.id]=RD.i;if(dir)save()}
-function rdNext(){const c=rdCur(),w=$('.rwhy',c),pr=$('[data-prob]',c);if(!c)return;
-  if(w&&!w.classList.contains('open')){w.classList.add('open');rdLabel();$('.rw-a',w).scrollIntoView({block:'nearest',behavior:BR.calm()?'auto':'smooth'});return}
-  const li=pr&&$('li[hidden]',pr);if(li){li.hidden=false;rdLabel();li.scrollIntoView({block:'nearest',behavior:BR.calm()?'auto':'smooth'});return}
+function rdNext(ang){if(!rdCur())return;
   if(RD.i>=RD.n-1)return;
   if(RD.i===RD.n-2&&!S.done[RD.L.id]){RD.i=RD.n-1;const b=$('.rk-end [data-act=done]');if(b)b.click();return}
-  RD.i++;rdShow(1)}
-function rdPrev(){if(RD.i>0){RD.i--;rdShow(-1)}}
-function rdMenu(){const L=RD.L,A=$$('.lesson>.rpg'),T=[];A.forEach((s,i)=>{const h=$('.rd-h',s);if(h&&s.dataset.k!=='end')T.push([i,h.textContent])});
+  RD.i++;rdShow(1,ang)}
+function rdPrev(ang){if(RD.i>0){RD.i--;rdShow(-1,ang)}}
+function rdMenu(){const L=RD.L,A=$$('.lesson>.rpg'),T=[];A.forEach((s,i)=>{if(s.dataset.k!=='end')$$('.rd-h',s).forEach(h=>T.push([i,h.textContent]))});
   const m=el(`<div class="modal rd-m" data-act="close"><div class="mc" role="dialog" aria-label="خيارات الدرس"><div class="rd-mh"><h2>${esc(L.title)}</h2><button class="evp-x" data-act="close" aria-label="سدّ">${ic('x')}</button></div>${rdSeg(1)}
     ${T.length>2?`<div class="rd-toc">${T.map(t=>`<button data-act="rd-go" data-v="${t[0]}"${t[0]<=RD.i&&!T.some(u=>u[0]>t[0]&&u[0]<=RD.i)?' class="on"':''}>${esc(t[1])}</button>`).join('')}</div>`:''}
     <div class="row"><a class="btn" href="#ask-${L.id}">${ic('chat')} اسأل الأستاذ</a><a class="btn" href="#explain-${L.id}">${ic('bulb')} اشرحلي أبسط</a></div></div></div>`);document.body.appendChild(m)}
@@ -7734,20 +7864,23 @@ document.addEventListener('click',e=>{const o=e.target.closest('.rq .o');if(o){c
   if(a==='rd-next')rdNext();else if(a==='rd-prev')rdPrev();else if(a==='rd-menu')rdMenu();
   else if(a==='rd-go'){$$('.modal').forEach(x=>x.remove());RD.i=+t.dataset.v;rdShow(1)}
   else if(a==='rd-set'){$$('.modal').forEach(x=>x.remove());const v=t.dataset.v;if((S.rd||'')===v){if(!v)rdNext();return}
-    if(rdFull()){const A=$$('.lesson>.rpg');let k=0;A.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});RD={id:RD.id,i:Math.min(k,A.length-1)};S.rd='';save();route()}
-    else{const k=RD.i;S.rd='full';save();route();const p=$$('.lesson>.rpg')[k];if(p&&k)requestAnimationFrame(()=>window.scrollTo(0,p.getBoundingClientRect().top+scrollY-84))}}});
+    if(rdFull()){const A=$$('.lesson>.rpg');let k=0;A.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});S.rd='';RD={id:RD.id,i:0,at:k};save();route()}
+    else{const k=+(rdCur().dataset.f||0);S.rd='full';save();route();const p=$$('.lesson>.rpg')[k];if(p&&k)requestAnimationFrame(()=>window.scrollTo(0,p.getBoundingClientRect().top+scrollY-84))}}});
 document.addEventListener('keydown',e=>{if(!document.body.classList.contains('rdm')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||$('.modal'))return;if(e.key==='ArrowLeft')rdNext();else if(e.key==='ArrowRight')rdPrev()});
-/* swipe: the page follows the finger, and turns the way an Arabic book turns. A tap on the empty edge turns it too, like a story */
-(()=>{let x=0,y=0,ok=false,dr=0,pg=null,t0=0;const NO='[data-lab],input,textarea,.modal,button:not(.rk-cover),a,canvas,.tblw,summary';
-  const back=()=>{if(pg){pg.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';pg.style.transform='';const p=pg;setTimeout(()=>{p.style.transition=''},240)}pg=null;dr=0};
-  addEventListener('touchstart',e=>{const t=e.touches[0];ok=document.body.classList.contains('rdm')&&e.touches.length===1&&!e.target.closest(NO);x=t.clientX;y=t.clientY;dr=0;t0=Date.now();pg=ok?rdCur():null},{passive:true});
-  addEventListener('touchmove',e=>{if(!ok||!pg)return;const t=e.touches[0],dx=t.clientX-x,dy=t.clientY-y;if(!dr){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){ok=false;return}if(Math.abs(dx)<12)return;dr=1;pg.style.animation='none'}
-    const stop=dx<0&&!RD.i||dx>0&&RD.i>=RD.n-1;if(!BR.calm())pg.style.transform=`translateX(${(dx*(stop?.18:.8)).toFixed(1)}px)`},{passive:true});
-  addEventListener('touchcancel',back,{passive:true});
-  addEventListener('touchend',e=>{if(!ok||!dr){pg=null;return}ok=false;const dx=e.changedTouches[0].clientX-x,go=Math.abs(dx)>70||Math.abs(dx)>34&&Date.now()-t0<220;if(!go||String(getSelection()).trim())return back();
-    const p=pg;p.style.animation='';p.style.transform='';pg=null;dx>0?rdNext():rdPrev()},{passive:true});
+/* the finger lifts the sheet: to the right turns forward, to the left brings the last one back. A tap on the edge turns it too */
+(()=>{let x=0,y=0,ok=false,dr=0,t0=0,m=null,oth=null,an=0;const NO='[data-lab],input,textarea,.modal,button:not(.rk-cover),a,canvas,.tblw,summary',W=()=>Math.min(innerWidth,760);
+  const set=a=>{an=a;if(m)m.style.transform=`perspective(1700px) rotateY(${a.toFixed(1)}deg)`};
+  const back=()=>{if(m){const p=m,q=oth,f=dr>0;p.style.transition='transform .26s cubic-bezier(.2,.8,.2,1)';p.style.transform=`perspective(1700px) rotateY(${f?0:104}deg)`;setTimeout(()=>{p.style.transition=p.style.transform='';p.classList.remove('ovr');if(q)q.classList.remove('und')},270)}m=oth=null;dr=0};
+  addEventListener('touchstart',e=>{const t=e.touches[0];if(m)return;ok=document.body.classList.contains('rdm')&&e.touches.length===1&&!e.target.closest(NO);x=t.clientX;y=t.clientY;dr=0;t0=Date.now()},{passive:true});
+  addEventListener('touchmove',e=>{if(!ok)return;const t=e.touches[0],dx=t.clientX-x,dy=t.clientY-y;if(!dr){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){ok=false;return}if(Math.abs(dx)<12)return;dr=dx>0?1:-1;const A=$$('.lesson>.rpg');
+      if(dr>0&&RD.i<RD.n-1){m=A[RD.i];oth=A[RD.i+1];oth.classList.add('und')}else if(dr<0&&RD.i){m=A[RD.i-1];m.classList.add('ovr')}if(m){m.style.transition='none';m.style.setProperty('--a','0deg')}}
+    if(!m||BR.calm())return;const k=Math.max(0,dx*dr)/W()*125;set(dr>0?Math.min(104,k):Math.max(0,104-k))},{passive:true});
+  addEventListener('touchcancel',()=>{ok=false;back()},{passive:true});
+  addEventListener('touchend',e=>{if(!ok||!dr)return;ok=false;const dx=(e.changedTouches[0].clientX-x)*dr,go=dx>90||dx>34&&Date.now()-t0<240;if(!m)return;if(!go||String(getSelection()).trim())return back();
+    const a=BR.calm()?undefined:an,f=dr;m.style.transition='';m=oth=null;dr=0;f>0?rdNext(a):rdPrev(a)},{passive:true});
   document.addEventListener('click',e=>{if(!document.body.classList.contains('rdm')||$('.modal')||e.target.closest('[data-act],a,button,input,textarea,.quiz,.lb,summary,.tblw,mark')||!e.target.closest('.lesson')||String(getSelection()).trim())return;
-    if(e.clientX<innerWidth*.16)rdNext();else if(e.clientX>innerWidth*.84)rdPrev()})})();
+    if(e.clientX<innerWidth*.14)rdNext();else if(e.clientX>innerWidth*.86)rdPrev()})})();
+let rdW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-rdW)<60)return;rdW=innerWidth;if(document.body.classList.contains('rdm')&&!$('.modal')){RD.at=+(rdCur().dataset.f||0);route()}});
 
 /* ===== BioVerse views + router ===== */
 const app=$('#app');let cleanups=[];
@@ -7828,12 +7961,14 @@ function mq(g,compact){
   else if(g.ty==='cmp')body=fmt(g.x.replace('↔','و'));else body=fmt(g.x);
   const yrs=[...new Set(g.occ.map(o=>o.e.short))];
   return `<div class="mq" data-k="${esc(g.k)}"><div class="h"><span class="tag a">${TYPES[g.ty]}</span>${g.occ.length>1?`<span class="tag g">تكرر ${g.occ.length} مرات</span>`:''}${S.kn[g.k]===1?`<span class="tag k">عرفته</span>`:''}${compact?'':`<span class="y">${yrs.slice(0,3).join('، ')}${yrs.length>3?' وغيرها':''}</span>`}</div>
-    <div class="x">${body}</div><div class="f"><button class="btn sm" data-act="show">${ic('eye')} اكشف الجواب</button>${a&&g.ty!=='mcq'&&g.ty!=='draw'?`<button class="btn sm" data-act="kw-write">${ic('pen')} اكتب جوابك</button>`:''}${g.ty==='draw'&&drOf(g.k)?`<a class="btn sm" href="#draw-${drOf(g.k).id}">${ic('pen')} ارسمها وصحّحها</a>`:''}</div>
+    <div class="x">${body}</div><button class="eye" data-act="show" aria-expanded="false"><b>ج/</b><i aria-hidden="true"></i><span>${ic('eye')}<em>شوف الحل</em></span></button><div class="f">${a&&g.ty!=='mcq'&&g.ty!=='draw'?`<button class="btn sm" data-act="kw-write">${ic('pen')} اكتب جوابك</button>`:''}${g.ty==='draw'&&drOf(g.k)?`<a class="btn sm" href="#draw-${drOf(g.k).id}">${ic('pen')} ارسمها وصحّحها</a>`:''}</div>
     <div class="a" hidden>${a?kwMark(a.html):`<span class="none">جواب هذا السؤال يُضاف مع درسه في فصل «${CHS[g.ch-1].name}».</span>`}
       <div class="f" style="margin-top:10px">${a&&a.lid&&LESSONS.has(a.lid)?`<a class="btn sm" href="#${a.lid}">${ic('book')} افتح الدرس</a>`:''}<button class="btn sm" data-act="kn" data-v="1">${ic('check')} عرفته</button><button class="btn sm" data-act="kn" data-v="0">ما عرفته</button></div></div></div>`;
 }
 
 /* ---------- bank ---------- */
+/* the questions sit on paper, five to a sheet, and every answer stays covered until its eye is tapped */
+function ppSheets(ls,t){let o='';for(let i=0;i<ls.length;i+=5)o+=`<section class="pp ppr"><header><b>أسئلة وزارية، ${SNAME}</b><span>${esc(t)}</span></header>${ls.slice(i,i+5).map(g=>mq(g)).join('')}<footer class="num">${i/5+1}</footer></section>`;return o}
 const BK={tab:'top',ty:'',ch:0,q:'',n:40,all:false};
 function vBank(){
   setAc(0);app.className='wrap narrow';
@@ -7850,7 +7985,7 @@ function vBank(){
     ls.sort((a,b)=>b.occ.length-a.occ.length);
     const chips=BK.q?'':BK.tab==='type'?`<div class="tabs" style="margin-bottom:12px">${Object.keys(TYPES).filter(t=>all.some(g=>g.ty===t)).map(t=>`<button data-act="bk" data-f="ty" data-v="${t}"${BK.ty===t?' class="on"':''}>${TYPES[t]}</button>`).join('')}</div>`
       :BK.tab==='ch'?`<div class="tabs" style="margin-bottom:12px">${CHS.map(c=>`<button data-act="bk" data-f="ch" data-v="${c.n}"${BK.ch===c.n?' class="on"':''}>${c.name}</button>`).join('')}</div>`:'';
-    body=chips+`<p class="mut" style="margin-bottom:10px;font-size:.875rem">${ls.length?`<span class="num">${ls.length}</span> سؤال`:'ما لگينا سؤال بهذي الكلمة. جرّب كلمة أقصر.'}</p><div class="list">${ls.slice(0,BK.n).map(g=>mq(g)).join('')}</div>${ls.length>BK.n?`<div class="row" style="margin-top:14px"><button class="btn" data-act="bk" data-f="n" data-v="${BK.n+40}">اعرض 40 سؤال آخر</button></div>`:''}`;
+    body=chips+`<p class="mut" style="margin-bottom:10px;font-size:.875rem">${ls.length?`<span class="num">${ls.length}</span> سؤال`:'ما لگينا سؤال بهذي الكلمة. جرّب كلمة أقصر.'}</p><div class="pps">${ppSheets(ls.slice(0,BK.n),BK.q?'نتيجة البحث':(tabs.find(t=>t[0]===BK.tab)||[])[1]+(BK.tab==='type'?': '+TYPES[BK.ty]:BK.tab==='ch'?': '+CHS[BK.ch-1].name:''))}</div>${ls.length>BK.n?`<div class="row" style="margin-top:14px"><button class="btn" data-act="bk" data-f="n" data-v="${BK.n+40}">اعرض 40 سؤال آخر</button></div>`:''}`;
   }
   app.innerHTML=`<div class="phead"><h1>بنك الوزاريات</h1><p>${EXAMS.length} نموذج وزاري من 2021 إلى 2026. بيها ${ITEMS.length} فقرة، ومنها ${GROUPS.size} سؤال غير مكرر. أسئلة التكوين الجنيني والوراثة بدت تجي من 2024.</p></div>${BK.tab!=='year'||BK.q?scopeNote('bk'):''}
   <nav class="trio" aria-label="امتحانات ومراجعة"><a href="#exam">${ic('bolt')}<b>الامتحان الذكي</b><small>أسئلة جديدة وتصحيح وشهادة</small></a><a href="#bq">${ic('book')}<b>أسئلة الكتاب</b><small>نهاية كل فصل وأجوبتها</small></a><a href="#night">${ic('moon')}<b>ليلة الامتحان</b><small>المتكررة والرسوم فقط</small></a></nav>
@@ -7863,22 +7998,22 @@ function vPaper(id){
   const e=EXAMS.find(x=>x.id===id);if(!e)return vBank();setAc(0);app.className='wrap narrow';
   let h='',last='';e.items.forEach(it=>{const lb=it.q+'|'+it.ins;if(lb!==last){h+=`<div class="br"><span>${esc(it.q)}: ${esc(it.ins)}</span><span class="tag">${it.m} درجة</span></div>`;last=lb}h+=mq(GROUPS.get(it.k),true)});
   app.innerHTML=`<a class="back" href="#bank">${ic('right')} بنك الوزاريات</a><div class="phead" style="margin-top:10px"><h1>${e.t}</h1><p>الوقت ثلاث ساعات. أجب عن خمسة أسئلة فقط، ولكل سؤال 20 درجة.</p>
-    <div class="row" style="margin-top:6px"><button class="btn sm pri" data-act="timer">${ic('clock')} شغّل مؤقت الثلاث ساعات</button><span class="tag num" id="tm" hidden style="font-size:.9375rem">3:00:00</span></div></div><div class="paper">${h}</div>`;
+    <div class="row" style="margin-top:6px"><button class="btn sm pri" data-act="timer">${ic('clock')} شغّل مؤقت الثلاث ساعات</button><span class="tag num" id="tm" hidden style="font-size:.9375rem">3:00:00</span></div></div><div class="pps"><section class="paper pp ppr"><header><b>أسئلة وزارية، ${SNAME}</b><span>${esc(e.t)}</span></header>${h}</section></div>`;
 }
 function vBoss(key){
   const C=CHS.find(c=>c.key===key);if(!C)return vHome();setAc(C.n);app.className='wrap narrow';
   const pool=shuffle([...GROUPS.values()].filter(g=>g.ch===C.n&&ANS.has(g.k))).slice(0,10);
   app.innerHTML=`<a class="back" href="#${C.key}">${ic('right')} ${C.name}</a><div class="phead" style="margin-top:10px"><h1>وحش فصل ${C.name}</h1><p>جاوب كل سؤال بقلبك أو على ورقة، اكشف الجواب، وقيّم نفسك بصدق. بالأخير اضغط «احسب نتيجتي».</p></div>
-    ${pool.length?`<div class="list" id="boss" style="margin-top:16px">${pool.map(g=>mq(g,true)).join('')}</div><div class="fin"><button class="btn pri" data-act="bossdone" data-ch="${C.n}">${ic('target')} احسب نتيجتي</button><div id="bossres"></div></div>`:`<p class="mut" style="margin-top:16px">أجوبة هذا الفصل تُضاف مع دروسه. جرّب فصلاً ثانياً.</p>`}`;
+    ${pool.length?`<div class="pp ppr" id="boss" style="margin-top:16px">${pool.map(g=>mq(g,true)).join('')}</div><div class="fin"><button class="btn pri" data-act="bossdone" data-ch="${C.n}">${ic('target')} احسب نتيجتي</button><div id="bossres"></div></div>`:`<p class="mut" style="margin-top:16px">أجوبة هذا الفصل تُضاف مع دروسه. جرّب فصلاً ثانياً.</p>`}`;
 }
 function vNight(){
   setAc(0);app.className='wrap narrow';
   const all=[...GROUPS.values()],top=all.filter(g=>g.occ.length>=3).sort((a,b)=>b.occ.length-a.occ.length),dr=all.filter(g=>g.ty==='draw').sort((a,b)=>b.occ.length-a.occ.length),cm=all.filter(g=>g.ty==='cmp'&&g.occ.length>1);
   app.innerHTML=`<a class="back" href="#bank">${ic('right')} بنك الوزاريات</a><div class="phead" style="margin-top:10px"><h1>ليلة الامتحان</h1><p>ما بقى وقت؟ هذي الأسئلة اللي تكررت ثلاث مرات أو أكثر، وبعدها كل الرسوم والمقارنات المتكررة. ابدأ بيها.</p></div>
   ${aiOk()?`<div class="fin" style="margin-top:16px"><b>امتحان ذكي سريع على الأكثر تكراراً</b><span class="mut">20 درجة، أسئلة جديدة على المواضيع اللي تكررت 3 مرات أو أكثر، وتصحيح فوري.</span><button class="btn pri" data-act="night-ai">${ic('bolt')} ابدأ</button></div>`:''}
-  <section class="sec"><h2>تكررت 3 مرات أو أكثر<small>${top.length} سؤال</small></h2><div class="list">${top.map(g=>mq(g,true)).join('')}</div></section>
-  <section class="sec"><h2>ارسم مع التأشير<small>${dr.length} رسم</small></h2><div class="list">${dr.map(g=>mq(g,true)).join('')}</div></section>
-  <section class="sec"><h2>مقارنات متكررة<small>${cm.length} مقارنة</small></h2><div class="list">${cm.map(g=>mq(g,true)).join('')}</div></section>`;
+  <section class="sec"><h2>تكررت 3 مرات أو أكثر<small>${top.length} سؤال</small></h2><div class="pp ppr">${top.map(g=>mq(g,true)).join('')}</div></section>
+  <section class="sec"><h2>ارسم مع التأشير<small>${dr.length} رسم</small></h2><div class="pp ppr">${dr.map(g=>mq(g,true)).join('')}</div></section>
+  <section class="sec"><h2>مقارنات متكررة<small>${cm.length} مقارنة</small></h2><div class="pp ppr">${cm.map(g=>mq(g,true)).join('')}</div></section>`;
 }
 
 /* ---------- labs ---------- */
@@ -7986,7 +8121,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');if(!t)return;const act=t.dataset.act;
   if(act==='close'){if(e.target===t||t.tagName==='BUTTON')$$('.modal').forEach(x=>x.remove());return}
   if(act==='step'||act==='allsteps'){const p=t.closest('[data-prob]');const hid=$$('li[hidden]',p);(act==='step'?hid.slice(0,1):hid).forEach(li=>li.hidden=false);if($$('li[hidden]',p).length===0)$$('[data-act=step],[data-act=allsteps]',p).forEach(b=>b.disabled=true)}
-  else if(act==='show'){const m=t.closest('.mq');$(':scope>.a',m).hidden=false;t.hidden=true}
+  else if(act==='show'){const m=t.closest('.mq'),p=$(':scope>.a',m);p.hidden=!p.hidden;t.setAttribute('aria-expanded',!p.hidden);$('em',t).textContent=p.hidden?'شوف الحل':'غطّي الحل'}
   else if(act==='opt'){const m=t.closest('.mq'),a=ANS.get(m.dataset.k);if(!a){$(':scope>.a',m).hidden=false;return}const ok=norm(t.textContent)===norm(stripTags(a.html));t.classList.add(ok?'ok':'no');$(':scope>.a',m).hidden=false;const sb=$('[data-act=show]',m);if(sb)sb.hidden=true}
   else if(act==='kn'){const m=t.closest('.mq'),k=m.dataset.k,v=+t.dataset.v,first=S.kn[k]===undefined;S.kn[k]=v;srsMark(k,v);save();m.dataset.res=v;$$('[data-act=kn]',m).forEach(b=>b.classList.toggle('pri',b===t));if(v&&first)gain(3,'سؤال وزاري');else toast(v?'ممتاز، انحسبت إلك':'ولا يهمك، راجع درسه وارجع له')}
   else if(act==='done'){const id=t.dataset.id;if(!S.done[id]){S.done[id]=Date.now();if(window.BVG&&BVG.track)BVG.track('ld');gain(40,'أكملت الدرس');sfx('done');confettiFx();const n=[...CARDS.values()].filter(c=>c.lid===id).length;if(n)setTimeout(()=>toast('انفتحت '+n+' بطاقة جديدة بألبومك'),1600)}route(true)}
