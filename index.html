@@ -2712,18 +2712,13 @@ body:has(.mn-bg) #dock{z-index:75}#dock a[aria-expanded="true"] .ic{background:v
 @media (min-width:760px){.rdm .sheet.rpg{padding:26px 48px 18px 40px}.pp{margin:0;padding:28px 40px}.lesson .sheet .rtx,.lesson .sheet .rtx.lg{font-size:1.1875rem}.sheet .n3 .rt-r p+p{border-top:0;border-right:1px solid var(--line)}}
 .lite .rdm .lesson>.rpg,.rdm.lite .lesson>.rpg.fl-o{animation-duration:.3s}
 
-/* the answer sheet */
-.rx-wr{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:12px;border:2px dashed #1C3FA8;border-radius:10px;background:rgba(28,63,168,.05);color:#1C3FA8;font:700 1.0625rem/1.4 var(--f-b);cursor:pointer}.rx-wr svg{width:22px;height:22px}.rx-wr.has{border-style:solid}
-.rx-sh .rx-wr{display:none}
-.pd{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:var(--bg);overscroll-behavior:none}
-.pd>header{display:grid;grid-template-columns:44px auto 1fr auto;gap:12px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;font:700 1.125rem/1.4 var(--f-d)}.pd-tm{text-align:center;direction:ltr;font-variant-numeric:tabular-nums}.pd-tm.bad{color:var(--bad)}
-.pd-q{border-block:1px solid var(--line)}.pd-q summary{display:flex;align-items:center;justify-content:center;min-height:44px;font-weight:700;cursor:pointer}.pd-q .rx-p{max-height:27dvh;overflow:auto;margin:0;padding:10px 16px;border-radius:0;box-shadow:none;font-size:1.0625rem}
-.pd-c{position:relative;flex:1;min-height:0;background:#FFFEFA}.pd-c canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.pd-h{position:absolute;inset:38% 20px auto;margin:0;text-align:center;color:#7A7F90;font-size:1.125rem;pointer-events:none}.pd-h[hidden]{display:none}.pd-h small{display:block;font-size:1rem}
-.pd>footer{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}.pd>footer button{display:grid;justify-items:center;gap:3px;min-height:56px;align-content:center;border:0;border-radius:14px;background:var(--glass2);color:var(--fg);font:600 .875rem/1.3 var(--f-b);cursor:pointer}.pd>footer svg{width:22px;height:22px}.pd>footer [aria-pressed=true]{background:var(--fg);color:var(--bg)}
-.rx-my{display:grid;gap:8px;margin-top:14px;padding:12px;border-radius:10px;background:#fff;color:#1D1A26}.rx-my img{display:block;width:100%;height:auto}.rx-my p{margin:0;color:#575163}.rx-my[hidden],.rx-cam[hidden]{display:none}
-@media (max-height:700px){.pd-q .rx-p{max-height:20dvh}}
-.pd-q[open] .pd-s,.pd-q:not([open]) .pd-o{display:none}
+/* typed answers */
+.rx-a{margin:8px 0 14px}.rx-a small{display:block;font:500 .9375rem/1.7 var(--f-b);color:#56554F}
+.rx-in{display:block;box-sizing:border-box;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid #8FA3D6;border-radius:10px;background:#fff;color:#1C3FA8;font:600 1.0938rem/1.9 var(--f-b);resize:none;overflow:hidden;text-align:start}
+.rx-in::placeholder{color:#767C90;font-weight:400}.rx-in:focus{outline:0;border-color:#1C3FA8;box-shadow:0 0 0 3px rgba(28,63,168,.18)}
+.rx-sy{position:fixed;inset:auto 0 0;z-index:40;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:var(--solid);border-top:1px solid var(--line);direction:ltr}.rx-sy[hidden]{display:none}.rx-sy button{flex:0 0 46px;height:46px;border:0;border-radius:12px;background:var(--glass2);color:var(--fg);font:600 1.25rem/1 'Times New Roman',serif}
+.rx-me{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff;border:1.5px solid #8FA3D6}.rx-me small{color:#56607E;font-weight:600}.rx-me p{margin:2px 0 0;color:#1C3FA8;font-weight:600;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}.rx-me i{font-style:normal;font-weight:400;color:#6A6F80}.rx-kl{display:block;margin-top:12px;color:var(--mut);font-weight:600}
+.rx-cam[hidden]{display:none}
 .sheet .rt,.sheet .rt-i,.sheet .rt-r{grid-template-columns:minmax(0,1fr);min-width:0}.sheet .rt p,.sheet .rt dd{overflow-wrap:anywhere;min-width:0}.sheet .n2 .rt-r>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 </style>
 </head>
@@ -7602,56 +7597,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
   else if(a==='inst'){const q=window.BVI;if(!q)return;window.BVI=null;q.prompt();const o=$('.md-r');if(o)o.outerHTML=midRemind()}
   else if(a==='mid-ch'){const n=+t.dataset.v,c=new Set(midChs());c.has(n)?c.delete(n):c.add(n);if(!c.size){toast('خلي فصل واحد على الأقل');return}S.mid=S.mid||{d0:dn(),log:{}};S.mid.ch=[...c].sort((x,y)=>x-y);save();const y=scrollY;vMid();const o=$('.md-c');if(o)o.open=true;scrollTo(0,y)}});
 
-/* ===== ورقة الجواب على الشاشة =====
-   One endless ruled sheet per question. Strokes are kept as points (small, sharp at any size) in IndexedDB on this device,
-   never in S. Once a real pen touches the screen the finger only scrolls, so the palm doesn't write. */
-const PAD={m:new Map(),db:null,cur:null,pen:false},padKey=q=>SUBJ+':'+((S.rx||{}).t0||0)+':'+q;
-const padDb=()=>PAD.db||(PAD.db=new Promise(r=>{try{const o=indexedDB.open('bv-pad',1);o.onupgradeneeded=()=>o.result.createObjectStore('p');o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)}catch(e){r(null)}}));
-async function padGet(q){const k=padKey(q);if(PAD.m.has(k))return PAD.m.get(k);const d=await padDb(),v=d&&await new Promise(r=>{const g=d.transaction('p').objectStore('p').get(k);g.onsuccess=()=>r(g.result);g.onerror=()=>r(null)}),o=v||{w:0,s:[]};PAD.m.set(k,o);return o}
-async function padPut(k,o){const d=await padDb();if(d)try{d.transaction('p','readwrite').objectStore('p').put(o,k)}catch(e){}}
-async function padClear(){PAD.m.clear();const d=await padDb();if(!d)return;try{const st=d.transaction('p','readwrite').objectStore('p');st.delete(IDBKeyRange.bound(SUBJ+':',SUBJ+':\uffff'))}catch(e){}}
-const PDL=46;
-function padStroke(g,s,k,dy){const p=s.p;g.lineWidth=2.7*k;g.beginPath();g.moveTo(p[0]*k,(p[1]-dy)*k);if(p.length<4){g.lineTo(p[0]*k+.1,(p[1]-dy)*k)}else{for(let i=2;i<p.length-2;i+=2)g.quadraticCurveTo(p[i]*k,(p[i+1]-dy)*k,(p[i]+p[i+2])/2*k,((p[i+1]+p[i+3])/2-dy)*k);g.lineTo(p[p.length-2]*k,(p[p.length-1]-dy)*k)}g.stroke()}
-const padBot=o=>o.s.reduce((m,s)=>{for(let i=1;i<s.p.length;i+=2)if(s.p[i]>m)m=s.p[i];return m},0);
-/* the written part as pictures, for the marking page and for the AI */
-async function padImgs(q){const o=await padGet(q);if(!o.s.length)return [];const H=padBot(o)+30,k=Math.min(1100/o.w,4800/H),step=1600/k,out=[];
-  for(let y=0;y<H-8;y+=step){const c=document.createElement('canvas'),h=Math.min(step,H-y);c.width=o.w*k|0;c.height=Math.max(60,h*k|0);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#1C3FA8';g.lineCap=g.lineJoin='round';o.s.forEach(s=>padStroke(g,s,k,y));out.push(c.toDataURL('image/jpeg',.85))}return out.slice(0,3)}
-async function padShow(q){const im=await padImgs(q),b=$('#rx-my');if(!b||!b.isConnected)return;b.hidden=false;if(!im.length){b.innerHTML='<p>ما كتبت جواب هذا السؤال على الشاشة.</p>';return}b.innerHTML='<b>كتابتك</b>'+im.map(u=>`<img src="${u}" alt="كتابتك">`).join('');const a=$('.rx-pai'),c=$('.rx-ph');if(a)a.hidden=false;if(c)c.hidden=true}
-async function padMarks(){for(const b of $$('.rx-wr')){const o=await padGet(b.dataset.v);b.classList.toggle('has',!!o.s.length);if(o.s.length)$('span',b).textContent='كمّل جواب س'+rxAr(+b.dataset.v+1)}}
-async function padOpen(q){const X=S.rx;if(!X||X.st!=='run'||$('.pd'))return;const key=padKey(q),o=await padGet(q);
-  const P=el(`<div class="pd" role="dialog" aria-label="ورقة جواب السؤال ${rxAr(q+1)}"><header><button class="evp-x" data-act="pd-x" aria-label="ارجع للأسئلة">${ic('right')}</button><b>جواب س${rxAr(q+1)}</b><b class="num pd-tm"></b><button class="btn sm pri" data-act="pd-x">خلصت</button></header>
-   <details class="pd-q" open><summary><span class="pd-o">أخفي السؤال</span><span class="pd-s">شوف السؤال</span></summary><div class="rx-p">${X.p[q].map((b,j)=>rxBranch(b,q,j)).join('')}</div></details>
-   <div class="pd-c"><canvas aria-label="اكتب جوابك هنا"></canvas><p class="pd-h">اكتب هنا بإيدك<small>إصبعين حتى تنزل بالورقة</small></p></div>
-   <footer role="toolbar" aria-label="أدوات الكتابة"><button data-act="pd-t" data-v="pen" aria-pressed="true">${ic('pen')}<span>قلم</span></button><button data-act="pd-t" data-v="er" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8.500 19.500 3.800 14.800a1.500 1.500 0 0 1 0-2.100l8.400-8.400a1.500 1.500 0 0 1 2.100 0l5.400 5.400a1.500 1.500 0 0 1 0 2.100L12 19.500zM8 8.500l7.500 7.500M8.500 19.500H21"/></svg><span>ممحاة</span></button><button data-act="pd-u"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>تراجع</span></button><button data-act="pd-s" data-v="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg><span>فوگ</span></button><button data-act="pd-s" data-v="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg><span>نزّل</span></button></footer></div>`);
-  document.body.appendChild(P);document.body.style.overflow='hidden';const cv=$('canvas',P),g=cv.getContext('2d'),box=$('.pd-c',P),D={q,o,y:0,tool:'pen',un:[]};let k=1,W=0,H=0,dpr=1,st=null,tm=0;
-  const sv=()=>{clearTimeout(tm);tm=setTimeout(()=>padPut(key,o),350)};
-  const draw=()=>{g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#FFFEFA';g.fillRect(0,0,W,H);g.lineWidth=1;g.strokeStyle='#C9D6EE';g.beginPath();const L=PDL*k;for(let y=L-(D.y*k)%L;y<H;y+=L){g.moveTo(0,y|0+.5);g.lineTo(W,y|0+.5)}g.stroke();g.strokeStyle='#E7B9B4';g.beginPath();g.moveTo(W-30*k,0);g.lineTo(W-30*k,H);g.stroke();
-    g.strokeStyle='#1C3FA8';g.lineCap=g.lineJoin='round';const a=D.y-40,b=D.y+H/k+40;o.s.forEach(s=>{if(s.b>=a&&s.t<=b)padStroke(g,s,k,D.y)});if(st)padStroke(g,st,k,D.y)};
-  const size=()=>{const r=box.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(3,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;if(!o.w||!o.s.length)o.w=Math.round(W);k=W/o.w;draw()};
-  const lim=y=>Math.max(0,Math.min(y,padBot(o)+H/k*.55)),go=y=>{D.y=lim(y);draw()};
-  const hint=()=>{$('.pd-h',P).hidden=!!o.s.length||!!st};
-  const at=e=>{const r=cv.getBoundingClientRect();return [Math.round((e.clientX-r.left)/k*10)/10,Math.round(((e.clientY-r.top)/k+D.y)*10)/10]};
-  const rub=p=>{const n=o.s.filter(s=>{for(let i=0;i<s.p.length;i+=2)if(Math.hypot(s.p[i]-p[0],s.p[i+1]-p[1])<13/k)return false;return true});if(n.length<o.s.length){o.s=n;draw();sv();hint()}};
-  const T=new Map();let sy=null;
-  cv.addEventListener('pointerdown',e=>{e.preventDefault();if(e.button>0)return;try{cv.setPointerCapture(e.pointerId)}catch(x){}if(e.pointerType==='pen')PAD.pen=true;T.set(e.pointerId,e.clientY);
-    if(e.pointerType==='touch'&&(PAD.pen||T.size>1)){if(st&&st.p.length<60)st=null;else if(st)end();sy=[...T.values()].reduce((a,b)=>a+b,0)/T.size;draw();return}
-    if(D.tool==='er'){D.un.push(o.s.slice());D.rub=1;rub(at(e));return}st={p:at(e)};draw();hint()});
-  cv.addEventListener('pointermove',e=>{if(!T.has(e.pointerId))return;T.set(e.pointerId,e.clientY);if(sy!==null){if(e.pointerType!=='touch')return;const n=[...T.values()].reduce((a,b)=>a+b,0)/T.size;go(D.y-(n-sy)/k);sy=n;return}
-    const E=e.getCoalescedEvents&&e.getCoalescedEvents()||[];(E.length?E:[e]).forEach(c=>{const p=at(c);if(D.rub)return rub(p);if(!st)return;const q=st.p;if(Math.hypot(p[0]-q[q.length-2],p[1]-q[q.length-1])>1.2)q.push(p[0],p[1])});if(st)draw()});
-  function end(){if(st){D.un.push(o.s.slice());if(D.un.length>60)D.un.shift();let t=1e9,b=0;for(let i=1;i<st.p.length;i+=2){t=Math.min(t,st.p[i]);b=Math.max(b,st.p[i])}st.t=t;st.b=b;o.s=o.s.concat(st);st=null;draw();sv();hint()}}
-  const up=e=>{T.delete(e.pointerId);if(sy!==null){if(!T.size)sy=null;else sy=[...T.values()].reduce((a,b)=>a+b,0)/T.size;return}D.rub=0;end()};
-  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('wheel',e=>{e.preventDefault();go(D.y+e.deltaY/k)},{passive:false});
-  const ro=new ResizeObserver(size);ro.observe(box);const iv=setInterval(()=>{const t=$('#rx-tm'),p=$('.pd-tm',P);if(t){p.textContent=t.textContent;p.classList.toggle('bad',t.classList.contains('bad'))}},500);
-  PAD.cur={D,go,draw,hint,undo(){if(D.un.length){o.s=D.un.pop();draw();sv();hint()}},close(){if(!PAD.cur)return;PAD.cur=null;end();clearTimeout(tm);padPut(key,o);ro.disconnect();clearInterval(iv);P.remove();document.body.style.overflow='';if(S.rx&&S.rx.st==='run'){if(o.s.length&&!S.rx.dn[q]){const b=$('#rx-'+q+' .rx-t');if(b)b.click()}padMarks()}}};
-  cleanups.push(()=>PAD.cur&&PAD.cur.close());hint()}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-act^="pd-"]');if(!t)return;const a=t.dataset.act,C=PAD.cur;if(a==='pd-open')padOpen(+t.dataset.v);if(!C)return;
-  if(a==='pd-x')C.close();else if(a==='pd-u')C.undo();else if(a==='pd-s')C.go(C.D.y+PDL*3*t.dataset.v);
-  else if(a==='pd-t'){C.D.tool=t.dataset.v;$$('[data-act=pd-t]').forEach(b=>b.setAttribute('aria-pressed',b===t))}});
-
 /* ===== قاعة الامتحان: the ministry exam as it really happens =====
    Asked for by the owner on 25 Dec 2026: the student should get used to the exam itself. The paper copies the layout of the ministry papers he sent
    (two header columns, the note, «س١: أ)», the marks on the left, short terms on one line). It carries the platform's name and says it is for training: no state emblem.
-   The student answers in his own notebook, hands it in, leaves one question out, then marks himself item by item (or lets the AI read a photo).
+   The student types every answer in the box under it (or answers in his own notebook), hands it in, leaves one question out, then marks himself item by item (or lets the AI read a photo).
    S.rx = the running exam, S.rxh = past results. A paper is [[{l,i,m,k:[group keys]}]] so a past paper and a new one are the same thing. */
 const RXPH=SUBJ!=='bio',RXS=SNAME,RXK={full:{n:6,a:5,min:180,t:'ورقة كاملة',d:'تحل 5 أسئلة من 6',w:'ثلاث ساعات'},half:{n:3,a:2,min:70,t:'نص ورقة',d:'تحل سؤالين من 3',w:'ساعة وعشر دقايق'}};
 const rxAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),rxM=m=>`( ${rxAr(m)} ${m>=3&&m<=10?'درجات':'درجة'} )`,RXN=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
@@ -7676,44 +7625,57 @@ const rxTy=k=>GROUPS.get(k).ty,rxG=k=>GROUPS.get(k);
 function rxItem(g,pre){const p=pre&&!/^(?:قارن|ما الفرق)/.test(g.x)&&RXV[g.ty]||'';if(g.ty==='mcq'){const o=typeof mcOpts==='function'?mcOpts(g).map(x=>x[0]):(g.x.split('::')[1]||'').split(';').map(s=>s.trim());return p+fmt(g.x.split('::')[0].trim())+` <span class="rx-op">( ${o.map(fmt).join(' ، ')} )</span>`}
   if(g.ty==='calc'&&typeof XB==='object')return XB.ask(g.x);return p+fmt(g.x.replace('↔','و'))}
 const rxPre=b=>!b.i&&new Set(b.k.map(rxTy)).size>1; // mixed kinds in one branch: every item says its own verb
-function rxBranch(b,qi,bi){const G=b.k.map(rxG),T=new Set(G.map(g=>g.ty)),one=T.size===1,ins=b.i||(one&&RXI[G[0].ty])||(G.length>1?'أجب عمّا يأتي':''),pre=rxPre(b),solo=G.length===1&&(!ins||G[0].ty==='calc'||/^(أجب|مسألة وراثية|احسب)$/.test(ins)),
-    line=!solo&&G.length>1&&!['mcq','calc','fill'].includes(G[0].ty)&&G.every(g=>txt(rxItem(g,pre)).length<30);
-  return `<div class="rx-b"><p class="rx-i"><b>${bi?'':`س${rxAr(qi+1)}: `}${b.l?b.l+') ':''}</b><span>${solo?'':`<b>${esc(ins.replace(/[:：]\s*$/,''))}${/[؟?]$/.test(ins)?'':':'}</b> `}${solo&&G[0].ty!=='calc'||!solo&&G.length===1?rxItem(G[0],pre):''}</span><em>${rxM(b.m)}</em></p>${solo&&G[0].ty==='calc'?`<div class="rx-c">${rxItem(G[0])}</div>`:G.length===1?'':line?`<p class="rx-l">${G.map(g=>rxItem(g,pre)).join(' ، ')} .</p>`:`<ol>${G.map((g,j)=>`<li><span>${rxAr(j+1)})</span><div>${rxItem(g,pre)}</div></li>`).join('')}</ol>`}</div>`}
-function rxPaper(X){const K=RXK[X.len],nm=nameOf(),c=rxCode();
+/* the answer boxes: one under every item, typed with the phone's keyboard and kept in S.rx.tx as he types */
+const rxKey=X=>X&&X.w!=='book',RXSY={phys:'× ÷ ² ³ √ π Δ λ μ Ω θ ° ⁻',chem:'→ ⇌ ₂ ₃ ₄ ⁺ ⁻ ² ³ Δ ° ×',math:'× ÷ ² ³ √ π ∫ ∞ ≤ ≥ θ ± ω'}[SUBJ]||'';
+const rxBox=(id,g)=>{const X=S.rx,v=(X.tx||{})[id]||'';return `<div class="rx-a">${g.ty==='draw'?'<small>الرسم سوّيه بورقة يمك، واكتب هنا التأشيرات.</small>':''}<textarea class="rx-in" data-id="${id}" rows="${g.ty==='mcq'||g.ty==='fill'||g.ty==='mean'?1:2}" dir="auto" enterkeyhint="enter" autocomplete="off" placeholder="اكتب جوابك هنا" aria-label="جوابك">${esc(v)}</textarea></div>`};
+const rxGrow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+function rxBranch(b,qi,bi,W){const G=b.k.map(rxG),T=new Set(G.map(g=>g.ty)),one=T.size===1,ins=b.i||(one&&RXI[G[0].ty])||(G.length>1?'أجب عمّا يأتي':''),pre=rxPre(b),solo=G.length===1&&(!ins||G[0].ty==='calc'||/^(أجب|مسألة وراثية|احسب)$/.test(ins)),
+    line=!W&&!solo&&G.length>1&&!['mcq','calc','fill'].includes(G[0].ty)&&G.every(g=>txt(rxItem(g,pre)).length<30);
+  return `<div class="rx-b"><p class="rx-i"><b>${bi?'':`س${rxAr(qi+1)}: `}${b.l?b.l+') ':''}</b><span>${solo?'':`<b>${esc(ins.replace(/[:：]\s*$/,''))}${/[؟?]$/.test(ins)?'':':'}</b> `}${solo&&G[0].ty!=='calc'||!solo&&G.length===1?rxItem(G[0],pre):''}</span><em>${rxM(b.m)}</em></p>${solo&&G[0].ty==='calc'?`<div class="rx-c">${rxItem(G[0])}</div>`:G.length===1?'':line?`<p class="rx-l">${G.map(g=>rxItem(g,pre)).join(' ، ')} .</p>`:`<ol>${G.map((g,j)=>`<li><span>${rxAr(j+1)})</span><div>${rxItem(g,pre)}${W?rxBox(qi+'-'+bi+'-'+j,g):''}</div></li>`).join('')}</ol>`}${W&&G.length===1?rxBox(qi+'-'+bi+'-0',G[0]):''}</div>`}
+function rxPaper(X,W){const K=RXK[X.len],nm=nameOf(),c=rxCode();
   return `<article class="rx-p" aria-label="ورقة الأسئلة"><header><div>منصة ${RXPH?RXS:'بايوڤيرس'}<br>الدراسة: الإعدادية / العلمي<br><b>المادة: ${RXS}</b><br>اسم الطالب: ${nm?esc(nm):'................'}</div><span class="rx-lg" aria-hidden="true">${BR.SYM}</span><div>${esc(X.t)}<br><b>الوقت: ${K.w}</b><br>الرقم الامتحاني:<br><b class="num">${c||'................'}</b></div></header>
   <p class="rx-n"><b>ملاحظة:</b> أجب عن ${K.a===5?'خمسة أسئلة':'سؤالين'} فقط، ولكل سؤال ${rxAr(20)} درجة.</p>
-  ${X.p.map((q,i)=>`<section class="rx-q${X.dn[i]?' ok':''}" id="rx-${i}"><button class="rx-t" data-act="rx-dn" data-v="${i}" aria-pressed="${!!X.dn[i]}" aria-label="جاوبت السؤال ${RXN[i+1]}"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 18c4 3 7 7 9 11C18 18 26 8 37 3" pathLength="1"/></svg></button>${q.map((b,j)=>rxBranch(b,i,j)).join('')}${X.w==='pad'&&X.st==='run'?`<button class="rx-wr" data-act="pd-open" data-v="${i}">${ic('pen')}<span>اكتب جواب س${rxAr(i+1)}</span></button>`:''}</section>`).join('')}
+  ${X.p.map((q,i)=>`<section class="rx-q${X.dn[i]?' ok':''}" id="rx-${i}"><button class="rx-t" data-act="rx-dn" data-v="${i}" aria-pressed="${!!X.dn[i]}" aria-label="جاوبت السؤال ${RXN[i+1]}"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 18c4 3 7 7 9 11C18 18 26 8 37 3" pathLength="1"/></svg></button>${q.map((b,j)=>rxBranch(b,i,j,W)).join('')}</section>`).join('')}
   <footer>انتهت الأسئلة، نتمنى إلك التوفيق<small>ورقة تدريب من بايوڤيرس، مو ورقة رسمية</small></footer></article>`}
 
 const RXU={w:'',len:'full',src:'new',pid:'',cur:0,busy:false};
 function vReal(){const X=S.rx;setAc(0);if(X&&X.p&&X.st==='run')return rxRun();if(X&&X.p&&X.st==='mark')return rxMark();if(X&&X.p&&X.st==='seal')return rxSeal();
-  app.className='wrap narrow rx';if(!RXU.w)RXU.w=S.rxw||'pad';const P=RXP.slice().sort((a,b)=>(+b.y||0)-(+a.y||0)),H=S.rxh||[];if(!RXU.pid&&P[0])RXU.pid=P[0].id;
+  app.className='wrap narrow rx';if(!RXU.w)RXU.w=S.rxw==='book'?'book':'key';const P=RXP.slice().sort((a,b)=>(+b.y||0)-(+a.y||0)),H=S.rxh||[];if(!RXU.pid&&P[0])RXU.pid=P[0].id;
   const op=(k,v,t,d)=>`<button class="rx-o${RXU[k]===v?' on':''}" data-act="rx-set" data-k="${k}" data-v="${v}" aria-pressed="${RXU[k]===v}"><b>${t}</b><small>${d}</small></button>`;
-  app.innerHTML=`<div class="phead"><h1>قاعة الامتحان</h1><p>امتحان وزاري كامل حتى تتعود عليه: ورقة مثل ورقة الوزارة، ووقت يمشي، وتكتب جوابك بإيدك.</p></div>
+  app.innerHTML=`<div class="phead"><h1>قاعة الامتحان</h1><p>امتحان وزاري كامل حتى تتعود عليه: ورقة مثل ورقة الوزارة، ووقت يمشي، وتكتب جوابك تحت كل سؤال.</p></div>
   <section class="sec"><h2>شگد عندك وقت؟</h2><div class="rx-os">${Object.entries(RXK).map(([k,v])=>op('len',k,v.t,v.d+'<br>'+v.w)).join('')}</div></section>
   <section class="sec"><h2>أي ورقة؟</h2><div class="rx-os">${op('src','new','ورقة جديدة',scopeOn()?'بس من اللي وصلتله':'من كل الكتاب')}${op('src','old','ورقة سنة سابقة','أسئلة إجت فعلاً')}</div>
    ${RXU.src==='old'?`<label class="rx-y"><span>اختار الدور</span><select class="inp" id="rx-pid">${P.map(p=>`<option value="${p.id}"${RXU.pid===p.id?' selected':''}>${esc(p.t)}</option>`).join('')}</select></label>${scopeOn()?'<p class="mut">هاي الورقة من كل الكتاب، فممكن بيها دروس ما وصلتلها.</p>':''}`:`<p class="mut">أسئلة وزارية حقيقية بترتيب جديد، وكل مرة تختلف. <a class="ac" href="#scope">غيّر وين واصل</a></p>`}</section>
-  <section class="sec"><h2>وين تكتب الجواب؟</h2><div class="rx-os">${op('w','pad','على الشاشة','تكتب بإصبعك أو بالقلم')}${op('w','book','بورقة عندك','دفتر وقلم، مثل القاعة')}</div></section>
+  <section class="sec"><h2>وين تكتب الجواب؟</h2><div class="rx-os">${op('w','key','بالموبايل','مربع تحت كل سؤال، وتكتب بالكيبورد')}${op('w','book','بورقة عندك','دفتر وقلم، مثل القاعة')}</div></section>
   <button class="btn pri rx-go" data-act="rx-in">ادخل القاعة</button>
   ${H.length?`<section class="sec"><h2>امتحاناتك السابقة</h2><div class="hpn">${H.map(h=>`<div class="hr"><span class="hr-t ${h.s/h.m>=.5?'t3':'t2'} num">${Math.round(h.s/h.m*100)}</span><span><b>${esc(h.t)}</b><small>${h.d}، ${h.s} من ${h.m}، بـ ${rxDur(h.u)}</small></span></div>`).join('')}</div></section>`:''}`;
   const s=$('#rx-pid');if(s)s.addEventListener('change',()=>{RXU.pid=s.value})}
 const rxDur=m=>m<60?arN(Math.max(1,m),'دقيقة وحدة','دقيقتين','دقايق','دقيقة'):`${m/60|0}:${String(m%60).padStart(2,'0')} ساعة`;
 function rxIn(){const K=RXK[RXU.len],o=RXU.src==='old'&&RXP.find(p=>p.id===RXU.pid),p=o?o.q.slice(0,K.n):rxNew(K.n);
   if(p.length<K.n){toast('الدروس اللي وصلتلها ما تكفي ورقة. وسّع «وين واصل» أو اختار سنة سابقة');return}
-  padClear();S.rxw=RXU.w;S.rx={st:'seal',w:RXU.w,len:RXU.len,t:o?o.t:'ورقة تدريب',p,dn:{},g:{}};save();rxSeal()}
+  S.rxw=RXU.w;S.rx={st:'seal',w:RXU.w,len:RXU.len,t:o?o.t:'ورقة تدريب',p,dn:{},g:{},tx:{}};save();rxSeal()}
 /* the sealed envelope: the clock starts when the student opens it, like in the hall */
 function rxSeal(){const X=S.rx,K=RXK[X.len];app.className='wrap narrow rx';document.body.classList.add('rxm');cleanups.push(()=>document.body.classList.remove('rxm'));
-  app.innerHTML=`<div class="rx-s"><h1>جهّز نفسك</h1><ul><li>${X.w==='pad'?'تكتب على الشاشة، بإصبعك أو بقلم التابلت':'دفتر وقلم أزرق'}</li><li>الموبايل على الصامت</li><li>لا كتاب ولا ملزمة يمك</li></ul>
+  app.innerHTML=`<div class="rx-s"><h1>جهّز نفسك</h1><ul><li>${rxKey(X)?'تكتب بالكيبورد، بالمربع اللي تحت كل سؤال':'دفتر وقلم أزرق'}</li><li>الموبايل على الصامت</li><li>لا كتاب ولا ملزمة يمك</li></ul>
    <button class="rx-e" data-act="rx-open" aria-label="افتح ظرف الأسئلة"><i class="rx-e1"></i><i class="rx-e2"></i><i class="rx-e3"></i><span><b>أسئلة ${RXS}</b><small>${esc(X.t)}</small></span></button>
    <p>أول ما تفتح الظرف يبدي الوقت: <b>${K.w}</b></p><button class="btn pri" data-act="rx-open">افتح الظرف</button><button class="btn" data-act="rx-out">ارجع</button></div>`;window.scrollTo(0,0)}
 function rxOpen(){const e=$('.rx-e');if(!e||e.classList.contains('op'))return;e.classList.add('op');sfx('ok');setTimeout(()=>{const X=S.rx;if(!X||X.st!=='seal')return;X.st='run';X.t0=Date.now();save();route()},BR.calm()?0:900)}
-const rxNm=(X,v)=>v+(X.w==='pad'?' الورقة':' الدفتر');
+const rxNm=(X,v)=>v+(rxKey(X)?' الورقة':' الدفتر');
 function rxRun(){const X=S.rx,K=RXK[X.len],end=X.t0+K.min*6e4;app.className='wrap rx rx-run';document.body.classList.add('rxm');cleanups.push(()=>document.body.classList.remove('rxm'));
-  app.innerHTML=`<div class="rx-bar"><button class="evp-x" data-act="rx-leave" aria-label="اطلع">${ic('x')}</button><b class="rx-tm num" id="rx-tm" role="timer">--:--</b><button class="btn sm pri" data-act="rx-hand">${rxNm(X,'سلّم')}</button><nav aria-label="الأسئلة">${X.p.map((q,i)=>`<button data-act="rx-j" data-v="${i}"${X.dn[i]?' class="ok"':''}>س${rxAr(i+1)}</button>`).join('')}</nav></div>${rxPaper(X)}
-  <p class="rx-h">خلصت سؤال؟ اضغط العلامة اللي يمّه حتى تعرف شنو باقيلك.</p><button class="btn pri" data-act="rx-hand">خلصت، ${rxNm(X,'سلّم')}</button>`;if(X.w==='pad')padMarks();
+  app.innerHTML=`<div class="rx-bar"><button class="evp-x" data-act="rx-leave" aria-label="اطلع">${ic('x')}</button><b class="rx-tm num" id="rx-tm" role="timer">--:--</b><button class="btn sm pri" data-act="rx-hand">${rxNm(X,'سلّم')}</button><nav aria-label="الأسئلة">${X.p.map((q,i)=>`<button data-act="rx-j" data-v="${i}"${X.dn[i]?' class="ok"':''}>س${rxAr(i+1)}</button>`).join('')}</nav></div>${rxPaper(X,rxKey(X))}
+  ${rxKey(X)&&RXSY?`<div class="rx-sy" hidden>${RXSY.split(' ').map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')}</div>`:''}
+  <p class="rx-h">${rxKey(X)?'كتابتك تنحفظ وحدها. والسؤال اللي تكتب بيه تطلع يمّه علامة صح.':'خلصت سؤال؟ اضغط العلامة اللي يمّه حتى تعرف شنو باقيلك.'}</p><button class="btn pri" data-act="rx-hand">خلصت، ${rxNm(X,'سلّم')}</button>`;if(rxKey(X))rxType(X);
   const tm=$('#rx-tm');let w=0;const tick=()=>{if(!tm.isConnected)return;const s=Math.round((end-Date.now())/1000);if(s<=0){rxDone(1);return}
     tm.textContent=(s>=3600?(s/3600|0)+':':'')+String((s/60|0)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0');tm.classList.toggle('bad',s<=900);const k=s<=300?2:s<=1800&&K.min>60?1:0;if(k>w){if(w||s>300-3&&k===2||s>1797&&k===1)toast(k===2?'باقي 5 دقايق':'باقي نص ساعة، راجع أجوبتك');w=k}};
   tick();const iv=setInterval(tick,1000);cleanups.push(()=>clearInterval(iv))}
+function rxType(X){X.tx=X.tx||{};const P=$('.rx-p'),sy=$('.rx-sy');let cur=null,tm=0;$$('.rx-in',P).forEach(rxGrow);
+  const keep=()=>{clearTimeout(tm);tm=0;if(S.rx===X)save()};
+  P.addEventListener('input',e=>{const t=e.target;if(!t.matches('.rx-in'))return;rxGrow(t);const v=t.value.slice(0,3000);if(v.trim())X.tx[t.dataset.id]=v;else delete X.tx[t.dataset.id];
+    const q=t.dataset.id.split('-')[0];if(v.trim()&&!X.dn[q]){const b=$('#rx-'+q+' .rx-t');if(b)b.click()}clearTimeout(tm);tm=setTimeout(keep,600)});
+  P.addEventListener('focusin',e=>{if(e.target.matches('.rx-in')){cur=e.target;if(sy)sy.hidden=false}});P.addEventListener('focusout',()=>{keep();if(sy)setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('.rx-in'))sy.hidden=true},150)});
+  if(sy){sy.addEventListener('pointerdown',e=>{const b=e.target.closest('button');e.preventDefault();if(!b||!cur)return;cur.setRangeText(b.dataset.c,cur.selectionStart,cur.selectionEnd,'end');cur.dispatchEvent(new Event('input',{bubbles:true}))});
+    const vv=window.visualViewport,mv=()=>{if(vv)sy.style.bottom=Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px'};if(vv){vv.addEventListener('resize',mv);vv.addEventListener('scroll',mv);cleanups.push(()=>{vv.removeEventListener('resize',mv);vv.removeEventListener('scroll',mv)})}}
+  cleanups.push(()=>{if(tm)keep()})}
 /* handing in: the ministry marks five, so the student says which one he left */
 function rxHand(){const X=S.rx,K=RXK[X.len],left=X.p.map((_,i)=>i).filter(i=>!X.dn[i]),pick=left.length?left[left.length-1]:X.p.length-1;
   document.body.appendChild(el(`<div class="modal" data-act="close"><div class="mc rx-hd" role="dialog" aria-label="تسليم الأجوبة"><h2>أي سؤال تركته؟</h2><p class="mut">يتصحح ${K.a===5?'خمسة أسئلة':'سؤالين'} بس، مثل الوزاري.</p><div class="rx-sk">${X.p.map((_,i)=>`<label><input type="radio" name="rx-sk" value="${i}"${i===pick?' checked':''}><span>س${rxAr(i+1)}</span></label>`).join('')}</div><div class="row"><button class="btn pri" data-act="rx-end">سلّم وابدي التصحيح</button><button class="btn" data-act="close">أكمل حل</button></div></div></div>`))}
@@ -7723,20 +7685,19 @@ function rxGot(X,qi){return X.p[qi].reduce((s,b,bi)=>{const n=rxNeed(b.i,b.k.len
 const rx5=v=>Math.round(v*2)/2,rx20=(X,qi)=>{const t=X.p[qi].reduce((s,b)=>s+b.m,0);return rx5(rxGot(X,qi)/t*20)};
 function rxMark(){const X=S.rx,Q=rxQs(X);if(X.at>=Q.length)return rxFin();app.className='wrap narrow rx';document.body.classList.add('rxm');cleanups.push(()=>document.body.classList.remove('rxm'));const qi=Q[X.at],cam=aiOk();
   app.innerHTML=`<div class="rx-bar"><button class="evp-x" data-act="rx-leave" aria-label="اطلع">${ic('x')}</button><b class="rx-tm num" id="rx-sum"></b><nav aria-label="التصحيح">${Q.map((q,i)=>`<i class="${i<X.at?'ok':i===X.at?'on':''}">س${rxAr(q+1)}</i>`).join('')}</nav></div>
-  <div class="phead"><h1>صحّح السؤال ${RXN[qi+1]}</h1><p>${X.w==='pad'?'شوف كتابتك':'افتح دفترك'}، وقارن جوابك بالجواب النموذجي، وانطي نفسك درجة بصدق.</p></div>
-  ${X.w==='pad'?'<div class="rx-my" id="rx-my" hidden></div>':''}
-  ${cam&&X.w==='pad'?`<button class="btn rx-cam rx-pai" data-act="rx-pai" hidden>${ic('bolt')} خلي الذكاء يصحّح كتابتي</button>`:''}
-  ${cam?`<label class="btn rx-cam rx-ph">${ic('cam')} صوّر جوابك، ويصحّحه الذكاء<input type="file" id="rx-img" accept="image/*" multiple hidden></label>`:''}
+  <div class="phead"><h1>صحّح السؤال ${RXN[qi+1]}</h1><p>${rxKey(X)?'شوف شنو كتبت':'افتح دفترك'}، وقارن جوابك بالجواب النموذجي، وانطي نفسك درجة بصدق.</p></div>
+  ${cam&&rxKey(X)&&X.p[qi].some((b,bi)=>b.k.some((k,j)=>(X.tx||{})[qi+'-'+bi+'-'+j]))?`<button class="btn rx-cam rx-pai" data-act="rx-pai">${ic('bolt')} خلي الذكاء يصحّح جوابي</button>`:''}
+  ${cam&&!rxKey(X)?`<label class="btn rx-cam rx-ph">${ic('cam')} صوّر جوابك، ويصحّحه الذكاء<input type="file" id="rx-img" accept="image/*" multiple hidden></label>`:''}
   ${X.p[qi].map((b,bi)=>{const n=rxNeed(b.i,b.k.length),mk=b.m/n;return `<section class="sec rx-mb"><h2>${b.l?b.l+') ':''}${esc(b.i||(!rxPre(b)&&RXI[rxTy(b.k[0])])||'أجب عمّا يأتي')}<small>${marksW(b.m)}</small></h2>${n<b.k.length?`<p class="mut">المطلوب ${n} من ${b.k.length}. ينحسبلك أحسن ${n}.</p>`:''}
-    ${b.k.map((k,j)=>{const g=rxG(k),a=ANS.get(k),id=qi+'-'+bi+'-'+j,v=X.g[id];return `<div class="rx-k" data-id="${id}"><div class="rx-kq">${b.k.length>1?`<b>${rxAr(j+1)})</b> `:''}${rxItem(g,rxPre(b))}</div><div class="rx-ka">${a?a.html:'<p class="mut">جواب هذا السؤال ما موجود، قارنه بالكتاب.</p>'}</div><p class="rx-nt" hidden></p>
+    ${b.k.map((k,j)=>{const g=rxG(k),a=ANS.get(k),id=qi+'-'+bi+'-'+j,v=X.g[id];return `<div class="rx-k" data-id="${id}"><div class="rx-kq">${b.k.length>1?`<b>${rxAr(j+1)})</b> `:''}${rxItem(g,rxPre(b))}</div>${rxKey(X)?`<div class="rx-me"><small>جوابك</small><p dir="auto">${(X.tx||{})[id]?esc(X.tx[id]):'<i>ما كتبت جواب</i>'}</p></div><small class="rx-kl">الجواب النموذجي</small>`:''}<div class="rx-ka">${a?a.html:'<p class="mut">جواب هذا السؤال ما موجود، قارنه بالكتاب.</p>'}</div><p class="rx-nt" hidden></p>
       <div class="rx-v" role="group" aria-label="درجتك">${[[0,'غلط'],[.5,'نص'],[1,'صح']].map(([x,t])=>`<button data-act="rx-v" data-v="${x}" aria-pressed="${v===x}">${t}<small class="num">${rx5(mk*x*2)/2}</small></button>`).join('')}</div></div>`}).join('')}</section>`}).join('')}
-  <button class="btn pri rx-go" data-act="rx-nx">${X.at<Q.length-1?'السؤال اللي بعده':'شوف نتيجتي'}</button>`;rxSum();window.scrollTo(0,0);const f=$('#rx-img');if(f)f.addEventListener('change',e=>rxCam(e,qi));if(X.w==='pad')padShow(qi)}
+  <button class="btn pri rx-go" data-act="rx-nx">${X.at<Q.length-1?'السؤال اللي بعده':'شوف نتيجتي'}</button>`;rxSum();window.scrollTo(0,0);const f=$('#rx-img');if(f)f.addEventListener('change',e=>rxCam(e,qi))}
 function rxSum(){const X=S.rx,e=$('#rx-sum');if(e)e.textContent=rx20(X,rxQs(X)[X.at])+' / 20'}
-async function rxCam(e,qi,pre){const X=S.rx,F=pre?[]:[...e.target.files].slice(0,3);if(!pre&&!F.length||RXU.busy)return;RXU.busy=true;const lb=pre?e:$('.rx-ph');lb.classList.add('busy');lb.firstChild.nextSibling.textContent=' دا نقرا خطك ونصحح…';
+async function rxCam(e,qi,pre){const X=S.rx,F=pre?[]:[...e.target.files].slice(0,3);if(!pre&&!F.length||RXU.busy)return;RXU.busy=true;const lb=pre?e:$('.rx-ph');lb.classList.add('busy');lb.firstChild.nextSibling.textContent=' دا نصحح…';
   try{const im=pre||[];for(const f of F){const b=await createImageBitmap(f),s=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s|0;c.height=b.height*s|0;c.getContext('2d').drawImage(b,0,0,c.width,c.height);im.push(c.toDataURL('image/jpeg',.82).split(',')[1])}
-    const M=[],it=[];X.p[qi].forEach((b,bi)=>b.k.forEach((k,j)=>{const g=rxG(k),a=ANS.get(k);if(!a)return;M.push(qi+'-'+bi+'-'+j);it.push({slot:M.length-1,mk:10,ty:g.ty,no:`س${qi+1} ${b.l}) ${j+1}`,q:txt(rxItem(g,!b.i)),ans:(a.raw||txt(a.html)).slice(0,900),pts:[],a:''})}));
+    const M=[],it=[];X.p[qi].forEach((b,bi)=>b.k.forEach((k,j)=>{const g=rxG(k),a=ANS.get(k);if(!a)return;M.push(qi+'-'+bi+'-'+j);it.push({slot:M.length-1,mk:10,ty:g.ty,no:`س${qi+1} ${b.l}) ${j+1}`,q:txt(rxItem(g,!b.i)),ans:(a.raw||txt(a.html)).slice(0,900),pts:[],a:pre?(X.tx||{})[qi+'-'+bi+'-'+j]||'':''})}));
     const o=await axGradeCall(it,im);(o.res||[]).forEach(r=>{const id=M[+r.slot];if(id===undefined)return;const v=Math.max(0,Math.min(1,(+r.got||0)/10));X.g[id]=v>=.8?1:v>=.3?.5:0;const c=$(`.rx-k[data-id="${id}"]`);if(!c)return;$$('.rx-v button',c).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===X.g[id]));const n=$('.rx-nt',c);if(r.note){n.textContent=r.note;n.hidden=false}});
-    save();rxSum();toast('تصحح السؤال. راجع الدرجات، وغيّرها إذا ما قرا خطك زين')}catch(err){console.error('[real]',err);toast(aiErr(err))}
+    save();rxSum();toast('تصحح السؤال. راجع الدرجات، وغيّرها إذا تشوفها مو دقيقة')}catch(err){console.error('[real]',err);toast(aiErr(err))}
   finally{RXU.busy=false;if(lb.isConnected){lb.classList.remove('busy');lb.firstChild.nextSibling.textContent=pre?' صحّحها مرة ثانية':' صوّرها مرة ثانية'}if(!pre)e.target.value=''}}
 function rxFin(){const X=S.rx,Q=rxQs(X),R=Q.map(q=>[q,rx20(X,q)]),s=rx5(R.reduce((a,r)=>a+r[1],0)),m=Q.length*20,W=new Map();
   Q.forEach(q=>X.p[q].forEach((b,bi)=>b.k.forEach((k,j)=>{const v=X.g[q+'-'+bi+'-'+j];if(v===undefined)return;const l=(ANS.get(k)||{}).lid;if(LESSONS.has(l)){const w=W.get(l)||[0,0];w[0]+=v;w[1]++;W.set(l,w)}if(!X.cnt){S.kn[k]=v===1?1:0;srsMark(k,v===1?1:0)}})));
@@ -7748,8 +7709,8 @@ function rxFin(){const X=S.rx,Q=rxQs(X),R=Q.map(q=>[q,rx20(X,q)]),s=rx5(R.reduce
   <p class="mut">الأسئلة اللي غلطت بيها راحت لـ<a class="ac" href="#mistakes">أخطائي</a>، وترجعلك بمراجعة اليوم.</p><button class="btn pri rx-go" data-act="rx-new">امتحان ثاني</button><button class="btn rx-go" data-act="rx-see">شوف الورقة</button>`;window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act^="rx-"]');if(!t)return;const a=t.dataset.act,X=S.rx,v=t.dataset.v;
   if(a==='rx-set'){RXU[t.dataset.k]=v;const y=scrollY;vReal();window.scrollTo(0,y)}else if(a==='rx-in')rxIn();else if(a==='rx-open')rxOpen();
-  else if(a==='rx-pai'){const q=rxQs(X)[X.at];padImgs(q).then(im=>im.length&&rxCam(t,q,im.map(u=>u.split(',')[1])))}
-  else if(a==='rx-out'||a==='rx-new'){padClear();delete S.rx;save();route()}
+  else if(a==='rx-pai')rxCam(t,rxQs(X)[X.at],[])
+  else if(a==='rx-out'||a==='rx-new'){delete S.rx;save();route()}
   else if(a==='rx-leave'){if(X&&X.st==='run')toast('الوقت بعده يمشي. ترجع من «قاعة الامتحان»');location.hash='#home'}
   else if(a==='rx-dn'){X.dn[v]?delete X.dn[v]:X.dn[v]=1;save();t.setAttribute('aria-pressed',!!X.dn[v]);t.closest('.rx-q').classList.toggle('ok',!!X.dn[v]);$(`.rx-bar [data-v="${v}"]`).classList.toggle('ok',!!X.dn[v])}
   else if(a==='rx-j'){const s=$('#rx-'+v);if(s)s.scrollIntoView({behavior:BR.calm()?'auto':'smooth',block:'start'})}
